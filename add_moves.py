@@ -10,6 +10,7 @@ P = {  # 名稱: (緯度, 經度)
     "Bohol South Beach Hotel": (9.5463119, 123.7558751),
     "Makati Diamond Residences": (14.5538942, 121.0208837),
     "Greenbelt": (14.5529988, 121.0214001),
+    "Legazpi Airbnb": (14.5540735, 121.0167423),
     "NAIA 第 3 航廈": (14.5192261, 121.0137547),
     "聖奧古斯丁教堂": (14.5889053, 120.9753570),
     "聖地牙哥堡": (14.5944616, 120.9700900),
@@ -17,7 +18,7 @@ P = {  # 名稱: (緯度, 經度)
 }
 GRAB_NAME = {"Alona Royal Palm": "Alona Royal Palm Resort, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
              "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
-             "NAIA 第 3 航廈": "NAIA Terminal 3", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
+             "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Legazpi Active Park, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
 KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
 
 def ll(n): return "%.7f,%.7f" % P[n]
@@ -49,18 +50,18 @@ DAYS = {
  ],
  "d0208": [
    leg("飯店 → 邦勞機場（15:15 前到）", "退房後行李先寄櫃台；可用 Klook 預約送機", [("開車路線", gmap("Alona Royal Palm", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
-   leg("馬尼拉機場 → Makati Diamond Residences", "在入境大廳叫 Grab；路線以第 3 航廈為例", [("Grab 叫車", grab("Makati Diamond Residences")), ("開車路線", gmap("NAIA 第 3 航廈", "Makati Diamond Residences", "driving"))]),
-   leg("飯店 → Greenbelt（晚餐）", "走路幾分鐘", [("走路路線", gmap("Makati Diamond Residences", "Greenbelt", "walking"))]),
+   leg("馬尼拉機場 → Airbnb（Legazpi 公園一帶）", "目前先指到房源所在的 Legazpi 公園；訂好後在 Grab 把目的地改成房東給的大樓地址", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
+   leg("住處 → Greenbelt（晚餐）", "走路約 10 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
  ],
  "d0209": [
-   leg("飯店 → Greenbelt（晚餐）", "白天由大雅台私人團接送", [("走路路線", gmap("Makati Diamond Residences", "Greenbelt", "walking"))]),
+   leg("住處 → Greenbelt（晚餐）", "白天由大雅台私人團接送（在大樓門口上車）", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
  ],
  "d0210": [
-   leg("飯店 → 王城區（聖奧古斯丁教堂）", "退房後行李先寄櫃台", [("Grab 叫車", grab("聖奧古斯丁教堂")), ("開車路線", gmap("Makati Diamond Residences", "聖奧古斯丁教堂", "driving"))]),
+   leg("住處 → 王城區（聖奧古斯丁教堂）", "中午 12 點退房，行李照房東約定寄放", [("Grab 叫車", grab("聖奧古斯丁教堂")), ("開車路線", gmap("Legazpi Airbnb", "聖奧古斯丁教堂", "driving"))]),
    leg("聖奧古斯丁教堂 → 聖地牙哥堡", "王城區內走路", [("走路路線", gmap("聖奧古斯丁教堂", "聖地牙哥堡", "walking"))]),
    leg("聖地牙哥堡 → 唐人街（Binondo 教堂）", "可走過 Jones Bridge，或叫 Grab", [("走路路線", gmap("聖地牙哥堡", "Binondo 教堂", "walking")), ("Grab 叫車", grab("Binondo 教堂"))]),
-   leg("唐人街 → 飯店拿行李", "", [("Grab 叫車", grab("Makati Diamond Residences")), ("開車路線", gmap("Binondo 教堂", "Makati Diamond Residences", "driving"))]),
-   leg("飯店 → NAIA 第 3 航廈（20:30 前到）", "傍晚很塞車，建議 19:00 前出發", [("Grab 叫車", grab("NAIA 第 3 航廈")), ("開車路線", gmap("Makati Diamond Residences", "NAIA 第 3 航廈", "driving"))]),
+   leg("唐人街 → 住處拿行李", "", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("Binondo 教堂", "Legazpi Airbnb", "driving"))]),
+   leg("住處 → NAIA 第 3 航廈（20:30 前到）", "傍晚很塞車，建議 19:00 前出發", [("Grab 叫車", grab("NAIA 第 3 航廈")), ("開車路線", gmap("Legazpi Airbnb", "NAIA 第 3 航廈", "driving"))]),
  ],
 }
 

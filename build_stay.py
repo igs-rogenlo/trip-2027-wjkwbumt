@@ -37,7 +37,7 @@ def mini(rows):
     return '<table class="cmp">' + "".join(f'<tr><th>{e(a)}</th><td>{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in rows) + "</table>"
 
 P1 = [
- dict(name="Alona Royal Palm", tag="首選", why="小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐，很配 2/6、2/7 的行程。過年沒漲價，只剩 1 間。",
+ dict(name="Alona Royal Palm", tag="首選", why="小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐，很配 2/6、2/7 的行程。過年只比平常貴約一成。夫妻建議選「高級特大雙人床房」（1 張特大床，3 晚 NT$11,816）。",
       dist="離 Alona 海灘 700 公尺・走路約 12 分鐘", note="含早餐",
       rates=[("Booking", "9.1", "398"), ("Agoda", "9.1", "526"), ("Google", "4.5", "224")],
       prices=[("Booking", 3606), ("Agoda", 4039), ("Vio.com", 4055), ("trivago", 4055)],
@@ -121,7 +121,9 @@ P_AB = [
       links=[("3 JR", ab("757786450468668351", PG)), ("4 JR", ab("769845776278013939", PG)), ("2 XL", ab("685426162615152348", PG))]),
 ]
 M1 = [
- dict(name="Makati Diamond Residences", tag="首選", why="五個平台分數都很高，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。",
+ dict(name="Airbnb：泳池＋健身房單間（Legazpi 公園旁）", tag="首選", why="排名前 5%，走路到 Greenbelt，價格只要 Diamond 的一半，過年沒加價。退房時間中午 12 點、2/3 前免費取消。訂前先問房東 2/10 能不能寄放行李到傍晚，不行就改訂 Diamond。", dist="走路到 Greenbelt",
+      rates=[("Airbnb", "4.96", "147")], prices=[("Airbnb", 2152)], links=[("Airbnb", ab("1169479717716397353", MK))]),
+ dict(name="Makati Diamond Residences", tag="飯店首選", ok=True, why="五個平台分數都很高，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。",
       dist="Legazpi Village・走路到 Greenbelt",
       rates=[("Booking", "9.2", "1,473"), ("Agoda", "9.2", "12,688"), ("Trip.com", "9.3", "428"), ("Hotels.com", "9.4", "1,014"), ("Google", "4.7", "約 4,500")],
       prices=[("Trip.com", 4189), ("易遊網", 4198), ("Klook", 4200), ("官網", 4451), ("Hotels.com", 4826), ("Booking", 4896), ("Agoda", 4896)],
@@ -145,8 +147,6 @@ M_OTHERS = [("The Peninsula Manila", "Booking 9.0（1,036 則）・Hotels.com 9.
             ("Fairmont Makati", "Booking 9.0（315 則）・Hotels.com 9.4", "每晚 12,441"),
             ("Raffles Makati", "Booking 9.4（103 則）", "每晚 14,563")]
 M_AB = [
- dict(name="泳池＋健身房單間（Legazpi 公園旁）", why="排名前 5%，可寄放行李，退房時間中午 12 點，2/3 前免費取消。", dist="走路到 Greenbelt",
-      rates=[("Airbnb", "4.96", "147")], prices=[("Airbnb", 2152)], links=[("Airbnb", ab("1169479717716397353", MK))]),
  dict(name="Emerald Luxe（Salcedo）", why="Salcedo 區，評價數多。", dist="Salcedo Village",
       rates=[("Airbnb", "4.97", "285")], prices=[("Airbnb", 2062)], links=[("Airbnb", ab("24564410", MK))]),
  dict(name="陽光充足的 Greenbelt 單間", why="Greenbelt 旁。", dist="Greenbelt",
@@ -173,7 +173,7 @@ H.append('<details><summary>離 Alona 較遠但評分很高（3 公里以上）<
          '<p class="lbl">其他 9 分以上、評論 100 則以上（都要搭車，Booking 價格）</p>' + mini(P_OTHERS) +
          '<p class="why small">沒列入：Bathala（其他平台 8.8 分）、Henann Tawala（Booking 8.7 分）、Alona Austria／Pyramid Beach／Amarela（已滿房）、Peaceland Hostel（共用衛浴）、Luxu／Halamanan（評論不到 100 則）。</p></div></details>')
 H.append('<details><summary>Airbnb（4.8 分以上、評論 100 則以上）</summary><div class="inner">' + "\n".join(card(h) for h in P_AB) + "</div></details>")
-H.append('<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 退房後行李寄櫃台）</h3>')
+H.append('<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 退房後先寄放行李）</h3>')
 H += [card(h, pick=(i == 0)) for i, h in enumerate(M1)]
 H.append('<details><summary>更高價的五星（9 分以上）</summary><div class="inner">' + mini(M_OTHERS) +
          '<p class="why small">沒列入：City Garden Grand、Seda Residences（Booking 8.8 分）、New World（8.6）、Holiday Inn & Suites（8.9）、Aruga（8.7）。</p></div></details>')
