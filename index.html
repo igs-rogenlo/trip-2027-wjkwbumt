@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B191D" media="(prefers-color-scheme: dark)">
+<title>薄荷島・馬尼拉 2/5–2/11 旅遊隨身手冊</title>
+<style>
+:root{
+  --bg:#F4EEE2; --paper:#FFFDF8; --ink:#11262C; --muted:#4A5F64; --line:#D8CDB8;
+  --sea:#0D5C6B; --sea-soft:#DCEDEE; --sun:#B23B15; --sun-soft:#FBE3D8; --gold:#8A6100;
+  --ok:#1F6B3A; --radius:14px;
+  --serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;
+  --sans:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B191D; --paper:#12262B; --ink:#E6EFEE; --muted:#A9BDBF; --line:#2A4248;
+    --sea:#6CC9CF; --sea-soft:#163C42; --sun:#FF9A75; --sun-soft:#3B2219; --gold:#E9C46A; --ok:#7BD49A; }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overscroll-behavior-y:none;
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--line) 35%,transparent) 23px 24px);}
+a{color:var(--sea);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:50;background:var(--paper);padding:10px 14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header.hero{padding:28px 0 12px}
+.kicker{font:600 13px/1 var(--mono);letter-spacing:.18em;color:var(--sun);text-transform:uppercase}
+h1{font:700 clamp(28px,7vw,40px)/1.2 var(--serif);margin:10px 0 6px;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+nav.days{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px dashed var(--line);margin:0 -16px;padding:10px 16px}
+nav.days ol{display:flex;gap:8px;overflow-x:auto;margin:0;padding:0 0 2px;list-style:none;scrollbar-width:none}
+nav.days ol::-webkit-scrollbar{display:none}
+nav.days a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:48px;padding:4px 10px;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:13px;line-height:1.2;white-space:nowrap}
+nav.days a b{font:700 16px/1.1 var(--mono)}
+nav.days a.is-today{background:var(--sea);border-color:var(--sea);color:var(--paper)}
+nav.days a.tab{flex-direction:row;font-size:14px}
+h2{font:700 22px/1.3 var(--serif);margin:36px 0 12px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:500 13px var(--mono);color:var(--muted);letter-spacing:.08em}
+h3,h4{font:700 18px/1.35 var(--serif);margin:0}
+h1,h2,h3,h4{text-wrap:balance}
+.btn,nav.days a,summary,.check label{touch-action:manipulation}
+/* 票根式每日卡 */
+.ticket{display:grid;grid-template-columns:76px 1fr;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:16px 0;overflow:hidden;position:relative}
+.ticket.today{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea)}
+.stub{background:var(--sea-soft);border-right:2px dashed var(--line);padding:14px 6px;text-align:center;position:relative}
+.stub::before,.stub::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.stub::before{top:-9px}.stub::after{bottom:-9px}
+.stub .d{font:700 30px/1 var(--mono);color:var(--sea)}
+.stub .m{font:600 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.stub .w{font:700 15px/1.6 var(--serif)}
+.body{padding:14px 16px 16px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--sun-soft);color:var(--sun);margin-left:6px;vertical-align:2px}
+.badge.ok{background:var(--sea-soft);color:var(--sea)}
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--line)}
+.tl li:first-child{border-top:0}
+.tl time,.tl .t{font:600 14px/1.65 var(--mono);color:var(--sea);font-variant-numeric:tabular-nums}
+.note{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--sun);background:var(--sun-soft);border-radius:0 10px 10px 0;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--sea);color:var(--sea);
+  background:transparent;text-decoration:none;font-weight:600;font-size:15px;transition:background-color .2s,color .2s}
+.btn:hover{background:var(--sea);color:var(--paper)}
+.btn.primary{background:var(--sea);color:var(--paper)}
+.btn.primary:hover{filter:brightness(1.08)}
+/* 住宿卡 */
+.stay{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+.stay.pick{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.stay .why{margin:6px 0 0;color:var(--muted);font-size:15px}
+.per{font:700 20px/1.2 var(--mono);color:var(--sun);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.per small{font:500 13px var(--sans);color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:14px}
+table.cmp th,table.cmp td{text-align:left;padding:6px 4px;border-top:1px dotted var(--line);vertical-align:top}
+table.cmp th{font-weight:600;color:var(--muted);white-space:nowrap}
+table.cmp td.n,.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+table.cmp td{overflow-wrap:anywhere}
+.rule{font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0}
+summary{cursor:pointer;min-height:48px;padding:12px 16px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--sea)}
+details[open] summary::after{content:"－"}
+details .inner{padding:0 16px 14px}
+ul.plain{margin:6px 0 0;padding-left:20px}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-top:1px dotted var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:12px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--sea);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.sos a.tel{font:700 20px/1.3 var(--mono);display:inline-flex;min-height:44px;align-items:center}
+footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+@media (min-width:640px){ .ticket{grid-template-columns:96px 1fr} .tl li{grid-template-columns:64px 1fr} }
+@media (prefers-reduced-motion:no-preference){ .ticket{animation:rise .35s ease-out both} @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}} html{scroll-behavior:smooth} }
+@media print{ nav.days{position:static} body{background:#fff} .btn{border:0;padding:0;min-height:0} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bohol · Manila · 2027</div>
+  <h1>薄荷島・馬尼拉<br>2/5 – 2/11 隨身手冊</h1>
+  <p class="sub">夫妻兩人，邦勞島 3 晚＋馬卡蒂 2 晚。點上方日期可以直接跳到當天；旅途中打開會自動標出「今天」。</p>
+  <ul class="facts">
+    <li>邦勞島 3 晚</li><li>馬卡蒂 2 晚</li><li>一日遊 3 個</li><li>國內線 2 段待購</li>
+  </ul>
+</header>
+
+<nav class="days" aria-label="日期與分類導覽">
+  <ol>
+    <li><a href="#d0205" data-date="2027-02-05"><b>2/5</b>五</a></li>
+    <li><a href="#d0206" data-date="2027-02-06"><b>2/6</b>六</a></li>
+    <li><a href="#d0207" data-date="2027-02-07"><b>2/7</b>日</a></li>
+    <li><a href="#d0208" data-date="2027-02-08"><b>2/8</b>一</a></li>
+    <li><a href="#d0209" data-date="2027-02-09"><b>2/9</b>二</a></li>
+    <li><a href="#d0210" data-date="2027-02-10"><b>2/10</b>三</a></li>
+    <li><a href="#d0211" data-date="2027-02-11"><b>2/11</b>四</a></li>
+    <li><a class="tab" href="#stay">住宿</a></li>
+    <li><a class="tab" href="#tours">一日遊</a></li>
+    <li><a class="tab" href="#flights">航班</a></li>
+    <li><a class="tab" href="#cash">現金</a></li>
+    <li><a class="tab" href="#todo">清單</a></li>
+    <li><a class="tab" href="#sos">緊急</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<h2>每日行程 <small>DAY BY DAY</small></h2>
+
+<article class="ticket" id="d0205" data-date="2027-02-05">
+  <div class="stub"><div class="m">FEB</div><div class="d">05</div><div class="w">五</div></div>
+  <div class="body">
+    <h3>台灣 → 馬尼拉 → 薄荷島</h3>
+    <ol class="tl">
+      <li><time>01:15</time><span>桃園 T1 報到（國際線建議起飛前 2 小時）</span></li>
+      <li><time>03:15</time><span>宿霧太平洋 5J311 起飛<span class="badge">航班編號待複核</span></span></li>
+      <li><time>05:50</time><span>抵達馬尼拉 NAIA T3，轉機約 8 小時（國內線航廈依航空公司確認）</span></li>
+      <li><time>14:05</time><span>馬尼拉 → 薄荷島邦勞機場<span class="badge">尚未購買</span></span></li>
+      <li><time>15:40</time><span>抵達邦勞國際機場（TAG），搭飯店接送或機場計程車</span></li>
+      <li><span class="t">傍晚</span><span>入住邦勞島住宿，到 Alona 海灘散步、吃晚餐</span></li>
+    </ol>
+    <p class="note">隔天清晨 5:30 就要被接去跳島，今晚早點睡。</p>
+  </div>
+</article>
+
+<article class="ticket" id="d0206" data-date="2027-02-06">
+  <div class="stub"><div class="m">FEB</div><div class="d">06</div><div class="w">六</div></div>
+  <div class="body">
+    <h3>邦勞島跳島<span class="badge">大年初一</span></h3>
+    <ol class="tl">
+      <li><time>05:30</time><span>飯店接送（或 06:00 自行到 Bohol South Beach Hotel 海灘集合）</span></li>
+      <li><span class="t">清晨</span><span>看海豚 → 巴里卡薩島浮潛看海龜 → 處女島沙洲（要看潮汐，可能取消）</span></li>
+      <li><time>11:30</time><span>約這個時間回到飯店（看海況）</span></li>
+      <li><span class="t">下午</span><span>休息、海灘、按摩，晚上 Alona 一帶吃飯</span></li>
+    </ol>
+    <p class="note">帶現金：環境費每人 ₱500。蛙鞋、GoPro 租借另外付費，被推銷不需要就說不用。帶防曬、毛巾、防水袋、暈船藥。</p>
+    <div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/bohol-l614/bohol-swim-with-sea-turtles-dolphins-island-hopping-tour-t914547/" target="_blank" rel="noopener">跳島首選（GetYourGuide）</a></div>
+  </div>
+</article>
+
+<article class="ticket" id="d0207" data-date="2027-02-07">
+  <div class="stub"><div class="m">FEB</div><div class="d">07</div><div class="w">日</div></div>
+  <div class="body">
+    <h3>薄荷島本島一日遊</h3>
+    <ol class="tl">
+      <li><span class="t">08–09</span><span>飯店接送（實際時間業者前一天確認）</span></li>
+      <li><span class="t">上午</span><span>巧克力山 → 眼鏡猴保育區</span></li>
+      <li><span class="t">中午</span><span>羅伯河遊船午餐</span></li>
+      <li><span class="t">下午</span><span>人造森林、教堂等（依團）</span></li>
+      <li><span class="t">17:00</span><span>約這個時間回到飯店</span></li>
+    </ol>
+    <p class="note">眼鏡猴要去 Corella 的官方保育區，出發時可以問司機一句。被推銷騎 ATV、買紀念品，不想要就直接說不要。KKday 包車有含門票和午餐；如果改訂 GetYourGuide 拼團，每人要現場付門票 ₱500＋午餐 ₱1,200。</p>
+    <div class="actions"><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener">本島首選（KKday 包車）</a></div>
+  </div>
+</article>
+
+<article class="ticket" id="d0208" data-date="2027-02-08">
+  <div class="stub"><div class="m">FEB</div><div class="d">08</div><div class="w">一</div></div>
+  <div class="body">
+    <h3>薄荷島 → 馬尼拉馬卡蒂</h3>
+    <ol class="tl">
+      <li><span class="t">上午</span><span>自由活動。11:00–12:00 退房，行李寄放在櫃台</span></li>
+      <li><time>15:15</time><span>前到邦勞機場（國內線建議起飛前 1.5 小時）</span></li>
+      <li><time>16:45</time><span>薄荷島 → 馬尼拉<span class="badge">尚未購買</span></span></li>
+      <li><time>18:25</time><span>抵達馬尼拉，搭 Grab 到馬卡蒂入住</span></li>
+      <li><span class="t">晚上</span><span>Greenbelt 商場一帶吃晚餐</span></li>
+    </ol>
+  </div>
+</article>
+
+<article class="ticket" id="d0209" data-date="2027-02-09">
+  <div class="stub"><div class="m">FEB</div><div class="d">09</div><div class="w">二</div></div>
+  <div class="body">
+    <h3>大雅台一日遊</h3>
+    <ol class="tl">
+      <li><span class="t">早上</span><span>馬卡蒂飯店接送（時間依訂的團，私人團約 7 小時）</span></li>
+      <li><span class="t">白天</span><span>塔爾火山觀景台、天空公園（People's Park in the Sky）、水果市場</span></li>
+      <li><span class="t">傍晚</span><span>回馬卡蒂。馬尼拉很塞車，回程常會延後</span></li>
+    </ol>
+    <p class="note">私人團含接送和景點門票，午餐和遊船要自己付。坐船近看火山要看當天有沒有開放。</p>
+    <div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener">大雅台首選（私人團）</a></div>
+  </div>
+</article>
+
+<article class="ticket" id="d0210" data-date="2027-02-10">
+  <div class="stub"><div class="m">FEB</div><div class="d">10</div><div class="w">三</div></div>
+  <div class="body">
+    <h3>馬尼拉市區 → 搭機回台</h3>
+    <ol class="tl">
+      <li><span class="t">上午</span><span>11:00–12:00 退房，行李寄放在櫃台</span></li>
+      <li><span class="t">白天</span><span>王城區 Intramuros（聖奧古斯丁教堂、聖地牙哥堡）→ 唐人街 Binondo</span></li>
+      <li><span class="t">傍晚</span><span>回飯店拿行李</span></li>
+      <li><time>20:30</time><span>前到 NAIA T3（國際線建議起飛前 3 小時）</span></li>
+      <li><time>23:35</time><span>宿霧太平洋 5J310 起飛<span class="badge ok">已購</span></span></li>
+    </ol>
+  </div>
+</article>
+
+<article class="ticket" id="d0211" data-date="2027-02-11">
+  <div class="stub"><div class="m">FEB</div><div class="d">11</div><div class="w">四</div></div>
+  <div class="body">
+    <h3>回到台灣</h3>
+    <ol class="tl"><li><time>02:00</time><span>抵達桃園 T1</span></li></ol>
+  </div>
+</article>
+
+<h2 id="stay">住宿 <small>WHERE TO SLEEP</small></h2>
+<p class="rule">篩選標準：Booking 9.0 分以上、Airbnb 4.8 分以上，評論都要 100 則以上；能對照其他平台的，分數也要一致。比過的平台有 Booking、Agoda、Trip.com、Hotels.com／Expedia、Airbnb，Google 評分只當參考（任何人都能評）。價格是 2026/12/17 查到的「含稅總價」，括號內是換算的每晚價格。</p>
+
+<h3 style="margin-top:20px">邦勞島 2/5–2/8（3 晚，建議不要換飯店）</h3>
+
+<section class="stay pick" aria-labelledby="h-arp">
+  <h4 id="h-arp">Alona Royal Palm<span class="badge">首選</span></h4>
+  <p class="why">小飯店、乾淨安靜，含早餐，提早出門會幫你準備外帶早餐，很配 2/6、2/7 早起的行程。走路約 12 分鐘到 Alona 海灘。過年也沒漲價。</p>
+  <p class="per">每晚約 NT$3,680 <small>3 晚 NT$11,029，含早餐，可部分退款</small></p>
+  <table class="cmp"><tr><th>評分</th><td>Booking 9.1（398 則）・Agoda 9.1（526 則）・Google 4.5（224 則）</td></tr></table>
+  <div class="actions">
+    <a class="btn primary" href="https://www.booking.com/hotel/ph/alona-royal-palm-resort-panglao-city1.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Alona+Royal+Palm+Resort+Panglao" target="_blank" rel="noopener">地圖</a>
+  </div>
+</section>
+
+<section class="stay" aria-labelledby="h-hab">
+  <h4 id="h-hab">Henann Resort Alona Beach<span class="badge ok">海灘第一排</span></h4>
+  <p class="why">就在 Alona 海灘上，跳島船在飯店後門集合。評論數最多，各平台分數都一致。WiFi 評分偏低（7.4 分）。</p>
+  <p class="per">每晚約 NT$10,000 <small>Trip.com 3 晚 NT$29,986 最便宜</small></p>
+  <table class="cmp">
+    <tr><th>評分</th><td>Booking 9.2（586 則）・Agoda 9.0（30,811 則）・Trip.com 9.2（654 則）・Google 4.5（約 7,500 則）</td></tr>
+    <tr><th>價格</th><td class="n">Trip.com 29,986 ／ Booking 30,170（含早）</td></tr>
+  </table>
+  <div class="actions">
+    <a class="btn primary" href="https://tw.trip.com/hotels/list?city=35804&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener">Trip.com（搜飯店名）</a>
+    <a class="btn" href="https://www.booking.com/hotel/ph/henann-beach-alona-beach.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a>
+    <a class="btn" href="https://www.agoda.com/zh-tw/henann-resort-alona-beach/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Henann+Resort+Alona+Beach" target="_blank" rel="noopener">地圖</a>
+  </div>
+</section>
+
+<section class="stay" aria-labelledby="h-hpc">
+  <h4 id="h-hpc">Henann Premier Coast</h4>
+  <p class="why">2024 年新開，清潔評 9.6 分，有頂樓泳池，離機場 2 公里。</p>
+  <p class="per">每晚約 NT$10,900 <small>Booking 3 晚 NT$32,774，含早，剩 3 間</small></p>
+  <table class="cmp">
+    <tr><th>評分</th><td>Booking 9.3（536 則）・Agoda 9.0（10,283 則）・Trip.com 9.4（558 則）・Hotels.com 9.4（319 則）</td></tr>
+    <tr><th>價格</th><td class="n">Booking 32,774 ／ Trip.com 33,435 ／ Hotels.com 36,137；Agoda 每晚 8,572 起（未稅）</td></tr>
+  </table>
+  <div class="actions">
+    <a class="btn primary" href="https://www.agoda.com/zh-tw/henann-premier-coast-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
+    <a class="btn" href="https://www.booking.com/hotel/ph/henann-premier-coast-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Henann+Premier+Coast+Resort+Panglao" target="_blank" rel="noopener">地圖</a>
+  </div>
+</section>
+
+<section class="stay" aria-labelledby="h-amo">
+  <h4 id="h-amo">Amorita<span class="badge">只剩 Agoda 有房</span></h4>
+  <p class="why">在 Alona 海灘一端的高處，無邊際泳池看得到整片海灘，比較安靜。Booking 已經滿房。</p>
+  <p class="per">每晚 NT$8,839 起 <small>Agoda 未稅價，含早餐，不可退，剩 1 間</small></p>
+  <table class="cmp"><tr><th>評分</th><td>Booking 9.0（359 則）・Agoda 9.0（6,169 則）・Google 4.6（約 1,600 則）</td></tr></table>
+  <div class="actions">
+    <a class="btn primary" href="https://www.agoda.com/zh-tw/amorita-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda 訂房</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Amorita+Resort+Bohol" target="_blank" rel="noopener">地圖</a>
+  </div>
+</section>
+
+<details>
+  <summary>高評分但要搭車的（離 Alona 較遠）</summary>
+  <div class="inner">
+    <section class="stay" aria-labelledby="h-mm">
+      <h4 id="h-mm">Mmint Resort<span class="badge ok">最省・可免費取消</span></h4>
+      <p class="why">離 Alona 2.4 公里，晚上要搭嘟嘟車；離機場 2 公里，2/8 去機場很近。1/29 前免費取消，1/27 前不用付款，可以先訂起來保底。</p>
+      <p class="per">每晚約 NT$2,270 <small>3 晚 NT$6,806，不含早餐</small></p>
+      <table class="cmp"><tr><th>評分</th><td>Booking 9.3（254 則）・Google 4.8（74 則）</td></tr></table>
+      <div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/mmint-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mmint+Resort+Panglao" target="_blank" rel="noopener">地圖</a></div>
+    </section>
+    <section class="stay" aria-labelledby="h-sel">
+      <h4 id="h-sel">Selectum Mangrove Resort</h4>
+      <p class="why">在紅樹林旁邊，很安靜，晚上看得到螢火蟲；地點分數 8.3，要搭車。</p>
+      <p class="per">每晚約 NT$2,730 <small>Trip.com 3 晚 NT$8,199；Booking NT$8,610（1/22 前免費取消）</small></p>
+      <table class="cmp"><tr><th>評分</th><td>Booking 9.1（264 則）・Trip.com 9.0（18 則）</td></tr></table>
+      <div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/selectum-mangrove-residence.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a></div>
+    </section>
+    <section class="stay" aria-labelledby="h-bv">
+      <h4 id="h-bv">The Bellevue／Modala／Bohol Beach Club</h4>
+      <p class="why">三家都是有自己海灘的五星度假村，Booking 已滿房，<b>Trip.com 還訂得到</b>。白天都在跑行程的話不太划算。</p>
+      <table class="cmp">
+        <tr><th>Bellevue</th><td>Booking 9.2（1,113 則）・Agoda 9.0（6,594 則）・Trip.com 9.1；Trip.com 3 晚 <span class="n">NT$24,896</span></td></tr>
+        <tr><th>Modala</th><td>Booking 9.1（729 則）・Agoda 9.0（8,119 則）・Trip.com 9.1；Trip.com 3 晚 <span class="n">NT$28,712</span></td></tr>
+        <tr><th>Beach Club</th><td>Booking 9.2（920 則）・Trip.com 9.0（243 則）；Trip.com 3 晚 <span class="n">NT$34,731</span></td></tr>
+      </table>
+      <div class="actions"><a class="btn primary" href="https://tw.trip.com/hotels/list?city=35804&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener">Trip.com（搜飯店名）</a></div>
+    </section>
+  </div>
+</details>
+
+<details>
+  <summary>Airbnb（4.8 分以上、評論 100 則以上）</summary>
+  <div class="inner">
+    <section class="stay"><h4>Sophia 的房子 1</h4><p class="why">泳池旁、有門禁的社區，排名前 5%。離 Alona 開車 3 分鐘（不是走路距離）。兩房六床，兩個人住偏大。</p><p class="per">每晚約 NT$1,910 <small>3 晚 NT$5,724，已含所有費用</small></p><table class="cmp"><tr><th>評分</th><td>4.96（449 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/16118452?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
+    <section class="stay"><h4>Alona Vikings Lodge #5</h4><p class="why">獨棟小屋、特大床，走路 10 分鐘到海灘。入住要付 ₱1,500 押金，房東回訊息偏慢。</p><p class="per">每晚約 NT$1,440 <small>3 晚 NT$4,329</small></p><table class="cmp"><tr><th>評分</th><td>4.88（102 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/38746589?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
+    <section class="stay"><h4>4 JR 按摩浴池套房</h4><p class="why">陽台有私人按摩浴缸，可免費取消；房間靠馬路，有 24 則評價提到噪音。</p><p class="per">每晚約 NT$1,440 <small>3 晚 NT$4,332</small></p><table class="cmp"><tr><th>評分</th><td>4.84（166 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/769845776278013939?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
+  </div>
+</details>
+
+<h3 style="margin-top:28px">馬卡蒂 2/8–2/10（2 晚，2/10 退房後行李寄櫃台）</h3>
+
+<section class="stay pick" aria-labelledby="h-mdr">
+  <h4 id="h-mdr">Makati Diamond Residences<span class="badge">首選</span></h4>
+  <p class="why">四個平台分數都在 9.2 以上，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。</p>
+  <p class="per">每晚約 NT$4,190 <small>Trip.com 2 晚 NT$8,378 最便宜</small></p>
+  <table class="cmp">
+    <tr><th>評分</th><td>Booking 9.2（1,473 則）・Agoda 9.2（12,688 則）・Trip.com 9.3（428 則）・Google 4.7（約 4,500 則）</td></tr>
+    <tr><th>價格</th><td class="n">Trip.com 8,378 ／ Booking 9,008（2/5 前免費取消 11,171）；Agoda 每晚 4,388 起（未稅）</td></tr>
+  </table>
+  <div class="actions">
+    <a class="btn primary" href="https://tw.trip.com/hotels/list?city=62744&amp;checkin=2027-02-08&amp;checkout=2027-02-10&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener">Trip.com（搜飯店名）</a>
+    <a class="btn" href="https://www.booking.com/hotel/ph/makati-diamond-residences.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a>
+    <a class="btn" href="https://www.agoda.com/zh-tw/makati-diamond-residences/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Makati+Diamond+Residences" target="_blank" rel="noopener">地圖</a>
+  </div>
+</section>
+
+<section class="stay" aria-labelledby="h-scs">
+  <h4 id="h-scs">Somerset Central Salcedo<span class="badge ok">省錢</span></h4>
+  <p class="why">服務式公寓，在安靜的 Salcedo 區，清潔評 9.4～9.5 分。</p>
+  <p class="per">每晚約 NT$3,500 <small>Booking 2 晚 NT$6,993（不可退）；2/7 前免費取消 NT$8,228</small></p>
+  <table class="cmp"><tr><th>評分</th><td>Booking 9.0（1,012 則）・Agoda 9.1（3,523 則）・Google 4.7（732 則）</td></tr></table>
+  <div class="actions">
+    <a class="btn primary" href="https://www.booking.com/hotel/ph/somerset-central-salcedo-makati.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a>
+    <a class="btn" href="https://www.agoda.com/zh-tw/somerset-salcedo-makati-2-bed-executive/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Somerset+Central+Salcedo+Makati" target="_blank" rel="noopener">地圖</a>
+  </div>
+</section>
+
+<section class="stay" aria-labelledby="h-dp">
+  <h4 id="h-dp">Discovery Primea<span class="badge ok">可免費取消到 2/8</span></h4>
+  <p class="why">在 Ayala 大道上，清潔、舒適都評 9.6 分；入住前一天都還能免費取消。</p>
+  <p class="per">每晚約 NT$5,650 <small>Booking 2 晚 NT$11,290</small></p>
+  <table class="cmp"><tr><th>評分</th><td>Booking 9.2（1,566 則）・Agoda 9.2（4,632 則）・Google 4.6（約 2,400 則）</td></tr></table>
+  <div class="actions">
+    <a class="btn primary" href="https://www.booking.com/hotel/ph/discovery-primea.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a>
+    <a class="btn" href="https://www.agoda.com/zh-tw/discovery-primea-hotel/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
+  </div>
+</section>
+
+<details>
+  <summary>其他：Shangri-La、Airbnb</summary>
+  <div class="inner">
+    <section class="stay"><h4>Makati Shangri-La</h4><p class="why">就在 Ayala Center 旁邊，五星。</p><p class="per">每晚約 NT$8,070 <small>Booking 2 晚 NT$16,130</small></p><table class="cmp"><tr><th>評分</th><td>Booking 9.0（1,285 則）・Google 4.6（約 7,400 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/makati-shangri-la-manila.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a></div></section>
+    <section class="stay"><h4>Airbnb：泳池＋健身房單間（Legazpi 公園旁）</h4><p class="why">排名前 5%，可寄放行李，退房時間中午 12 點，2/3 前免費取消。</p><p class="per">每晚約 NT$2,150 <small>2 晚 NT$4,304</small></p><table class="cmp"><tr><th>評分</th><td>4.96（147 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
+    <section class="stay"><h4>Airbnb：高評分 Greenbelt 房源（陽台＋泳池）</h4><p class="why">走路到 Greenbelt，可寄放行李，退房時間上午 11 點，2/3 前免費取消。</p><p class="per">每晚約 NT$2,000 <small>2 晚 NT$4,010</small></p><table class="cmp"><tr><th>評分</th><td>4.89（262 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/823576119091161724?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
+  </div>
+</details>
+
+<details>
+  <summary>自己再比價：其他平台連結（已帶日期）</summary>
+  <div class="inner">
+    <ul class="plain">
+      <li><a href="https://tw.hotels.com/Hotel-Search?destination=Panglao%2C%20Bohol%2C%20Philippines&amp;startDate=2027-02-05&amp;endDate=2027-02-08&amp;adults=2&amp;rooms=1&amp;sort=REVIEW" target="_blank" rel="noopener">Hotels.com：邦勞島</a>（與 Expedia 同集團、同房源）</li>
+      <li><a href="https://tw.hotels.com/Hotel-Search?destination=Makati%20City%2C%20Metro%20Manila%2C%20Philippines&amp;startDate=2027-02-08&amp;endDate=2027-02-10&amp;adults=2&amp;rooms=1&amp;sort=REVIEW" target="_blank" rel="noopener">Hotels.com：馬卡蒂</a></li>
+      <li><a href="https://www.traveloka.com/en-ph/hotel/philippines/city/panglao-10009240" target="_blank" rel="noopener">Traveloka：邦勞島</a>／<a href="https://www.traveloka.com/en-ph/hotel/philippines/city/makati-10007657" target="_blank" rel="noopener">馬卡蒂</a>（東南亞平台，網站擋自動查詢，請用 App 自己比）</li>
+      <li><a href="https://www.google.com/travel/hotels/Panglao" target="_blank" rel="noopener">Google 飯店</a>（一次比多家平台＋飯店官網價格，日期要自己選）</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="tours">一日遊 <small>TOURS</small></h2>
+<section class="stay pick"><h3>2/6 跳島：GetYourGuide「賞海豚與海龜共游跳島」</h3><p class="why">業者 Panglao Island Tours，近一個月的評論都說準時、船小人少。24 小時前免費取消；天候取消可以改期或退款。</p><p class="per">每人 US$37 <small>另付環境費每人 ₱500（現金）</small></p><table class="cmp"><tr><th>評分</th><td>4.4（368 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/bohol-l614/bohol-swim-with-sea-turtles-dolphins-island-hopping-tour-t914547/" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.klook.com/zh-TW/activity/109055-dolphin-watching-island-hopping-snorkel-fish-turtle/" target="_blank" rel="noopener">備選：Klook</a></div></section>
+<section class="stay pick"><h3>2/7 本島：KKday「薄荷島郊區包車一日遊（含導遊）」</h3><p class="why">兩人包車，含門票和羅伯河遊船午餐，現場不用再付。6 天內取消要收 10%。</p><p class="per">每組 NT$3,802 起 <small>選 2 位大人後以結帳金額為準</small></p><table class="cmp"><tr><th>評分</th><td>4.7（228 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.getyourguide.com/zh-tw/panglao-l217868/bohol-premium-chocolate-hills-tarsiers-river-experience-t891844/" target="_blank" rel="noopener">備選：GetYourGuide</a><a class="btn" href="https://www.klook.com/zh-TW/activity/5608-countryside-tour-bohol/" target="_blank" rel="noopener">備選：Klook</a></div></section>
+<section class="stay pick"><h3>2/9 大雅台：GetYourGuide「私人大雅台高地＋塔爾火山」</h3><p class="why">只有你們兩人的私人團，行程可以調整，含馬尼拉市區接送和景點門票。24 小時前免費取消。</p><p class="per">每人 US$94 <small>午餐、遊船另外付</small></p><table class="cmp"><tr><th>評分</th><td>4.8（173 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.getyourguide.com/zh-tw/manila-l235/from-manila-tagaytay-countryside-wonders-a-half-day-tour-t918081/" target="_blank" rel="noopener">備選：半日拼團</a></div></section>
+
+<h2 id="flights">航班 <small>FLIGHTS</small></h2>
+<table class="cmp">
+  <tr><th>2/5</th><td>5J311 桃園 T1 03:15 → 馬尼拉 T3 05:50</td><td><span class="badge ok">已購</span></td></tr>
+  <tr><th>2/5</th><td>國內線 馬尼拉 14:05 → 薄荷島 15:40</td><td><span class="badge">待購</span></td></tr>
+  <tr><th>2/8</th><td>國內線 薄荷島 16:45 → 馬尼拉 18:25</td><td><span class="badge">待購</span></td></tr>
+  <tr><th>2/10</th><td>5J310 馬尼拉 T3 23:35 → 桃園 T1 2/11 02:00</td><td><span class="badge ok">已購</span></td></tr>
+</table>
+<p class="note">國際線托運：去程、回程各 1 件 20kg（兩人共用）。國內線托運行李還沒買。</p>
+
+<h2 id="cash">現金準備 <small>PESO</small></h2>
+<table class="cmp">
+  <tr><th>2/6 跳島</th><td class="n">環境費 ₱500 × 2 人 = ₱1,000</td></tr>
+  <tr><th>2/7 本島</th><td>KKday 包車已含門票午餐；若改拼團 <span class="n">（₱500＋₱1,200）× 2 人 = ₱3,400</span></td></tr>
+  <tr><th>2/9 大雅台</th><td>午餐、遊船自費</td></tr>
+  <tr><th>其他</th><td>嘟嘟車、按摩、小費、Grab（也可綁信用卡）</td></tr>
+</table>
+
+<h2 id="todo">出發前清單 <small>CHECKLIST</small></h2>
+<p class="sub" style="font-size:14px">勾選會存在這支手機上。</p>
+<ul class="check" id="check">
+  <li><label><input type="checkbox" data-k="domestic"><span>買 2/5、2/8 國內線機票＋托運行李</span></label></li>
+  <li><label><input type="checkbox" data-k="flightno"><span>複核 2/5 去程航班編號 5J311</span></label></li>
+  <li><label><input type="checkbox" data-k="stay1"><span>訂邦勞島 2/5–2/8 住宿</span></label></li>
+  <li><label><input type="checkbox" data-k="stay2"><span>訂馬卡蒂 2/8–2/10 住宿</span></label></li>
+  <li><label><input type="checkbox" data-k="t1"><span>訂 2/6 跳島（問清楚過年有沒有加價）</span></label></li>
+  <li><label><input type="checkbox" data-k="t2"><span>訂 2/7 本島一日遊</span></label></li>
+  <li><label><input type="checkbox" data-k="t3"><span>訂 2/9 大雅台一日遊</span></label></li>
+  <li><label><input type="checkbox" data-k="etravel"><span>菲律賓入境 eTravel 登記（出發前 72 小時內，<a href="https://etravel.gov.ph" target="_blank" rel="noopener">官方網站</a>免費）</span></label></li>
+  <li><label><input type="checkbox" data-k="peso"><span>換披索現金（環境費、午餐、小費、車資）</span></label></li>
+  <li><label><input type="checkbox" data-k="sim"><span>網卡／eSIM、下載 Grab</span></label></li>
+  <li><label><input type="checkbox" data-k="pack"><span>防曬、防水袋、暈船藥、薄外套（大雅台較涼）</span></label></li>
+</ul>
+
+<h2 id="sos">緊急聯絡 <small>SOS</small></h2>
+<section class="stay sos">
+  <p><b>駐菲律賓代表處（馬卡蒂）急難救助</b><br><a class="tel" href="tel:+639178194597">+63 917-819-4597</a><br><span class="sub" style="font-size:14px">只用於車禍、搶劫、生命安全等緊急狀況；一般事務打總機 <a href="tel:+63288876688">+63 2 8887-6688</a></span></p>
+  <p><b>外交部旅外急難救助（全球免付費）</b><br>在菲律賓撥 <a class="tel" href="tel:0080008850885">00-800-0885-0885</a></p>
+  <p><b>菲律賓報警／救護</b><br><a class="tel" href="tel:911">911</a></p>
+  <p class="sub" style="font-size:14px">電話資料來源：外交部領事事務局，2026/12/17 查詢。</p>
+</section>
+</main>
+
+<footer>
+  <p>資料查詢日期：2026/12/17。價格、空房會變動，以訂房時頁面為準。Agoda 頁面顯示的是每晚未稅價；其他平台寫的是含稅總價。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  // 依菲律賓時間標出今天（台灣同時區）
+  var today = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(new Date());
+  var link = document.querySelector('nav.days a[data-date="'+today+'"]');
+  var card = document.querySelector('.ticket[data-date="'+today+'"]');
+  if (link && card){
+    link.classList.add('is-today'); link.setAttribute('aria-current','date');
+    card.classList.add('today');
+    link.scrollIntoView({inline:'center',block:'nearest'});
+    if (!location.hash) card.scrollIntoView({block:'start'});
+  }
+  // 清單勾選存在本機
+  var KEY='trip2027-check', saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+  document.querySelectorAll('#check input').forEach(function(el){
+    el.checked=!!saved[el.dataset.k];
+    el.addEventListener('change',function(){ saved[el.dataset.k]=el.checked; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} });
+  });
+})();
+</script>
+</body>
+</html>
