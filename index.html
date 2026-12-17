@@ -105,6 +105,14 @@ h3.sub3{margin-top:24px}
 .fl .btn{justify-content:center;min-width:64px}
 .fnote{font-size:14px;margin:10px 0 0}
 @media (max-width:380px){.fl li{grid-template-columns:70px 1fr}.fd{font-size:13px}.fl .btn{grid-column:2;justify-self:start}}
+.moves{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:6px}
+.mv{list-style:none;margin:4px 0 0;padding:0}
+.mv li{padding:8px 0;border-top:1px dotted var(--line)}
+.mv li:first-child{border-top:0}
+.mv-t{display:block;font-weight:700;font-size:15px}
+.mv-note{display:block;font-size:13px;color:var(--muted)}
+.mv-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn.sm{font-size:14px;padding:6px 12px}
 details{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0}
 summary{cursor:pointer;min-height:48px;padding:12px 16px;font-weight:700;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -167,7 +175,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
     <li><span class="fd">2/9</span><div class="fb"><b>大雅台私人團</b><span>GetYourGuide・兩人約 NT$6,000</span></div><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener" aria-label="訂 2/9 大雅台私人團，GetYourGuide（另開新分頁）">訂購</a></li>
   </ol>
   <p class="fnote"><b>住宿合計約 NT$19,400。</b>訂不到時：邦勞島改 Mmint（1/29 前免費取消），馬卡蒂改 Somerset Central Salcedo。想再省約 NT$5,600，就直接訂這兩間。</p>
-  <p class="fnote">為什麼不是最便宜的：Alona Royal Palm 是 9 分以上、走路到得了 Alona 的飯店裡最便宜的，又含早餐、會準備外帶早餐；Diamond 每晚多 NT$700，換到走路到 Greenbelt、房間大一倍。</p>
+  <p class="fnote">為什麼這兩間性價比最好：同樣是 9 分以上、走路到得了 Alona，Alona Royal Palm 的價格只有其他家的三分之一，又含早餐、會準備外帶早餐；Diamond 每晚多 NT$700，換到走路到 Greenbelt、房間大一倍。</p>
 </section>
 
 <h2>每日行程 <small>DAY BY DAY</small></h2>
@@ -185,6 +193,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
       <li><span class="t">傍晚</span><span>入住邦勞島住宿，到 Alona 海灘散步、吃晚餐</span></li>
     </ol>
     <p class="note">隔天清晨 5:30 就要被接去跳島，今晚早點睡。</p>
+  
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">邦勞機場 → Alona Royal Palm</span><span class="mv-note">可先在 Klook 預約接機（一台車 NT$228 起），或到了再叫 Grab</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5776730,123.7733382&amp;destination=9.5543978,123.7723326&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="邦勞機場 → Alona Royal Palm：開車路線（另開新分頁）">開車路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5543978%26dropOffLongitude%3D123.7723326%26dropOffAddress%3DAlona%2520Royal%2520Palm%2520Resort%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="邦勞機場 → Alona Royal Palm：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/" target="_blank" rel="noopener" aria-label="邦勞機場 → Alona Royal Palm：Klook 接機（另開新分頁）">Klook 接機</a></span></li><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-note">走路約 700 公尺</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5543978,123.7723326&amp;destination=9.5484479,123.7733915&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li><li><span class="mv-t">（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈</span><span class="mv-note">依機票上的航廈為準</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=NAIA%20Terminal%203&amp;destination=NAIA%20Terminal%202&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
@@ -200,6 +210,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
     </ol>
     <p class="note">帶現金：環境費每人 ₱500。蛙鞋、GoPro 租借另外付費，被推銷不需要就說不用。帶防曬、毛巾、防水袋、暈船藥。</p>
     <div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/bohol-l614/bohol-swim-with-sea-turtles-dolphins-island-hopping-tour-t914547/" target="_blank" rel="noopener">跳島首選（GetYourGuide）</a></div>
+  
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">05:30 飯店接送</span><span class="mv-note">一日遊業者到飯店接；不接送時改去 Bohol South Beach Hotel 海灘集合</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5543978,123.7723326&amp;destination=9.5463119,123.7558751&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="05:30 飯店接送：集合點路線（另開新分頁）">集合點路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5463119%26dropOffLongitude%3D123.7558751%26dropOffAddress%3DBohol%2520South%2520Beach%2520Hotel%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="05:30 飯店接送：Grab 叫車（另開新分頁）">Grab 叫車</a></span></li><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5543978,123.7723326&amp;destination=9.5484479,123.7733915&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
@@ -216,6 +228,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
     </ol>
     <p class="note">眼鏡猴要去 Corella 的官方保育區，出發時可以問司機一句。被推銷騎 ATV、買紀念品，不想要就直接說不要。KKday 包車有含門票和午餐；如果改訂 GetYourGuide 拼團，每人要現場付門票 ₱500＋午餐 ₱1,200。</p>
     <div class="actions"><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener">本島首選（KKday 包車）</a></div>
+  
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-note">白天由一日遊包車接送</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5543978,123.7723326&amp;destination=9.5484479,123.7733915&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
@@ -230,6 +244,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
       <li><time>18:25</time><span>抵達馬尼拉，搭 Grab 到馬卡蒂入住</span></li>
       <li><span class="t">晚上</span><span>Greenbelt 商場一帶吃晚餐</span></li>
     </ol>
+  
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → 邦勞機場（15:15 前到）</span><span class="mv-note">退房後行李先寄櫃台；可用 Klook 預約送機</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5543978,123.7723326&amp;destination=9.5776730,123.7733382&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（15:15 前到）：開車路線（另開新分頁）">開車路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5776730%26dropOffLongitude%3D123.7733382%26dropOffAddress%3DBohol-Panglao%2520International%2520Airport&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（15:15 前到）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（15:15 前到）：Klook 送機（另開新分頁）">Klook 送機</a></span></li><li><span class="mv-t">馬尼拉機場 → Makati Diamond Residences</span><span class="mv-note">在入境大廳叫 Grab；路線以第 3 航廈為例</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5538942%26dropOffLongitude%3D121.0208837%26dropOffAddress%3DMakati%2520Diamond%2520Residences%252C%2520Legaspi%2520St%252C%2520Makati&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="馬尼拉機場 → Makati Diamond Residences：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5192261,121.0137547&amp;destination=14.5538942,121.0208837&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="馬尼拉機場 → Makati Diamond Residences：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">飯店 → Greenbelt（晚餐）</span><span class="mv-note">走路幾分鐘</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5538942,121.0208837&amp;destination=14.5529988,121.0214001&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="飯店 → Greenbelt（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
@@ -244,6 +260,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
     </ol>
     <p class="note">私人團含接送和景點門票，午餐和遊船要自己付。坐船近看火山要看當天有沒有開放。</p>
     <div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener">大雅台首選（私人團）</a></div>
+  
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → Greenbelt（晚餐）</span><span class="mv-note">白天由大雅台私人團接送</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5538942,121.0208837&amp;destination=14.5529988,121.0214001&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="飯店 → Greenbelt（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
@@ -258,6 +276,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
       <li><time>20:30</time><span>前到 NAIA T3（國際線建議起飛前 3 小時）</span></li>
       <li><time>23:35</time><span>宿霧太平洋 5J310 起飛<span class="badge ok">已購</span></span></li>
     </ol>
+  
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → 王城區（聖奧古斯丁教堂）</span><span class="mv-note">退房後行李先寄櫃台</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5889053%26dropOffLongitude%3D120.9753570%26dropOffAddress%3DSan%2520Agustin%2520Church%252C%2520Intramuros&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → 王城區（聖奧古斯丁教堂）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5538942,121.0208837&amp;destination=14.5889053,120.9753570&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → 王城區（聖奧古斯丁教堂）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">聖奧古斯丁教堂 → 聖地牙哥堡</span><span class="mv-note">王城區內走路</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5889053,120.9753570&amp;destination=14.5944616,120.9700900&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="聖奧古斯丁教堂 → 聖地牙哥堡：走路路線（另開新分頁）">走路路線</a></span></li><li><span class="mv-t">聖地牙哥堡 → 唐人街（Binondo 教堂）</span><span class="mv-note">可走過 Jones Bridge，或叫 Grab</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5944616,120.9700900&amp;destination=14.6002054,120.9746985&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="聖地牙哥堡 → 唐人街（Binondo 教堂）：走路路線（另開新分頁）">走路路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.6002054%26dropOffLongitude%3D120.9746985%26dropOffAddress%3DBinondo%2520Church%252C%2520Manila&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="聖地牙哥堡 → 唐人街（Binondo 教堂）：Grab 叫車（另開新分頁）">Grab 叫車</a></span></li><li><span class="mv-t">唐人街 → 飯店拿行李</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5538942%26dropOffLongitude%3D121.0208837%26dropOffAddress%3DMakati%2520Diamond%2520Residences%252C%2520Legaspi%2520St%252C%2520Makati&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="唐人街 → 飯店拿行李：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.6002054,120.9746985&amp;destination=14.5538942,121.0208837&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="唐人街 → 飯店拿行李：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">飯店 → NAIA 第 3 航廈（20:30 前到）</span><span class="mv-note">傍晚很塞車，建議 19:00 前出發</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5192261%26dropOffLongitude%3D121.0137547%26dropOffAddress%3DNAIA%2520Terminal%25203&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → NAIA 第 3 航廈（20:30 前到）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5538942,121.0208837&amp;destination=14.5192261,121.0137547&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → NAIA 第 3 航廈（20:30 前到）：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
