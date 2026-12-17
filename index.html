@@ -85,6 +85,16 @@ table.cmp th{font-weight:600;color:var(--muted);white-space:nowrap}
 table.cmp td.n,.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 table.cmp td{overflow-wrap:anywhere}
 .rule{font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;line-height:1.35;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chips li b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.chips li.low{border:2px solid var(--sun);background:var(--sun-soft);padding:3px 7px}
+.chips li.low em{font-style:normal;font-weight:700;color:var(--sun);margin-left:4px}
+.chips.meta li{background:var(--sea-soft);border-color:transparent;color:var(--sea);font-weight:600}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:12px 0 0}
+.why.small{font-size:13px}
+.grp{font:700 14px/1.4 var(--sans);color:var(--sea);margin:18px 0 4px;letter-spacing:.06em}
+h3.sub3{margin-top:24px}
 details{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0}
 summary{cursor:pointer;min-height:48px;padding:12px 16px;font-weight:700;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -235,163 +245,238 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 </article>
 
 <h2 id="stay">住宿 <small>WHERE TO SLEEP</small></h2>
-<p class="rule">篩選標準：Booking 9.0 分以上、Airbnb 4.8 分以上，評論都要 100 則以上；能對照其他平台的，分數也要一致。比過的平台有 Booking、Agoda、Trip.com、Hotels.com／Expedia、Airbnb，Google 評分只當參考（任何人都能評）。價格是 2026/12/17 查到的「含稅總價」，括號內是換算的每晚價格。</p>
-
-<h3 style="margin-top:20px">邦勞島 2/5–2/8（3 晚，建議不要換飯店）</h3>
-
-<section class="stay pick" aria-labelledby="h-arp">
-  <h4 id="h-arp">Alona Royal Palm<span class="badge">首選</span></h4>
-  <p class="why">小飯店、乾淨安靜，含早餐，提早出門會幫你準備外帶早餐，很配 2/6、2/7 早起的行程。走路約 12 分鐘到 Alona 海灘。過年也沒漲價。</p>
-  <p class="per">每晚約 NT$3,680 <small>3 晚 NT$11,029，含早餐，可部分退款</small></p>
-  <table class="cmp"><tr><th>評分</th><td>Booking 9.1（398 則）・Agoda 9.1（526 則）・Google 4.5（224 則）</td></tr></table>
-  <div class="actions">
-    <a class="btn primary" href="https://www.booking.com/hotel/ph/alona-royal-palm-resort-panglao-city1.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Alona+Royal+Palm+Resort+Panglao" target="_blank" rel="noopener">地圖</a>
-  </div>
+<p class="rule">篩選標準：Booking 9.0 分以上、Airbnb 4.8 分以上，評論都要 100 則以上；其他平台分數也要一致（例如 Bathala 在 Booking 9.1 分，但 Agoda、Trip.com 只有 8.8，所以不列）。全部查過的平台：Booking、Agoda、Trip.com、Hotels.com、Airbnb 都逐頁看完；再用 Google 飯店逐家比價，同時比到 Klook、易遊網、Expedia、Vio.com、Tripadvisor、trivago、Kiwi.com、Traveloka 和飯店官網。價格是 2026/12/17 查到的「每晚含稅」價格，會變動。</p>
+<h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>
+<p class="grp">走路就到 Alona 海灘</p>
+<section class="stay pick">
+<h4>Alona Royal Palm<span class="badge">首選</span></h4>
+<p class="why">小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐，很配 2/6、2/7 的行程。過年沒漲價，只剩 1 間。</p>
+<p class="per">每晚 NT$3,606 起 <small>Booking・含稅・含早餐</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 700 公尺・走路約 12 分鐘</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.1</b>（398 則）</li><li>Agoda <b>9.1</b>（526 則）</li><li>Google <b>4.5</b>（224 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>3,606</b> <em>最低</em></li><li>Agoda <b>4,039</b></li><li>Vio.com <b>4,055</b></li><li>trivago <b>4,055</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/alona-royal-palm-resort-panglao-city1.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Alona Royal Palm：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Alona%20Royal%20Palm%20Resort%20Panglao" target="_blank" rel="noopener" aria-label="Alona Royal Palm：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Alona+Royal+Palm+Resort+Panglao" target="_blank" rel="noopener" aria-label="Alona Royal Palm：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<section class="stay" aria-labelledby="h-hab">
-  <h4 id="h-hab">Henann Resort Alona Beach<span class="badge ok">海灘第一排</span></h4>
-  <p class="why">就在 Alona 海灘上，跳島船在飯店後門集合。評論數最多，各平台分數都一致。WiFi 評分偏低（7.4 分）。</p>
-  <p class="per">每晚約 NT$10,000 <small>Trip.com 3 晚 NT$29,986 最便宜</small></p>
-  <table class="cmp">
-    <tr><th>評分</th><td>Booking 9.2（586 則）・Agoda 9.0（30,811 則）・Trip.com 9.2（654 則）・Google 4.5（約 7,500 則）</td></tr>
-    <tr><th>價格</th><td class="n">Trip.com 29,986 ／ Booking 30,170（含早）</td></tr>
-  </table>
-  <div class="actions">
-    <a class="btn primary" href="https://tw.trip.com/hotels/list?city=35804&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener">Trip.com（搜飯店名）</a>
-    <a class="btn" href="https://www.booking.com/hotel/ph/henann-beach-alona-beach.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a>
-    <a class="btn" href="https://www.agoda.com/zh-tw/henann-resort-alona-beach/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Henann+Resort+Alona+Beach" target="_blank" rel="noopener">地圖</a>
-  </div>
+<section class="stay">
+<h4>Henann Resort Alona Beach<span class="badge ok">海灘第一排</span></h4>
+<p class="why">就在 Alona 海灘上，跳島船在飯店後門集合。評論數最多、各平台分數一致。WiFi 評分偏低。</p>
+<p class="per">每晚 NT$9,131 起 <small>Klook・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 40 公尺</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.2</b>（586 則）</li><li>Agoda <b>9.0</b>（30,809 則）</li><li>Trip.com <b>9.2</b>（654 則）</li><li>Hotels.com <b>9.0</b>（1,029 則）</li><li>Google <b>4.5</b>（約 7,500 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Klook <b>9,131</b> <em>最低</em></li><li>Vio.com <b>9,857</b></li><li>Agoda <b>9,981</b></li><li>易遊網 <b>9,989</b></li><li>Trip.com <b>9,995</b></li><li>Tripadvisor <b>9,996</b></li><li>Booking <b>10,080</b></li><li>Expedia <b>10,756</b></li><li>Hotels.com <b>11,114</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Henann%20Resort%20Alona%20Beach" target="_blank" rel="noopener" aria-label="Henann Resort Alona Beach：Google 比價（找 Klook）（另開新分頁）">Google 比價（找 Klook）</a><a class="btn" href="https://www.agoda.com/zh-tw/henann-resort-alona-beach/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="Henann Resort Alona Beach：Agoda（另開新分頁）">Agoda</a><a class="btn" href="https://www.booking.com/hotel/ph/henann-beach-alona-beach.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Henann Resort Alona Beach：Booking（另開新分頁）">Booking</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Henann+Resort+Alona+Beach" target="_blank" rel="noopener" aria-label="Henann Resort Alona Beach：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<section class="stay" aria-labelledby="h-hpc">
-  <h4 id="h-hpc">Henann Premier Coast</h4>
-  <p class="why">2024 年新開，清潔評 9.6 分，有頂樓泳池，離機場 2 公里。</p>
-  <p class="per">每晚約 NT$10,900 <small>Booking 3 晚 NT$32,774，含早，剩 3 間</small></p>
-  <table class="cmp">
-    <tr><th>評分</th><td>Booking 9.3（536 則）・Agoda 9.0（10,283 則）・Trip.com 9.4（558 則）・Hotels.com 9.4（319 則）</td></tr>
-    <tr><th>價格</th><td class="n">Booking 32,774 ／ Trip.com 33,435 ／ Hotels.com 36,137；Agoda 每晚 8,572 起（未稅）</td></tr>
-  </table>
-  <div class="actions">
-    <a class="btn primary" href="https://www.agoda.com/zh-tw/henann-premier-coast-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
-    <a class="btn" href="https://www.booking.com/hotel/ph/henann-premier-coast-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Henann+Premier+Coast+Resort+Panglao" target="_blank" rel="noopener">地圖</a>
-  </div>
+<section class="stay">
+<h4>Henann Premier Coast</h4>
+<p class="why">2024 年新開，清潔 9.6 分，頂樓泳池，離機場 2 公里。Agoda 另有每晚 NT$8,572 起的未稅價。</p>
+<p class="per">每晚 NT$10,925 起 <small>Booking・含稅・含早餐</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 400 公尺</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.3</b>（536 則）</li><li>Agoda <b>9.0</b>（10,283 則）</li><li>Trip.com <b>9.4</b>（558 則）</li><li>Hotels.com <b>9.4</b>（319 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>10,925</b> <em>最低</em></li><li>Trip.com <b>11,145</b></li><li>Hotels.com <b>12,046</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/henann-premier-coast-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Henann Premier Coast：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.agoda.com/zh-tw/henann-premier-coast-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="Henann Premier Coast：Agoda（另開新分頁）">Agoda</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Henann+Premier+Coast+Resort+Panglao" target="_blank" rel="noopener" aria-label="Henann Premier Coast：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<section class="stay" aria-labelledby="h-amo">
-  <h4 id="h-amo">Amorita<span class="badge">只剩 Agoda 有房</span></h4>
-  <p class="why">在 Alona 海灘一端的高處，無邊際泳池看得到整片海灘，比較安靜。Booking 已經滿房。</p>
-  <p class="per">每晚 NT$8,839 起 <small>Agoda 未稅價，含早餐，不可退，剩 1 間</small></p>
-  <table class="cmp"><tr><th>評分</th><td>Booking 9.0（359 則）・Agoda 9.0（6,169 則）・Google 4.6（約 1,600 則）</td></tr></table>
-  <div class="actions">
-    <a class="btn primary" href="https://www.agoda.com/zh-tw/amorita-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda 訂房</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Amorita+Resort+Bohol" target="_blank" rel="noopener">地圖</a>
-  </div>
+<section class="stay">
+<h4>Amorita<span class="badge">Booking、Hotels.com 已滿</span></h4>
+<p class="why">在 Alona 海灘一端的高處，無邊際泳池看得到整片海灘，比較安靜。Agoda 最便宜而且還有房。</p>
+<p class="per">每晚 NT$10,333 起 <small>Agoda・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘約 160 公尺</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.0</b>（359 則）</li><li>Agoda <b>9.0</b>（6,169 則）</li><li>Hotels.com <b>9.2</b>（473 則）</li><li>Trip.com <b>9.1</b>（219 則）</li><li>Google <b>4.6</b>（約 1,600 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Agoda <b>10,333</b> <em>最低</em></li><li>Tripadvisor <b>10,594</b></li><li>Vio.com <b>11,812</b></li><li>Kiwi.com <b>12,129</b></li><li>Trip.com <b>19,280</b></li><li>易遊網 <b>19,280</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.agoda.com/zh-tw/amorita-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="Amorita：Agoda 訂房（另開新分頁）">Agoda 訂房</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Amorita%20Resort%20Bohol" target="_blank" rel="noopener" aria-label="Amorita：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Amorita+Resort+Bohol" target="_blank" rel="noopener" aria-label="Amorita：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<details>
-  <summary>高評分但要搭車的（離 Alona 較遠）</summary>
-  <div class="inner">
-    <section class="stay" aria-labelledby="h-mm">
-      <h4 id="h-mm">Mmint Resort<span class="badge ok">最省・可免費取消</span></h4>
-      <p class="why">離 Alona 2.4 公里，晚上要搭嘟嘟車；離機場 2 公里，2/8 去機場很近。1/29 前免費取消，1/27 前不用付款，可以先訂起來保底。</p>
-      <p class="per">每晚約 NT$2,270 <small>3 晚 NT$6,806，不含早餐</small></p>
-      <table class="cmp"><tr><th>評分</th><td>Booking 9.3（254 則）・Google 4.8（74 則）</td></tr></table>
-      <div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/mmint-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mmint+Resort+Panglao" target="_blank" rel="noopener">地圖</a></div>
-    </section>
-    <section class="stay" aria-labelledby="h-sel">
-      <h4 id="h-sel">Selectum Mangrove Resort</h4>
-      <p class="why">在紅樹林旁邊，很安靜，晚上看得到螢火蟲；地點分數 8.3，要搭車。</p>
-      <p class="per">每晚約 NT$2,730 <small>Trip.com 3 晚 NT$8,199；Booking NT$8,610（1/22 前免費取消）</small></p>
-      <table class="cmp"><tr><th>評分</th><td>Booking 9.1（264 則）・Trip.com 9.0（18 則）</td></tr></table>
-      <div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/selectum-mangrove-residence.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a></div>
-    </section>
-    <section class="stay" aria-labelledby="h-bv">
-      <h4 id="h-bv">The Bellevue／Modala／Bohol Beach Club</h4>
-      <p class="why">三家都是有自己海灘的五星度假村，Booking 已滿房，<b>Trip.com 還訂得到</b>。白天都在跑行程的話不太划算。</p>
-      <table class="cmp">
-        <tr><th>Bellevue</th><td>Booking 9.2（1,113 則）・Agoda 9.0（6,594 則）・Trip.com 9.1；Trip.com 3 晚 <span class="n">NT$24,896</span></td></tr>
-        <tr><th>Modala</th><td>Booking 9.1（729 則）・Agoda 9.0（8,119 則）・Trip.com 9.1；Trip.com 3 晚 <span class="n">NT$28,712</span></td></tr>
-        <tr><th>Beach Club</th><td>Booking 9.2（920 則）・Trip.com 9.0（243 則）；Trip.com 3 晚 <span class="n">NT$34,731</span></td></tr>
-      </table>
-      <div class="actions"><a class="btn primary" href="https://tw.trip.com/hotels/list?city=35804&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener">Trip.com（搜飯店名）</a></div>
-    </section>
-  </div>
-</details>
-
-<details>
-  <summary>Airbnb（4.8 分以上、評論 100 則以上）</summary>
-  <div class="inner">
-    <section class="stay"><h4>Sophia 的房子 1</h4><p class="why">泳池旁、有門禁的社區，排名前 5%。離 Alona 開車 3 分鐘（不是走路距離）。兩房六床，兩個人住偏大。</p><p class="per">每晚約 NT$1,910 <small>3 晚 NT$5,724，已含所有費用</small></p><table class="cmp"><tr><th>評分</th><td>4.96（449 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/16118452?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
-    <section class="stay"><h4>Alona Vikings Lodge #5</h4><p class="why">獨棟小屋、特大床，走路 10 分鐘到海灘。入住要付 ₱1,500 押金，房東回訊息偏慢。</p><p class="per">每晚約 NT$1,440 <small>3 晚 NT$4,329</small></p><table class="cmp"><tr><th>評分</th><td>4.88（102 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/38746589?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
-    <section class="stay"><h4>4 JR 按摩浴池套房</h4><p class="why">陽台有私人按摩浴缸，可免費取消；房間靠馬路，有 24 則評價提到噪音。</p><p class="per">每晚約 NT$1,440 <small>3 晚 NT$4,332</small></p><table class="cmp"><tr><th>評分</th><td>4.84（166 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/769845776278013939?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
-  </div>
-</details>
-
-<h3 style="margin-top:28px">馬卡蒂 2/8–2/10（2 晚，2/10 退房後行李寄櫃台）</h3>
-
-<section class="stay pick" aria-labelledby="h-mdr">
-  <h4 id="h-mdr">Makati Diamond Residences<span class="badge">首選</span></h4>
-  <p class="why">四個平台分數都在 9.2 以上，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。</p>
-  <p class="per">每晚約 NT$4,190 <small>Trip.com 2 晚 NT$8,378 最便宜</small></p>
-  <table class="cmp">
-    <tr><th>評分</th><td>Booking 9.2（1,473 則）・Agoda 9.2（12,688 則）・Trip.com 9.3（428 則）・Google 4.7（約 4,500 則）</td></tr>
-    <tr><th>價格</th><td class="n">Trip.com 8,378 ／ Booking 9,008（2/5 前免費取消 11,171）；Agoda 每晚 4,388 起（未稅）</td></tr>
-  </table>
-  <div class="actions">
-    <a class="btn primary" href="https://tw.trip.com/hotels/list?city=62744&amp;checkin=2027-02-08&amp;checkout=2027-02-10&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener">Trip.com（搜飯店名）</a>
-    <a class="btn" href="https://www.booking.com/hotel/ph/makati-diamond-residences.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a>
-    <a class="btn" href="https://www.agoda.com/zh-tw/makati-diamond-residences/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Makati+Diamond+Residences" target="_blank" rel="noopener">地圖</a>
-  </div>
+<p class="grp">搭嘟嘟車 5～10 分鐘（1.3～2.3 公里）</p>
+<section class="stay">
+<h4>Izla Soanna<span class="badge ok">最省</span></h4>
+<p class="why">分數高又非常便宜，有行李寄放和機場接送。是經濟雙人房、房間小，訂前請確認是不是獨立衛浴。</p>
+<p class="per">每晚 NT$391 起 <small>Booking・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 1.8 公里・搭嘟嘟車</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.2</b>（236 則）</li><li>Google <b>4.8</b>（93 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>391</b> <em>最低</em></li><li>Agoda <b>493</b></li><li>Tripadvisor <b>495</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/searchresults.zh-tw.html?ss=Izla+Soanna+Panglao&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Izla Soanna：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Izla%20Soanna%20Panglao" target="_blank" rel="noopener" aria-label="Izla Soanna：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Izla+Soanna+Panglao" target="_blank" rel="noopener" aria-label="Izla Soanna：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<section class="stay" aria-labelledby="h-scs">
-  <h4 id="h-scs">Somerset Central Salcedo<span class="badge ok">省錢</span></h4>
-  <p class="why">服務式公寓，在安靜的 Salcedo 區，清潔評 9.4～9.5 分。</p>
-  <p class="per">每晚約 NT$3,500 <small>Booking 2 晚 NT$6,993（不可退）；2/7 前免費取消 NT$8,228</small></p>
-  <table class="cmp"><tr><th>評分</th><td>Booking 9.0（1,012 則）・Agoda 9.1（3,523 則）・Google 4.7（732 則）</td></tr></table>
-  <div class="actions">
-    <a class="btn primary" href="https://www.booking.com/hotel/ph/somerset-central-salcedo-makati.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a>
-    <a class="btn" href="https://www.agoda.com/zh-tw/somerset-salcedo-makati-2-bed-executive/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Somerset+Central+Salcedo+Makati" target="_blank" rel="noopener">地圖</a>
-  </div>
+<section class="stay">
+<h4>Mmint Resort</h4>
+<p class="why">離機場 2 公里，2/8 去機場最近。1/29 前可免費取消、1/27 前不用付款，可以先訂起來保底。</p>
+<p class="per">每晚 NT$2,269 起 <small>Booking・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 1.9 公里・搭嘟嘟車</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.3</b>（254 則）</li><li>Google <b>4.8</b>（74 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>2,269</b> <em>最低</em></li><li>Agoda <b>2,769</b></li><li>Tripadvisor <b>2,780</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/mmint-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Mmint Resort：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mmint+Resort+Panglao" target="_blank" rel="noopener" aria-label="Mmint Resort：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<section class="stay" aria-labelledby="h-dp">
-  <h4 id="h-dp">Discovery Primea<span class="badge ok">可免費取消到 2/8</span></h4>
-  <p class="why">在 Ayala 大道上，清潔、舒適都評 9.6 分；入住前一天都還能免費取消。</p>
-  <p class="per">每晚約 NT$5,650 <small>Booking 2 晚 NT$11,290</small></p>
-  <table class="cmp"><tr><th>評分</th><td>Booking 9.2（1,566 則）・Agoda 9.2（4,632 則）・Google 4.6（約 2,400 則）</td></tr></table>
-  <div class="actions">
-    <a class="btn primary" href="https://www.booking.com/hotel/ph/discovery-primea.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 訂房</a>
-    <a class="btn" href="https://www.agoda.com/zh-tw/discovery-primea-hotel/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener">Agoda</a>
-  </div>
+<section class="stay">
+<h4>Selectum Mangrove Resort</h4>
+<p class="why">紅樹林旁很安靜，晚上看得到螢火蟲。飯店官網最便宜。</p>
+<p class="per">每晚 NT$2,267 起 <small>官網・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 2.3 公里・搭嘟嘟車</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.1</b>（264 則）</li><li>Google <b>4.7</b>（181 則）</li><li>Trip.com <b>9.0</b>（18 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">官網 <b>2,267</b> <em>最低</em></li><li>Klook <b>2,667</b></li><li>Trip.com <b>2,711</b></li><li>Agoda <b>2,730</b></li><li>易遊網 <b>2,731</b></li><li>Tripadvisor <b>2,733</b></li><li>Booking <b>2,870</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Selectum%20Mangrove%20Resort%20Danao%20Panglao" target="_blank" rel="noopener" aria-label="Selectum Mangrove Resort：Google 比價（找官網）（另開新分頁）">Google 比價（找官網）</a><a class="btn" href="https://www.booking.com/hotel/ph/selectum-mangrove-residence.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Selectum Mangrove Resort：Booking（另開新分頁）">Booking</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Selectum+Mangrove+Resort+Panglao" target="_blank" rel="noopener" aria-label="Selectum Mangrove Resort：地圖（另開新分頁）">地圖</a></div>
 </section>
-
-<details>
-  <summary>其他：Shangri-La、Airbnb</summary>
-  <div class="inner">
-    <section class="stay"><h4>Makati Shangri-La</h4><p class="why">就在 Ayala Center 旁邊，五星。</p><p class="per">每晚約 NT$8,070 <small>Booking 2 晚 NT$16,130</small></p><table class="cmp"><tr><th>評分</th><td>Booking 9.0（1,285 則）・Google 4.6（約 7,400 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/makati-shangri-la-manila.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking</a></div></section>
-    <section class="stay"><h4>Airbnb：泳池＋健身房單間（Legazpi 公園旁）</h4><p class="why">排名前 5%，可寄放行李，退房時間中午 12 點，2/3 前免費取消。</p><p class="per">每晚約 NT$2,150 <small>2 晚 NT$4,304</small></p><table class="cmp"><tr><th>評分</th><td>4.96（147 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
-    <section class="stay"><h4>Airbnb：高評分 Greenbelt 房源（陽台＋泳池）</h4><p class="why">走路到 Greenbelt，可寄放行李，退房時間上午 11 點，2/3 前免費取消。</p><p class="per">每晚約 NT$2,000 <small>2 晚 NT$4,010</small></p><table class="cmp"><tr><th>評分</th><td>4.89（262 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/823576119091161724?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener">Airbnb</a></div></section>
-  </div>
-</details>
-
-<details>
-  <summary>自己再比價：其他平台連結（已帶日期）</summary>
-  <div class="inner">
-    <ul class="plain">
-      <li><a href="https://tw.hotels.com/Hotel-Search?destination=Panglao%2C%20Bohol%2C%20Philippines&amp;startDate=2027-02-05&amp;endDate=2027-02-08&amp;adults=2&amp;rooms=1&amp;sort=REVIEW" target="_blank" rel="noopener">Hotels.com：邦勞島</a>（與 Expedia 同集團、同房源）</li>
-      <li><a href="https://tw.hotels.com/Hotel-Search?destination=Makati%20City%2C%20Metro%20Manila%2C%20Philippines&amp;startDate=2027-02-08&amp;endDate=2027-02-10&amp;adults=2&amp;rooms=1&amp;sort=REVIEW" target="_blank" rel="noopener">Hotels.com：馬卡蒂</a></li>
-      <li><a href="https://www.traveloka.com/en-ph/hotel/philippines/city/panglao-10009240" target="_blank" rel="noopener">Traveloka：邦勞島</a>／<a href="https://www.traveloka.com/en-ph/hotel/philippines/city/makati-10007657" target="_blank" rel="noopener">馬卡蒂</a>（東南亞平台，網站擋自動查詢，請用 App 自己比）</li>
-      <li><a href="https://www.google.com/travel/hotels/Panglao" target="_blank" rel="noopener">Google 飯店</a>（一次比多家平台＋飯店官網價格，日期要自己選）</li>
-    </ul>
-  </div>
-</details>
+<section class="stay">
+<h4>Bohol Sojourn Villa Alona</h4>
+<p class="why">一房公寓 33㎡、有溫水泳池。只在 Booking 查到價格。</p>
+<p class="per">每晚 NT$2,481 起 <small>Booking・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 1.3 公里・走路約 17 分鐘或搭車</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.0</b>（112 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>2,481</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/bohol-sojourn-resort-alona.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Bohol Sojourn Villa Alona：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bohol+Sojourn+Villa+Alona+Panglao" target="_blank" rel="noopener" aria-label="Bohol Sojourn Villa Alona：地圖（另開新分頁）">地圖</a></div>
+</section>
+<details><summary>離 Alona 較遠但評分很高（3 公里以上）</summary><div class="inner"><section class="stay">
+<h4>La Bonito Villa Upscale Jungle Garden<span class="badge ok">9.8 分</span></h4>
+<p class="why">只收成人的獨棟別墅 80㎡、有廚房，地點評 9.4 分，評價非常高。</p>
+<p class="per">每晚 NT$3,335 起 <small>Booking・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 海灘 3.3 公里・搭車</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.8</b>（145 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>3,335</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/searchresults.zh-tw.html?ss=La+Bonito+Villa+Upscale+Jungle+Garden&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="La Bonito Villa Upscale Jungle Garden：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Bonito+Villa+Upscale+Jungle+Garden+Panglao" target="_blank" rel="noopener" aria-label="La Bonito Villa Upscale Jungle Garden：地圖（另開新分頁）">地圖</a></div>
+</section>
+<section class="stay">
+<h4>The Bellevue<span class="badge">Booking 已滿</span></h4>
+<p class="why">Doljo 海灘的五星度假村，有自己的海灘。白天都在外面的話不太划算。</p>
+<p class="per">每晚 NT$7,692 起 <small>Vio.com・含稅</small></p>
+<ul class="chips meta"><li>在 Doljo 海灘（不在 Alona）</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.2</b>（1,113 則）</li><li>Agoda <b>9.0</b>（6,594 則）</li><li>Hotels.com <b>9.2</b>（769 則）</li><li>Trip.com <b>9.1</b>（160 則）</li><li>Google <b>4.6</b>（約 3,400 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Vio.com <b>7,692</b> <em>最低</em></li><li>官網 <b>7,727</b></li><li>Klook <b>7,767</b></li><li>Agoda <b>8,142</b></li><li>易遊網 <b>8,297</b></li><li>Trip.com <b>8,299</b></li><li>Tripadvisor <b>8,299</b></li><li>Hotels.com <b>10,286</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=The%20Bellevue%20Resort%20Bohol" target="_blank" rel="noopener" aria-label="The Bellevue：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.agoda.com/zh-tw/the-bellevue-resort/hotel/bohol-ph.html?checkIn=2027-02-05&amp;checkOut=2027-02-08&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="The Bellevue：Agoda（另開新分頁）">Agoda</a></div>
+</section>
+<section class="stay">
+<h4>Modala Beach Resort<span class="badge">Booking、Agoda 已滿</span></h4>
+<p class="why">Doljo 海灘的五星度假村，私人海灘乾淨。Traveloka 最便宜（網站擋自動查詢，價格是透過 Google 比到的）。</p>
+<p class="per">每晚 NT$9,397 起 <small>Traveloka・含稅</small></p>
+<ul class="chips meta"><li>在 Doljo 海灘（不在 Alona）</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.1</b>（729 則）</li><li>Agoda <b>9.0</b>（8,119 則）</li><li>Trip.com <b>9.1</b>（257 則）</li><li>Hotels.com <b>9.4</b>（108 則）</li><li>Google <b>4.6</b>（約 1,600 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Traveloka <b>9,397</b> <em>最低</em></li><li>Trip.com <b>9,571</b></li><li>易遊網 <b>9,571</b></li><li>Tripadvisor <b>9,571</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Modala%20Beach%20Resort%20Panglao" target="_blank" rel="noopener" aria-label="Modala Beach Resort：Google 比價（找 Traveloka）（另開新分頁）">Google 比價（找 Traveloka）</a><a class="btn" href="https://tw.trip.com/hotels/list?city=35804&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener" aria-label="Modala Beach Resort：Trip.com（另開新分頁）">Trip.com</a></div>
+</section>
+<section class="stay">
+<h4>Bohol Beach Club<span class="badge">Booking 已滿</span></h4>
+<p class="why">Dumaluan 海灘的老牌五星度假村。</p>
+<p class="per">每晚 NT$11,348 起 <small>Klook・含稅</small></p>
+<ul class="chips meta"><li>在 Dumaluan 海灘（不在 Alona）</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.2</b>（920 則）</li><li>Trip.com <b>9.0</b>（243 則）</li><li>Google <b>4.6</b>（約 2,400 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Klook <b>11,348</b> <em>最低</em></li><li>Trip.com <b>11,577</b></li><li>易遊網 <b>11,577</b></li><li>Tripadvisor <b>11,577</b></li><li>trivago <b>11,577</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Bohol%20Beach%20Club" target="_blank" rel="noopener" aria-label="Bohol Beach Club：Google 比價（找 Klook）（另開新分頁）">Google 比價（找 Klook）</a><a class="btn" href="https://tw.trip.com/hotels/list?city=35804&amp;checkin=2027-02-05&amp;checkout=2027-02-08&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener" aria-label="Bohol Beach Club：Trip.com（另開新分頁）">Trip.com</a></div>
+</section><p class="lbl">其他 9 分以上、評論 100 則以上（都要搭車，Booking 價格）</p><table class="cmp"><tr><th>Tana Mysterious Garden</th><td>9.4（336 則）・離 Alona 3.5 公里</td><td class="n">每晚 5,672</td></tr><tr><th>Villa del OZ</th><td>9.5（147 則）・4.3 公里</td><td class="n">每晚 1,487</td></tr><tr><th>GREENSPACE（只收成人）</th><td>9.0（208 則）・2.8 公里</td><td class="n">每晚 572</td></tr><tr><th>Casa D&#x27;Hiyas</th><td>9.0（143 則）・3.3 公里</td><td class="n">每晚 638</td></tr><tr><th>Pitaya Native Guest House</th><td>9.2（115 則）・4.4 公里</td><td class="n">每晚 574</td></tr><tr><th>Commander Suites（含早）</th><td>9.0（159 則）・5.5 公里</td><td class="n">每晚 1,801</td></tr><tr><th>Mario Dive Resort（含早）</th><td>9.2（114 則）・6.1 公里</td><td class="n">每晚 2,638</td></tr><tr><th>HIGALA（只收成人、含早）</th><td>9.1（279 則）・7.2 公里</td><td class="n">每晚 1,145</td></tr><tr><th>Zinc Fitness Retreat</th><td>9.6（123 則）・8.5 公里</td><td class="n">每晚 1,313</td></tr></table><p class="why small">沒列入：Bathala（其他平台 8.8 分）、Henann Tawala（Booking 8.7 分）、Alona Austria／Pyramid Beach／Amarela（已滿房）、Peaceland Hostel（共用衛浴）、Luxu／Halamanan（評論不到 100 則）。</p></div></details>
+<details><summary>Airbnb（4.8 分以上、評論 100 則以上）</summary><div class="inner"><section class="stay">
+<h4>Sophia 的房子 1</h4>
+<p class="why">泳池旁、有門禁社區，排名前 5%。開車 3 分鐘到 Alona，兩房六床，兩人住偏大。</p>
+<p class="per">每晚 NT$1,908 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 開車 3 分鐘</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.96</b>（449 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>1,908</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/16118452?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Sophia 的房子 1：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>Alona Vikings Lodge #5</h4>
+<p class="why">獨棟小屋、特大床。入住付 ₱1,500 押金，房東回訊息偏慢。</p>
+<p class="per">每晚 NT$1,443 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>走路 10 分鐘到海灘</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.88</b>（102 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>1,443</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/38746589?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Alona Vikings Lodge #5：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）</h4>
+<p class="why">同一棟的三間，陽台有私人按摩浴缸、可免費取消；靠馬路，有評價提到噪音。</p>
+<p class="per">每晚 NT$1,444 起 <small>3 JR／4 JR・含稅</small></p>
+<ul class="chips meta"><li>離 Alona 1.5 公里</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb 3 JR <b>4.86</b>（182 則）</li><li>4 JR <b>4.84</b>（166 則）</li><li>2 XL <b>4.81</b>（152 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">3 JR／4 JR <b>1,444</b> <em>最低</em></li><li>2 XL <b>1,547</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/757786450468668351?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）：3 JR（另開新分頁）">3 JR</a><a class="btn" href="https://www.airbnb.com.tw/rooms/769845776278013939?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）：4 JR（另開新分頁）">4 JR</a><a class="btn" href="https://www.airbnb.com.tw/rooms/685426162615152348?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）：2 XL（另開新分頁）">2 XL</a></div>
+</section></div></details>
+<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 退房後行李寄櫃台）</h3>
+<section class="stay pick">
+<h4>Makati Diamond Residences<span class="badge">首選</span></h4>
+<p class="why">五個平台分數都很高，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。</p>
+<p class="per">每晚 NT$4,189 起 <small>Trip.com・含稅</small></p>
+<ul class="chips meta"><li>Legazpi Village・走路到 Greenbelt</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.2</b>（1,473 則）</li><li>Agoda <b>9.2</b>（12,688 則）</li><li>Trip.com <b>9.3</b>（428 則）</li><li>Hotels.com <b>9.4</b>（1,014 則）</li><li>Google <b>4.7</b>（約 4,500 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Trip.com <b>4,189</b> <em>最低</em></li><li>易遊網 <b>4,198</b></li><li>Klook <b>4,200</b></li><li>官網 <b>4,451</b></li><li>Hotels.com <b>4,826</b></li><li>Booking <b>4,896</b></li><li>Agoda <b>4,896</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://tw.trip.com/hotels/list?city=62744&amp;checkin=2027-02-08&amp;checkout=2027-02-10&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener" aria-label="Makati Diamond Residences：Trip.com（搜飯店名）（另開新分頁）">Trip.com（搜飯店名）</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Makati%20Diamond%20Residences" target="_blank" rel="noopener" aria-label="Makati Diamond Residences：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.agoda.com/zh-tw/makati-diamond-residences/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="Makati Diamond Residences：Agoda（另開新分頁）">Agoda</a><a class="btn" href="https://www.booking.com/hotel/ph/makati-diamond-residences.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Makati Diamond Residences：Booking（另開新分頁）">Booking</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Makati+Diamond+Residences" target="_blank" rel="noopener" aria-label="Makati Diamond Residences：地圖（另開新分頁）">地圖</a></div>
+</section>
+<section class="stay">
+<h4>Somerset Central Salcedo<span class="badge ok">省錢</span></h4>
+<p class="why">服務式公寓，在安靜的 Salcedo 區，清潔 9.4～9.5 分。Booking 最便宜的是不可退款方案；2/7 前可免費取消的方案每晚約 NT$4,114。</p>
+<p class="per">每晚 NT$3,497 起 <small>Booking・含稅</small></p>
+<ul class="chips meta"><li>Salcedo Village</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.0</b>（1,012 則）</li><li>Agoda <b>9.1</b>（3,523 則）</li><li>Hotels.com <b>9.4</b>（287 則）</li><li>Google <b>4.7</b>（732 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Booking <b>3,497</b> <em>最低</em></li><li>Agoda <b>3,870</b></li><li>Hotels.com <b>4,057</b></li><li>Trip.com <b>4,544</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.booking.com/hotel/ph/somerset-central-salcedo-makati.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Somerset Central Salcedo：Booking 訂房（另開新分頁）">Booking 訂房</a><a class="btn" href="https://www.agoda.com/zh-tw/somerset-salcedo-makati-2-bed-executive/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="Somerset Central Salcedo：Agoda（另開新分頁）">Agoda</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Somerset+Central+Salcedo+Makati" target="_blank" rel="noopener" aria-label="Somerset Central Salcedo：地圖（另開新分頁）">地圖</a></div>
+</section>
+<section class="stay">
+<h4>Discovery Primea</h4>
+<p class="why">在 Ayala 大道，清潔、舒適都 9.6 分。Trip.com 最便宜；Booking 的方案入住前一天都能免費取消。</p>
+<p class="per">每晚 NT$3,986 起 <small>Trip.com・含稅</small></p>
+<ul class="chips meta"><li>Ayala Avenue</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.2</b>（1,566 則）</li><li>Agoda <b>9.2</b>（4,632 則）</li><li>Hotels.com <b>9.6</b>（948 則）</li><li>Google <b>4.6</b>（約 2,400 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Trip.com <b>3,986</b> <em>最低</em></li><li>Vio.com <b>5,538</b></li><li>官網 <b>5,578</b></li><li>Agoda <b>5,623</b></li><li>Expedia <b>5,896</b></li><li>Booking <b>6,041</b></li><li>Hotels.com <b>6,050</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://tw.trip.com/hotels/list?city=62744&amp;checkin=2027-02-08&amp;checkout=2027-02-10&amp;adult=2&amp;crn=1&amp;curr=TWD" target="_blank" rel="noopener" aria-label="Discovery Primea：Trip.com（搜飯店名）（另開新分頁）">Trip.com（搜飯店名）</a><a class="btn" href="https://www.booking.com/hotel/ph/discovery-primea.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Discovery Primea：Booking（另開新分頁）">Booking</a><a class="btn" href="https://www.agoda.com/zh-tw/discovery-primea-hotel/hotel/manila-ph.html?checkIn=2027-02-08&amp;checkOut=2027-02-10&amp;rooms=1&amp;adults=2&amp;children=0" target="_blank" rel="noopener" aria-label="Discovery Primea：Agoda（另開新分頁）">Agoda</a></div>
+</section>
+<section class="stay">
+<h4>Makati Shangri-La</h4>
+<p class="why">就在 Ayala Center 旁邊的五星飯店。Agoda 最便宜。</p>
+<p class="per">每晚 NT$6,617 起 <small>Agoda・含稅</small></p>
+<ul class="chips meta"><li>Ayala Center</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>9.0</b>（1,285 則）</li><li>Hotels.com <b>9.4</b>（1,001 則）</li><li>Google <b>4.6</b>（約 7,400 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Agoda <b>6,617</b> <em>最低</em></li><li>Hotels.com <b>7,765</b></li><li>Booking <b>8,065</b></li><li>Vio.com <b>8,631</b></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Makati%20Shangri-La%20Manila" target="_blank" rel="noopener" aria-label="Makati Shangri-La：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.booking.com/hotel/ph/makati-shangri-la-manila.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener" aria-label="Makati Shangri-La：Booking（另開新分頁）">Booking</a></div>
+</section>
+<details><summary>更高價的五星（9 分以上）</summary><div class="inner"><table class="cmp"><tr><th>The Peninsula Manila</th><td>Booking 9.0（1,036 則）・Hotels.com 9.4</td><td class="n">每晚 8,723（Agoda）</td></tr><tr><th>Fairmont Makati</th><td>Booking 9.0（315 則）・Hotels.com 9.4</td><td class="n">每晚 12,441</td></tr><tr><th>Raffles Makati</th><td>Booking 9.4（103 則）</td><td class="n">每晚 14,563</td></tr></table><p class="why small">沒列入：City Garden Grand、Seda Residences（Booking 8.8 分）、New World（8.6）、Holiday Inn & Suites（8.9）、Aruga（8.7）。</p></div></details>
+<details><summary>Airbnb（4.8 分以上、評論 100 則以上、在馬卡蒂）</summary><div class="inner"><section class="stay">
+<h4>泳池＋健身房單間（Legazpi 公園旁）</h4>
+<p class="why">排名前 5%，可寄放行李，退房時間中午 12 點，2/3 前免費取消。</p>
+<p class="per">每晚 NT$2,152 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>走路到 Greenbelt</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.96</b>（147 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>2,152</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="泳池＋健身房單間（Legazpi 公園旁）：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>Emerald Luxe（Salcedo）</h4>
+<p class="why">Salcedo 區，評價數多。</p>
+<p class="per">每晚 NT$2,062 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>Salcedo Village</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.97</b>（285 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>2,062</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/24564410?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Emerald Luxe（Salcedo）：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>陽光充足的 Greenbelt 單間</h4>
+<p class="why">Greenbelt 旁。</p>
+<p class="per">每晚 NT$2,118 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>Greenbelt</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.95</b>（210 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>2,118</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/15163554?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="陽光充足的 Greenbelt 單間：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>高評分 Greenbelt 房源（陽台＋泳池）</h4>
+<p class="why">可寄放行李，退房時間上午 11 點，2/3 前免費取消。</p>
+<p class="per">每晚 NT$2,005 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>走路到 Greenbelt</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.89</b>（262 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>2,005</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/823576119091161724?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="高評分 Greenbelt 房源（陽台＋泳池）：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>Air Residences（Ayala 大道）</h4>
+<p class="why">最便宜，離 Greenbelt 稍遠。</p>
+<p class="per">每晚 NT$983 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>Ayala Ave 延伸段</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.95</b>（151 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>983</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1282727194793649340?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Air Residences（Ayala 大道）：Airbnb（另開新分頁）">Airbnb</a></div>
+</section>
+<section class="stay">
+<h4>Gramercy 67 樓景觀公寓</h4>
+<p class="why">高樓景觀，在 Century City，離 Poblacion 餐廳酒吧區近。</p>
+<p class="per">每晚 NT$1,920 起 <small>Airbnb・含稅</small></p>
+<ul class="chips meta"><li>Century City</li></ul>
+<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.98</b>（290 則）</li></ul>
+<p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>1,920</b> <em>最低</em></li></ul>
+<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/27220874?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Gramercy 67 樓景觀公寓：Airbnb（另開新分頁）">Airbnb</a></div>
+</section></div></details>
+<details><summary>Traveloka、KKday 怎麼辦</summary><div class="inner"><p class="why">Traveloka 網站擋自動查詢，我只能透過 Google 比到它的價格（例如 Modala）。想自己確認可以用 Traveloka App 搜上面的飯店名。KKday 的訂房沒有查。</p></div></details>
 
 <h2 id="tours">一日遊 <small>TOURS</small></h2>
 <section class="stay pick"><h3>2/6 跳島：GetYourGuide「賞海豚與海龜共游跳島」</h3><p class="why">業者 Panglao Island Tours，近一個月的評論都說準時、船小人少。24 小時前免費取消；天候取消可以改期或退款。</p><p class="per">每人 US$37 <small>另付環境費每人 ₱500（現金）</small></p><table class="cmp"><tr><th>評分</th><td>4.4（368 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/bohol-l614/bohol-swim-with-sea-turtles-dolphins-island-hopping-tour-t914547/" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.klook.com/zh-TW/activity/109055-dolphin-watching-island-hopping-snorkel-fish-turtle/" target="_blank" rel="noopener">備選：Klook</a></div></section>
