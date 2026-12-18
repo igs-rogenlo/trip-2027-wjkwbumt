@@ -1,10 +1,10 @@
 # 在每日卡片加入「今天的交通」：Google 地圖路線、Grab 叫車、Klook 接送機
-# 座標來源：OpenStreetMap Nominatim（2026/12/17 查詢）
+# 座標來源：OpenStreetMap Nominatim（2026/12/17 查詢）；Shas Resort 不在 OSM，取自 Booking 頁面地圖（12/18）
 import html, re, urllib.parse
 from urllib.parse import quote
 
 P = {  # 名稱: (緯度, 經度)
-    "Alona Royal Palm": (9.5543978, 123.7723326),
+    "Shas Resort": (9.5556345, 123.7845145),
     "邦勞機場": (9.5776730, 123.7733382),
     "Alona 海灘": (9.5484479, 123.7733915),
     "Bohol South Beach Hotel": (9.5463119, 123.7558751),
@@ -16,7 +16,7 @@ P = {  # 名稱: (緯度, 經度)
     "聖地牙哥堡": (14.5944616, 120.9700900),
     "Binondo 教堂": (14.6002054, 120.9746985),
 }
-GRAB_NAME = {"Alona Royal Palm": "Alona Royal Palm Resort, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
+GRAB_NAME = {"Shas Resort": "Shas Resort, 3 Tawala Rd, Panglao", "Alona 海灘": "Alona Beach, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
              "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
              "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Legazpi Active Park, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
 KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
@@ -35,21 +35,26 @@ def leg(title, note, links):
     n = f'<span class="mv-note">{e(note)}</span>' if note else ""
     return f'<li><span class="mv-t">{e(title)}</span>{n}<span class="mv-a">{a}</span></li>'
 
+EVE = [  # 邦勞島每晚：飯店 ↔ Alona 海灘
+   leg("飯店 → Alona 海灘（晚餐）", "嘟嘟車約 5 分鐘，請櫃台叫車；也可以叫 Grab", [("Grab 叫車", grab("Alona 海灘")), ("開車路線", gmap("Shas Resort", "Alona 海灘", "driving"))]),
+   leg("Alona 海灘 → 回飯店", "路邊攔嘟嘟車，或叫 Grab", [("Grab 叫車", grab("Shas Resort")), ("開車路線", gmap("Alona 海灘", "Shas Resort", "driving"))]),
+]
+
 DAYS = {
  "d0205": [
-   leg("邦勞機場 → Alona Royal Palm", "可先在 Klook 預約接機（一台車 NT$228 起），或到了再叫 Grab", [("開車路線", gmap("邦勞機場", "Alona Royal Palm", "driving")), ("Grab 叫車", grab("Alona Royal Palm")), ("Klook 接機", KLOOK)]),
-   leg("飯店 → Alona 海灘（晚餐）", "走路約 700 公尺", [("走路路線", gmap("Alona Royal Palm", "Alona 海灘", "walking"))]),
+   leg("邦勞機場 → Shas Resort", "約 2 公里。飯店有付費接機，也可先在 Klook 預約（一台車 NT$228 起），或到了再叫 Grab", [("開車路線", gmap("邦勞機場", "Shas Resort", "driving")), ("Grab 叫車", grab("Shas Resort")), ("Klook 接機", KLOOK)]),
+   *EVE,
    leg("（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈", "依機票上的航廈為準", [("開車路線", gmap_name("NAIA Terminal 3", "NAIA Terminal 2", "driving"))]),
  ],
  "d0206": [
-   leg("05:30 飯店接送", "一日遊業者到飯店接；不接送時改去 Bohol South Beach Hotel 海灘集合", [("集合點路線", gmap("Alona Royal Palm", "Bohol South Beach Hotel", "driving")), ("Grab 叫車", grab("Bohol South Beach Hotel"))]),
-   leg("飯店 → Alona 海灘（晚餐）", "", [("走路路線", gmap("Alona Royal Palm", "Alona 海灘", "walking"))]),
+   leg("05:30 飯店接送", "一日遊業者到飯店接；不接送時改去 Bohol South Beach Hotel 海灘集合（請櫃台叫嘟嘟車）", [("集合點路線", gmap("Shas Resort", "Bohol South Beach Hotel", "driving")), ("Grab 叫車", grab("Bohol South Beach Hotel"))]),
+   *EVE,
  ],
  "d0207": [
-   leg("飯店 → Alona 海灘（晚餐）", "白天由一日遊包車接送", [("走路路線", gmap("Alona Royal Palm", "Alona 海灘", "walking"))]),
+   *EVE,
  ],
  "d0208": [
-   leg("飯店 → 邦勞機場（15:15 前到）", "退房後行李先寄櫃台；可用 Klook 預約送機", [("開車路線", gmap("Alona Royal Palm", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
+   leg("飯店 → 邦勞機場（15:15 前到）", "約 2 公里。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab", [("開車路線", gmap("Shas Resort", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
    leg("馬尼拉機場 → Airbnb（Legazpi 公園一帶）", "目前先指到房源所在的 Legazpi 公園；訂好後在 Grab 把目的地改成房東給的大樓地址", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
    leg("住處 → Greenbelt（晚餐）", "走路約 10 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
  ],

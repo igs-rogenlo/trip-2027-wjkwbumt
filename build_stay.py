@@ -1,5 +1,5 @@
 # 產生住宿區 HTML，取代 index.html 中 <h2 id="stay"> 到 <h2 id="tours"> 之間的內容
-# 資料：2026/12/17 實查（Booking／Agoda／Trip.com／Hotels.com 全清單＋Google 飯店逐家比價）
+# 資料：2026/12/17 實查（Booking／Agoda／Trip.com／Hotels.com 全清單＋Google 飯店逐家比價）；12/18 改首選為 Shas、拿掉每晚超過 NT$5,000 的選項
 import html, re, urllib.parse
 
 PG = dict(cin="2027-02-05", cout="2027-02-08", n=3)
@@ -36,27 +36,20 @@ def mini(rows):
     e = html.escape
     return '<table class="cmp">' + "".join(f'<tr><th>{e(a)}</th><td>{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in rows) + "</table>"
 
+P0 = [
+ dict(name="Shas Resort", tag="首選", why="新的小型度假村，大泳池、房間有陽台。住客最常稱讚安靜、床好睡、員工親切；櫃台 24 小時有人，2/6 清晨接送和晚上叫嘟嘟車都方便。過年沒有加價。選「加大雙人床房－附陽台」：3 晚 NT$3,520，1/29 前免費取消、1/27 前不用付款。這個方案不含早餐。",
+      dist="離 Alona 海灘 1.3 公里・嘟嘟車約 5 分鐘",
+      rates=[("Booking", "8.9", "108"), ("Agoda", "8.9", "125"), ("Google", "4.8", "34")],
+      prices=[("Booking", 1173), ("ZenHotels", 1023), ("Trip.com", 1029), ("Agoda", 1098), ("Klook", 1229), ("官網", 1291)],
+      extra="Booking 每晚只貴約 NT$150，但可以免費取消、晚點付款，所以建議在 Booking 訂。Booking 的分項：舒適 9.4、清潔 9.4、員工 9.5、地點 8.0。",
+      links=[("Booking 訂房", bk("shas-resort", PG)), ("Google 比價", gg("Shas Resort Panglao")), ("地圖", mp("Shas Resort Panglao"))]),
+]
 P1 = [
- dict(name="Alona Royal Palm", tag="首選", why="小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐，很配 2/6、2/7 的行程。過年只比平常貴約一成。夫妻建議選「高級特大雙人床房」（1 張特大床，3 晚 NT$11,816）。",
+ dict(name="Alona Royal Palm", tag="走路到 Alona", ok=True, why="小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐。過年只比平常貴約一成。大床房（高級特大雙人床房）3 晚 NT$11,852，12/18 只剩 1 間。館內按摩池是公共的。",
       dist="離 Alona 海灘 700 公尺・走路約 12 分鐘", note="含早餐",
-      rates=[("Booking", "9.1", "398"), ("Agoda", "9.1", "526"), ("Google", "4.5", "224")],
-      prices=[("Booking", 3606), ("Agoda", 4039), ("Vio.com", 4055), ("trivago", 4055)],
+      rates=[("Booking", "9.0", "399"), ("Agoda", "9.1", "526"), ("Google", "4.5", "224")],
+      prices=[("Booking", 3687), ("Agoda", 4039), ("Vio.com", 4055), ("trivago", 4055)],
       links=[("Booking 訂房", bk("alona-royal-palm-resort-panglao-city1", PG)), ("Google 比價", gg("Alona Royal Palm Resort Panglao")), ("地圖", mp("Alona Royal Palm Resort Panglao"))]),
- dict(name="Henann Resort Alona Beach", tag="海灘第一排", ok=True, why="就在 Alona 海灘上，跳島船在飯店後門集合。評論數最多、各平台分數一致。WiFi 評分偏低。",
-      dist="離 Alona 海灘 40 公尺",
-      rates=[("Booking", "9.2", "586"), ("Agoda", "9.0", "30,809"), ("Trip.com", "9.2", "654"), ("Hotels.com", "9.0", "1,029"), ("Google", "4.5", "約 7,500")],
-      prices=[("Klook", 9131), ("Vio.com", 9857), ("Agoda", 9981), ("易遊網", 9989), ("Trip.com", 9995), ("Tripadvisor", 9996), ("Booking", 10080), ("Expedia", 10756), ("Hotels.com", 11114)],
-      links=[("Google 比價（找 Klook）", gg("Henann Resort Alona Beach")), ("Agoda", ag("henann-resort-alona-beach", "bohol-ph", PG)), ("Booking", bk("henann-beach-alona-beach", PG)), ("地圖", mp("Henann Resort Alona Beach"))]),
- dict(name="Henann Premier Coast", why="2024 年新開，清潔 9.6 分，頂樓泳池，離機場 2 公里。Agoda 另有每晚 NT$8,572 起的未稅價。",
-      dist="離 Alona 海灘 400 公尺", note="含早餐",
-      rates=[("Booking", "9.3", "536"), ("Agoda", "9.0", "10,283"), ("Trip.com", "9.4", "558"), ("Hotels.com", "9.4", "319")],
-      prices=[("Booking", 10925), ("Trip.com", 11145), ("Hotels.com", 12046)],
-      links=[("Booking 訂房", bk("henann-premier-coast-resort", PG)), ("Agoda", ag("henann-premier-coast-resort", "bohol-ph", PG)), ("地圖", mp("Henann Premier Coast Resort Panglao"))]),
- dict(name="Amorita", tag="Booking、Hotels.com 已滿", why="在 Alona 海灘一端的高處，無邊際泳池看得到整片海灘，比較安靜。Agoda 最便宜而且還有房。",
-      dist="離 Alona 海灘約 160 公尺",
-      rates=[("Booking", "9.0", "359"), ("Agoda", "9.0", "6,169"), ("Hotels.com", "9.2", "473"), ("Trip.com", "9.1", "219"), ("Google", "4.6", "約 1,600")],
-      prices=[("Agoda", 10333), ("Tripadvisor", 10594), ("Vio.com", 11812), ("Kiwi.com", 12129), ("Trip.com", 19280), ("易遊網", 19280)],
-      links=[("Agoda 訂房", ag("amorita-resort", "bohol-ph", PG)), ("Google 比價", gg("Amorita Resort Bohol")), ("地圖", mp("Amorita Resort Bohol"))]),
 ]
 P2 = [
  dict(name="Izla Soanna", tag="最省", ok=True, why="分數高又非常便宜，有行李寄放和機場接送。是經濟雙人房、房間小，訂前請確認是不是獨立衛浴。",
@@ -86,24 +79,8 @@ P3 = [
       rates=[("Booking", "9.8", "145")],
       prices=[("Booking", 3335)],
       links=[("Booking 訂房", bks("La Bonito Villa Upscale Jungle Garden", PG)), ("地圖", mp("La Bonito Villa Upscale Jungle Garden Panglao"))]),
- dict(name="The Bellevue", tag="Booking 已滿", why="Doljo 海灘的五星度假村，有自己的海灘。白天都在外面的話不太划算。",
-      dist="在 Doljo 海灘（不在 Alona）",
-      rates=[("Booking", "9.2", "1,113"), ("Agoda", "9.0", "6,594"), ("Hotels.com", "9.2", "769"), ("Trip.com", "9.1", "160"), ("Google", "4.6", "約 3,400")],
-      prices=[("Vio.com", 7692), ("官網", 7727), ("Klook", 7767), ("Agoda", 8142), ("易遊網", 8297), ("Trip.com", 8299), ("Tripadvisor", 8299), ("Hotels.com", 10286)],
-      links=[("Google 比價", gg("The Bellevue Resort Bohol")), ("Agoda", ag("the-bellevue-resort", "bohol-ph", PG))]),
- dict(name="Modala Beach Resort", tag="Booking、Agoda 已滿", why="Doljo 海灘的五星度假村，私人海灘乾淨。Traveloka 最便宜（網站擋自動查詢，價格是透過 Google 比到的）。",
-      dist="在 Doljo 海灘（不在 Alona）",
-      rates=[("Booking", "9.1", "729"), ("Agoda", "9.0", "8,119"), ("Trip.com", "9.1", "257"), ("Hotels.com", "9.4", "108"), ("Google", "4.6", "約 1,600")],
-      prices=[("Traveloka", 9397), ("Trip.com", 9571), ("易遊網", 9571), ("Tripadvisor", 9571)],
-      links=[("Google 比價（找 Traveloka）", gg("Modala Beach Resort Panglao")), ("Trip.com", TRIP_PG)]),
- dict(name="Bohol Beach Club", tag="Booking 已滿", why="Dumaluan 海灘的老牌五星度假村。",
-      dist="在 Dumaluan 海灘（不在 Alona）",
-      rates=[("Booking", "9.2", "920"), ("Trip.com", "9.0", "243"), ("Google", "4.6", "約 2,400")],
-      prices=[("Klook", 11348), ("Trip.com", 11577), ("易遊網", 11577), ("Tripadvisor", 11577), ("trivago", 11577)],
-      links=[("Google 比價（找 Klook）", gg("Bohol Beach Club")), ("Trip.com", TRIP_PG)]),
 ]
-P_OTHERS = [("Tana Mysterious Garden", "9.4（336 則）・離 Alona 3.5 公里", "每晚 5,672"),
-            ("Villa del OZ", "9.5（147 則）・4.3 公里", "每晚 1,487"),
+P_OTHERS = [("Villa del OZ", "9.5（147 則）・離 Alona 4.3 公里", "每晚 1,487"),
             ("GREENSPACE（只收成人）", "9.0（208 則）・2.8 公里", "每晚 572"),
             ("Casa D'Hiyas", "9.0（143 則）・3.3 公里", "每晚 638"),
             ("Pitaya Native Guest House", "9.2（115 則）・4.4 公里", "每晚 574"),
@@ -116,7 +93,7 @@ P_AB = [
       rates=[("Airbnb", "4.96", "449")], prices=[("Airbnb", 1908)], links=[("Airbnb", ab("16118452", PG))]),
  dict(name="Alona Vikings Lodge #5", why="獨棟小屋、特大床。入住付 ₱1,500 押金，房東回訊息偏慢。", dist="走路 10 分鐘到海灘",
       rates=[("Airbnb", "4.88", "102")], prices=[("Airbnb", 1443)], links=[("Airbnb", ab("38746589", PG))]),
- dict(name="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）", why="同一棟的三間，陽台有私人按摩浴缸、可免費取消；靠馬路，有評價提到噪音。", dist="離 Alona 1.5 公里",
+ dict(name="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）", why="同一棟的三間，陽台有私人按摩浴缸，1/6 前免費取消。缺點：在機場航線下方，每天 4～6 班飛機飛過；對面酒吧卡拉 OK 唱到晚上 10 點左右，房東會給耳塞。要住選 2 XL，在後側比較安靜。", dist="離 Alona 約 2 公里",
       rates=[("Airbnb 3 JR", "4.86", "182"), ("4 JR", "4.84", "166"), ("2 XL", "4.81", "152")], prices=[("3 JR／4 JR", 1444), ("2 XL", 1547)],
       links=[("3 JR", ab("757786450468668351", PG)), ("4 JR", ab("769845776278013939", PG)), ("2 XL", ab("685426162615152348", PG))]),
 ]
@@ -133,19 +110,7 @@ M1 = [
       rates=[("Booking", "9.0", "1,012"), ("Agoda", "9.1", "3,523"), ("Hotels.com", "9.4", "287"), ("Google", "4.7", "732")],
       prices=[("Booking", 3497), ("Agoda", 3870), ("Hotels.com", 4057), ("Trip.com", 4544)],
       links=[("Booking 訂房", bk("somerset-central-salcedo-makati", MK)), ("Agoda", ag("somerset-salcedo-makati-2-bed-executive", "manila-ph", MK)), ("地圖", mp("Somerset Central Salcedo Makati"))]),
- dict(name="Discovery Primea", why="在 Ayala 大道，清潔、舒適都 9.6 分。Trip.com 最便宜；Booking 的方案入住前一天都能免費取消。",
-      dist="Ayala Avenue",
-      rates=[("Booking", "9.2", "1,566"), ("Agoda", "9.2", "4,632"), ("Hotels.com", "9.6", "948"), ("Google", "4.6", "約 2,400")],
-      prices=[("Trip.com", 3986), ("Vio.com", 5538), ("官網", 5578), ("Agoda", 5623), ("Expedia", 5896), ("Booking", 6041), ("Hotels.com", 6050)],
-      links=[("Trip.com（搜飯店名）", TRIP_MK), ("Booking", bk("discovery-primea", MK)), ("Agoda", ag("discovery-primea-hotel", "manila-ph", MK))]),
- dict(name="Makati Shangri-La", why="就在 Ayala Center 旁邊的五星飯店。Agoda 最便宜。", dist="Ayala Center",
-      rates=[("Booking", "9.0", "1,285"), ("Hotels.com", "9.4", "1,001"), ("Google", "4.6", "約 7,400")],
-      prices=[("Agoda", 6617), ("Hotels.com", 7765), ("Booking", 8065), ("Vio.com", 8631)],
-      links=[("Google 比價", gg("Makati Shangri-La Manila")), ("Booking", bk("makati-shangri-la-manila", MK))]),
 ]
-M_OTHERS = [("The Peninsula Manila", "Booking 9.0（1,036 則）・Hotels.com 9.4", "每晚 8,723（Agoda）"),
-            ("Fairmont Makati", "Booking 9.0（315 則）・Hotels.com 9.4", "每晚 12,441"),
-            ("Raffles Makati", "Booking 9.4（103 則）", "每晚 14,563")]
 M_AB = [
  dict(name="Emerald Luxe（Salcedo）", why="Salcedo 區，評價數多。", dist="Salcedo Village",
       rates=[("Airbnb", "4.97", "285")], prices=[("Airbnb", 2062)], links=[("Airbnb", ab("24564410", MK))]),
@@ -161,24 +126,24 @@ M_AB = [
 
 H = []
 H.append('<h2 id="stay">住宿 <small>WHERE TO SLEEP</small></h2>')
-H.append('<p class="rule">篩選標準：Booking 9.0 分以上、Airbnb 4.8 分以上，評論都要 100 則以上；其他平台分數也要一致（例如 Bathala 在 Booking 9.1 分，但 Agoda、Trip.com 只有 8.8，所以不列）。'
+H.append('<p class="rule">篩選標準：Booking 8.8 分以上、Airbnb 4.5 分以上，評論都要 100 則以上，每晚不超過 NT$5,000；房間有私人按摩浴缸加分（公共的不算）。'
          '全部查過的平台：Booking、Agoda、Trip.com、Hotels.com、Airbnb 都逐頁看完；再用 Google 飯店逐家比價，同時比到 Klook、易遊網、Expedia、Vio.com、Tripadvisor、trivago、Kiwi.com、Traveloka 和飯店官網。'
-         '價格是 2026/12/17 查到的「每晚含稅」價格，會變動。</p>')
+         '價格是 2026/12/17～18 查到的「每晚含稅」價格，會變動。</p>')
 H.append('<h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>')
+H.append('<p class="grp">性價比最高</p>')
+H += [card(h, pick=True) for h in P0]
 H.append('<p class="grp">走路就到 Alona 海灘</p>')
-H += [card(h, pick=(i == 0)) for i, h in enumerate(P1)]
+H += [card(h) for h in P1]
 H.append('<p class="grp">搭嘟嘟車 5～10 分鐘（1.3～2.3 公里）</p>')
 H += [card(h) for h in P2]
 H.append('<details><summary>離 Alona 較遠但評分很高（3 公里以上）</summary><div class="inner">' + "\n".join(card(h) for h in P3) +
          '<p class="lbl">其他 9 分以上、評論 100 則以上（都要搭車，Booking 價格）</p>' + mini(P_OTHERS) +
-         '<p class="why small">沒列入：Bathala（其他平台 8.8 分）、Henann Tawala（Booking 8.7 分）、Alona Austria／Pyramid Beach／Amarela（已滿房）、Peaceland Hostel（共用衛浴）、Luxu／Halamanan（評論不到 100 則）。</p></div></details>')
+         '<p class="why small">沒列入：每晚超過 NT$5,000 的 Henann Resort Alona Beach、Henann Premier Coast（房間有私人按摩浴缸，每晚約 NT$11,000）、Amorita、Bathala、The Bellevue、Modala、Bohol Beach Club、Tana Mysterious Garden；Henann Tawala（Booking 8.7 分）、Alona Austria／Pyramid Beach／Amarela（已滿房）、Peaceland Hostel（共用衛浴）、Luxu／Halamanan（評論不到 100 則）。</p></div></details>')
 H.append('<details><summary>Airbnb（4.8 分以上、評論 100 則以上）</summary><div class="inner">' + "\n".join(card(h) for h in P_AB) + "</div></details>")
 H.append('<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 退房後先寄放行李）</h3>')
 H += [card(h, pick=(i == 0)) for i, h in enumerate(M1)]
-H.append('<details><summary>更高價的五星（9 分以上）</summary><div class="inner">' + mini(M_OTHERS) +
-         '<p class="why small">沒列入：City Garden Grand、Seda Residences（Booking 8.8 分）、New World（8.6）、Holiday Inn & Suites（8.9）、Aruga（8.7）。</p></div></details>')
 H.append('<details><summary>Airbnb（4.8 分以上、評論 100 則以上、在馬卡蒂）</summary><div class="inner">' + "\n".join(card(h) for h in M_AB) + "</div></details>")
-H.append('<details><summary>Traveloka、KKday 怎麼辦</summary><div class="inner"><p class="why">Traveloka 網站擋自動查詢，我只能透過 Google 比到它的價格（例如 Modala）。想自己確認可以用 Traveloka App 搜上面的飯店名。KKday 的訂房沒有查。</p></div></details>')
+H.append('<details><summary>Traveloka、KKday 怎麼辦</summary><div class="inner"><p class="why">Traveloka 網站擋自動查詢，我只能透過 Google 比到它的價格。想自己確認可以用 Traveloka App 搜上面的飯店名。KKday 的訂房沒有查。</p></div></details>')
 stay = "\n".join(H) + "\n\n"
 
 p = "index.html"; s = open(p, encoding="utf-8").read()
