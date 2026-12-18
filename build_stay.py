@@ -38,7 +38,7 @@ def mini(rows):
 
 P0 = [
  dict(name="Shas Resort", tag="首選", why="新的小型度假村，大泳池、房間有陽台。住客最常稱讚安靜、床好睡、員工親切；櫃台 24 小時有人，2/6 清晨接送和晚上叫嘟嘟車都方便。過年沒有加價。選「加大雙人床房－附陽台」：3 晚 NT$3,520，1/29 前免費取消、1/27 前不用付款。這個方案不含早餐。",
-      dist="離 Alona 海灘 1.3 公里・嘟嘟車約 5 分鐘",
+      dist="到 Alona 海灘開車約 3 公里・嘟嘟車約 5 分鐘",
       rates=[("Booking", "8.9", "108"), ("Agoda", "8.9", "125"), ("Google", "4.8", "34")],
       prices=[("Booking", 1173), ("ZenHotels", 1023), ("Trip.com", 1029), ("Agoda", 1098), ("Klook", 1229), ("官網", 1291)],
       extra="Booking 每晚只貴約 NT$150，但可以免費取消、晚點付款，所以建議在 Booking 訂。Booking 的分項：舒適 9.4、清潔 9.4、員工 9.5、地點 8.0。",
@@ -130,6 +130,7 @@ H.append('<p class="rule">篩選標準：Booking 8.8 分以上、Airbnb 4.5 分�
          '全部查過的平台：Booking、Agoda、Trip.com、Hotels.com、Airbnb 都逐頁看完；再用 Google 飯店逐家比價，同時比到 Klook、易遊網、Expedia、Vio.com、Tripadvisor、trivago、Kiwi.com、Traveloka 和飯店官網。'
          '價格是 2026/12/17～18 查到的「每晚含稅」價格，會變動。</p>')
 H.append('<h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>')
+H.append('<p class="why small">薄荷島本島（Tagbilaran、Baclayon、Loboc、巧克力山、Anda 等）也查過，符合標準的有 20 間，但到機場和 2/6 跳島出發點要多 15 分鐘到 2 小時，沒有一間比 Shas 划算，所以沒列。</p>')
 H.append('<p class="grp">性價比最高</p>')
 H += [card(h, pick=True) for h in P0]
 H.append('<p class="grp">走路就到 Alona 海灘</p>')
