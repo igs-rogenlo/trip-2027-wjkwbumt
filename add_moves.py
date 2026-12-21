@@ -8,7 +8,6 @@ P = {  # 名稱: (緯度, 經度)
     "邦勞機場": (9.5776730, 123.7733382),
     "Alona 海灘": (9.5484479, 123.7733915),
     "Bohol South Beach Hotel": (9.5463119, 123.7558751),
-    "Alona BPI 集合點": (9.5508784, 123.7717662),  # OSM 12/21，Klook 拼團集合點
     "Makati Diamond Residences": (14.5538942, 121.0208837),
     "Greenbelt": (14.5529988, 121.0214001),
     "Legazpi Airbnb": (14.5540735, 121.0167423),
@@ -18,7 +17,7 @@ P = {  # 名稱: (緯度, 經度)
     "Binondo 教堂": (14.6002054, 120.9746985),
 }
 GRAB_NAME = {"Shas Resort": "Shas Resort, 3 Tawala Rd, Panglao", "Alona 海灘": "Alona Beach, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
-             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Alona BPI 集合點": "BPI Alona, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
+             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
              "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Legazpi Active Park, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
 KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
 
@@ -49,8 +48,7 @@ DAYS = {
    leg("（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈", "依機票上的航廈為準", [("開車路線", gmap_name("NAIA Terminal 3", "NAIA Terminal 2", "driving"))]),
  ],
  "d0206": [
-   leg("05:40 飯店 → Alona BPI 銀行（集合點）", "開車約 3 公里、5 分鐘。前一晚請櫃台預約嘟嘟車，清晨車少、Grab 可能要等；6:15 前沒到不退費", [("Grab 叫車", grab("Alona BPI 集合點")), ("開車路線", gmap("Shas Resort", "Alona BPI 集合點", "driving"))]),
-   leg("12:00 BPI 解散 → 回飯店", "路邊攔嘟嘟車，先講好價；也可以叫 Grab", [("Grab 叫車", grab("Shas Resort")), ("開車路線", gmap("Alona BPI 集合點", "Shas Resort", "driving"))]),
+   leg("09:00 司機到飯店接", "陸地半日遊包車接送，15:00 送回飯店", []),
    *EVE,
  ],
  "d0207": [
