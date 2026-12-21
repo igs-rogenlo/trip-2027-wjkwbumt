@@ -37,18 +37,18 @@ def leg(title, note, links):
     return f'<li><span class="mv-t">{e(title)}</span>{n}{a}</li>'
 
 EVE = [  # 邦勞島每晚：飯店 ↔ Alona 海灘
-   leg("飯店 → Alona 海灘（晚餐）", "嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（機場到 Alona 一台約 ₱150～250，這段更近）；也可以叫 Grab，App 會先顯示價格", [("Grab 叫車", grab("Alona 海灘")), ("開車路線", gmap("Shas Resort", "Alona 海灘", "driving"))]),
+   leg("飯店 → Alona 海灘（晚餐）", "嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（一台約 ₱100～200）；也可以叫 Grab，App 會先顯示價格", [("Grab 叫車", grab("Alona 海灘")), ("開車路線", gmap("Shas Resort", "Alona 海灘", "driving"))]),
    leg("Alona 海灘 → 回飯店", "路邊攔嘟嘟車，先講好價再上車；攔不到再叫 Grab（晚上車少，可能要等）", [("Grab 叫車", grab("Shas Resort")), ("開車路線", gmap("Alona 海灘", "Shas Resort", "driving"))]),
 ]
 
 DAYS = {
  "d0205": [
-   leg("邦勞機場 → Shas Resort", "開車約 4 公里、5 分鐘。飯店有付費接機，也可先在 Klook 預約（一台車 NT$228 起），或到了再叫 Grab", [("開車路線", gmap("邦勞機場", "Shas Resort", "driving")), ("Grab 叫車", grab("Shas Resort")), ("Klook 接機", KLOOK)]),
+   leg("邦勞機場 → Shas Resort", "開車約 4 公里、5 分鐘。嘟嘟車一台約 ₱150～300、Grab 約 ₱200～450；飯店有付費接機，也可先在 Klook 預約（一台車 NT$228 起）", [("開車路線", gmap("邦勞機場", "Shas Resort", "driving")), ("Grab 叫車", grab("Shas Resort")), ("Klook 接機", KLOOK)]),
    *EVE,
    leg("（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈", "依機票上的航廈為準", [("開車路線", gmap_name("NAIA Terminal 3", "NAIA Terminal 2", "driving"))]),
  ],
  "d0206": [
-   leg("10:00 司機到飯店接", "4 小時包車，約 14:00 送回飯店", []),
+   leg("10:00 嘟嘟車到飯店接（包半天）", "前一天請櫃台叫，講好總價和停靠點（鐘乳石洞 → 道伊斯教堂 → 蜜蜂農場 → 回飯店），回飯店再付", []),
    *EVE,
  ],
  "d0207": [
