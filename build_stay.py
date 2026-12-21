@@ -37,7 +37,7 @@ def mini(rows):
     return '<table class="cmp">' + "".join(f'<tr><th>{e(a)}</th><td>{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in rows) + "</table>"
 
 P0 = [
- dict(name="Shas Resort", tag="首選", why="新的小型度假村，大泳池、房間有陽台。住客最常稱讚安靜、床好睡、員工親切；櫃台 24 小時有人，2/6 清晨接送和晚上叫嘟嘟車都方便。過年沒有加價。選「加大雙人床房－附陽台」：3 晚 NT$3,520，1/29 前免費取消、1/27 前不用付款。這個方案不含早餐。",
+ dict(name="Shas Resort", tag="已訂", ok=True, why="新的小型度假村，大泳池、房間有陽台。住客最常稱讚安靜、床好睡、員工親切；櫃台 24 小時有人，2/6 清晨接送和晚上叫嘟嘟車都方便。過年沒有加價。選「加大雙人床房－附陽台」：3 晚 NT$3,520，1/29 前免費取消、1/27 前不用付款。這個方案不含早餐。",
       dist="到 Alona 海灘開車約 3 公里・嘟嘟車約 5 分鐘",
       rates=[("Booking", "8.9", "108"), ("Agoda", "8.9", "125"), ("Google", "4.8", "34")],
       prices=[("Booking", 1173), ("ZenHotels", 1023), ("Trip.com", 1029), ("Agoda", 1098), ("Klook", 1229), ("官網", 1291)],
@@ -98,7 +98,7 @@ P_AB = [
       links=[("3 JR", ab("757786450468668351", PG)), ("4 JR", ab("769845776278013939", PG)), ("2 XL", ab("685426162615152348", PG))]),
 ]
 M1 = [
- dict(name="Airbnb：泳池＋健身房單間（Legazpi 公園旁）", tag="首選", why="排名前 5%，走路到 Greenbelt，價格只要 Diamond 的一半，過年沒加價。退房時間中午 12 點、2/3 前免費取消。訂前先問房東 2/10 能不能寄放行李到傍晚，不行就改訂 Diamond。", dist="走路到 Greenbelt",
+ dict(name="Airbnb：泳池＋健身房單間（Legazpi 公園旁）", tag="已訂", ok=True, why="排名前 5%，走路到 Greenbelt，價格只要 Diamond 的一半，過年沒加價。退房時間中午 12 點、2/3 前免費取消。房源在 Mosaic Tower，可寄放行李；跟房東確認 2/10 寄放到 19:00。", dist="走路到 Greenbelt",
       rates=[("Airbnb", "4.96", "147")], prices=[("Airbnb", 2152)], links=[("Airbnb", ab("1169479717716397353", MK))]),
  dict(name="Makati Diamond Residences", tag="飯店首選", ok=True, why="五個平台分數都很高，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。",
       dist="Legazpi Village・走路到 Greenbelt",

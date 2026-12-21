@@ -10,7 +10,7 @@ P = {  # 名稱: (緯度, 經度)
     "Bohol South Beach Hotel": (9.5463119, 123.7558751),
     "Makati Diamond Residences": (14.5538942, 121.0208837),
     "Greenbelt": (14.5529988, 121.0214001),
-    "Legazpi Airbnb": (14.5540735, 121.0167423),
+    "Legazpi Airbnb": (14.5527283, 121.0181891),  # Mosaic Tower，115 Trasierra St（OSM 12/21）
     "NAIA 第 3 航廈": (14.5192261, 121.0137547),
     "聖奧古斯丁教堂": (14.5889053, 120.9753570),
     "聖地牙哥堡": (14.5944616, 120.9700900),
@@ -18,7 +18,7 @@ P = {  # 名稱: (緯度, 經度)
 }
 GRAB_NAME = {"Shas Resort": "Shas Resort, 3 Tawala Rd, Panglao", "Alona 海灘": "Alona Beach, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
              "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
-             "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Legazpi Active Park, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
+             "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Mosaic Tower, 115 Trasierra St, Legazpi Village, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
 KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
 
 def ll(n): return "%.7f,%.7f" % P[n]
@@ -56,8 +56,8 @@ DAYS = {
  ],
  "d0208": [
    leg("飯店 → 邦勞機場（15:15 前到）", "開車約 4 公里、5 分鐘。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab", [("開車路線", gmap("Shas Resort", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
-   leg("馬尼拉機場 → Airbnb（Legazpi 公園一帶）", "目前先指到房源所在的 Legazpi 公園；訂好後在 Grab 把目的地改成房東給的大樓地址", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
-   leg("住處 → Greenbelt（晚餐）", "走路約 10 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
+   leg("馬尼拉機場 → Airbnb（Mosaic Tower）", "開車約 8 公里，不塞車 15 分鐘，傍晚下班時間會更久。地址 115 Trasierra St；房號和門鎖密碼看房東的 Airbnb 訊息，15:00 後入住", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
+   leg("住處 → Greenbelt（晚餐）", "走路約 550 公尺、7 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
  ],
  "d0209": [
    leg("住處 → Greenbelt（晚餐）", "白天由大雅台私人團接送（在大樓門口上車）", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
