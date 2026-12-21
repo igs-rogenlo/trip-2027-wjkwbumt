@@ -8,7 +8,6 @@ P = {  # 名稱: (緯度, 經度)
     "邦勞機場": (9.5776730, 123.7733382),
     "Alona 海灘": (9.5484479, 123.7733915),
     "Bohol South Beach Hotel": (9.5463119, 123.7558751),
-    "Napaling 玻璃底船": (9.6170699, 123.7742267),  # Panglao Watersport & Tours，Google 地圖 12/21
     "Makati Diamond Residences": (14.5538942, 121.0208837),
     "Greenbelt": (14.5529988, 121.0214001),
     "Legazpi Airbnb": (14.5540735, 121.0167423),
@@ -18,7 +17,7 @@ P = {  # 名稱: (緯度, 經度)
     "Binondo 教堂": (14.6002054, 120.9746985),
 }
 GRAB_NAME = {"Shas Resort": "Shas Resort, 3 Tawala Rd, Panglao", "Alona 海灘": "Alona Beach, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
-             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Napaling 玻璃底船": "Panglao Watersport & Tours, Napaling Drive, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
+             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
              "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Legazpi Active Park, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
 KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
 
@@ -56,8 +55,6 @@ DAYS = {
    *EVE,
  ],
  "d0208": [
-   leg("（可選）07:20 飯店 → Napaling 玻璃底船", "開車約 9 公里、15 分鐘，場次前 20 分鐘要到。請櫃台叫嘟嘟車、先講好價；Grab 在 Napaling 不一定叫得到", [("Grab 叫車", grab("Napaling 玻璃底船")), ("開車路線", gmap("Shas Resort", "Napaling 玻璃底船", "driving"))]),
-   leg("（可選）10:00 Napaling → 回飯店退房", "請船家幫忙叫嘟嘟車；12:00 前退房", [("Grab 叫車", grab("Shas Resort")), ("開車路線", gmap("Napaling 玻璃底船", "Shas Resort", "driving"))]),
    leg("飯店 → 邦勞機場（15:15 前到）", "開車約 4 公里、5 分鐘。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab", [("開車路線", gmap("Shas Resort", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
    leg("馬尼拉機場 → Airbnb（Legazpi 公園一帶）", "目前先指到房源所在的 Legazpi 公園；訂好後在 Grab 把目的地改成房東給的大樓地址", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
    leg("住處 → Greenbelt（晚餐）", "走路約 10 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
