@@ -8,6 +8,7 @@ P = {  # 名稱: (緯度, 經度)
     "邦勞機場": (9.5776730, 123.7733382),
     "Alona 海灘": (9.5484479, 123.7733915),
     "Bohol South Beach Hotel": (9.5463119, 123.7558751),
+    "Napaling 玻璃底船": (9.6170699, 123.7742267),  # Panglao Watersport & Tours，Google 地圖 12/21
     "Makati Diamond Residences": (14.5538942, 121.0208837),
     "Greenbelt": (14.5529988, 121.0214001),
     "Legazpi Airbnb": (14.5540735, 121.0167423),
@@ -17,7 +18,7 @@ P = {  # 名稱: (緯度, 經度)
     "Binondo 教堂": (14.6002054, 120.9746985),
 }
 GRAB_NAME = {"Shas Resort": "Shas Resort, 3 Tawala Rd, Panglao", "Alona 海灘": "Alona Beach, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
-             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
+             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Napaling 玻璃底船": "Panglao Watersport & Tours, Napaling Drive, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
              "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Legazpi Active Park, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
 KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
 
@@ -33,7 +34,8 @@ def leg(title, note, links):
     e = html.escape
     a = "".join(f'<a class="btn sm{" primary" if i == 0 else ""}" href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(title)}：{e(t)}（另開新分頁）">{e(t)}</a>' for i, (t, u) in enumerate(links))
     n = f'<span class="mv-note">{e(note)}</span>' if note else ""
-    return f'<li><span class="mv-t">{e(title)}</span>{n}<span class="mv-a">{a}</span></li>'
+    a = f'<span class="mv-a">{a}</span>' if links else ""
+    return f'<li><span class="mv-t">{e(title)}</span>{n}{a}</li>'
 
 EVE = [  # 邦勞島每晚：飯店 ↔ Alona 海灘
    leg("飯店 → Alona 海灘（晚餐）", "嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（機場到 Alona 一台約 ₱150～250，這段更近）；也可以叫 Grab，App 會先顯示價格", [("Grab 叫車", grab("Alona 海灘")), ("開車路線", gmap("Shas Resort", "Alona 海灘", "driving"))]),
@@ -47,13 +49,15 @@ DAYS = {
    leg("（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈", "依機票上的航廈為準", [("開車路線", gmap_name("NAIA Terminal 3", "NAIA Terminal 2", "driving"))]),
  ],
  "d0206": [
-   leg("05:30 飯店接送", "一日遊業者到飯店接；不接送時改去 Bohol South Beach Hotel 海灘集合（請櫃台叫嘟嘟車）", [("集合點路線", gmap("Shas Resort", "Bohol South Beach Hotel", "driving")), ("Grab 叫車", grab("Bohol South Beach Hotel"))]),
+   leg("05:30 飯店接送", "Klook 業者到飯店接（共乘車到碼頭）。前一天 16:00 前業者會傳簡訊確認時間，沒收到就主動在 Klook 問", []),
    *EVE,
  ],
  "d0207": [
    *EVE,
  ],
  "d0208": [
+   leg("（可選）07:20 飯店 → Napaling 玻璃底船", "開車約 9 公里、15 分鐘，場次前 20 分鐘要到。請櫃台叫嘟嘟車、先講好價；Grab 在 Napaling 不一定叫得到", [("Grab 叫車", grab("Napaling 玻璃底船")), ("開車路線", gmap("Shas Resort", "Napaling 玻璃底船", "driving"))]),
+   leg("（可選）10:00 Napaling → 回飯店退房", "請船家幫忙叫嘟嘟車；12:00 前退房", [("Grab 叫車", grab("Shas Resort")), ("開車路線", gmap("Napaling 玻璃底船", "Shas Resort", "driving"))]),
    leg("飯店 → 邦勞機場（15:15 前到）", "開車約 4 公里、5 分鐘。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab", [("開車路線", gmap("Shas Resort", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
    leg("馬尼拉機場 → Airbnb（Legazpi 公園一帶）", "目前先指到房源所在的 Legazpi 公園；訂好後在 Grab 把目的地改成房東給的大樓地址", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
    leg("住處 → Greenbelt（晚餐）", "走路約 10 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
@@ -72,6 +76,7 @@ DAYS = {
 
 p = "index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r'\n?<div class="moves">.*?</div><!--/moves-->', "", s, flags=re.S)  # 可重跑：先移除舊的
+s = re.sub(r'(?:\n  )+(?=</div>\n</article>)', "\n  ", s)  # 重跑會留下空白行，併成一行
 for day, legs in DAYS.items():
     a = s.index(f'<article class="ticket" id="{day}"'); b = s.index("</article>", a)
     end = s.rindex("</div>", a, b)  # .body 的結尾
