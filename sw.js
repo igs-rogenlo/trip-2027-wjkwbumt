@@ -1,6 +1,6 @@
 'use strict';
 const root=self.registration.scope;
-const build='d461e565494d56698444',digest='f89fafa48fd219df202b2f7795f62d490b28f1f0e0da011f6f3e900565ec24d1';
+const build='0c6237ffcc246b3be393',digest='06e8bd27583512800268133140302f6a1e1bdadbb1cac6981a73a2c8fde9d432';
 const cacheName='journal:'+new URL(root).pathname+build;
 const previous='ph-trip-2027-v1';
 async function valid(res){
@@ -17,7 +17,8 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  await caches.delete(previous);
+  const mine='journal:'+new URL(root).pathname;
+  for(const k of await caches.keys())if(k===previous||(k.startsWith(mine)&&k!==cacheName))await caches.delete(k);
   await self.clients.claim();
 })()));
 self.addEventListener('message',event=>{
@@ -47,6 +48,7 @@ self.addEventListener('fetch',event=>{
         &&(await fresh.clone().text()).includes('name="locked-journal"'))return fresh;
     }catch{}finally{clearTimeout(timer)}
     if(await valid(stored))return stored;
+    try{const again=await fetch(req,{cache:'no-cache'});if(again.ok)return again}catch{}
     return new Response('離線版未就緒，請連網再次開啟或使用備用 PDF。',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});
   })());
 });
