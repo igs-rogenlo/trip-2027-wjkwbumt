@@ -154,6 +154,22 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 #compare th{white-space:normal}summary{cursor:pointer}#pass,#pick,.body,.ticket,.tl li span{min-width:0}h2{flex-wrap:wrap}
 @media(max-width:450px){.ticket{grid-template-columns:54px minmax(0,1fr)}.body{padding:14px 11px}.stub .d{font-size:24px}.tl li{gap:5px;grid-template-columns:48px 1fr;font-size:15px}.tl time,.tl .t{font-size:13px}.stay{padding:12px}.cmp td,.cmp th{white-space:normal!important;overflow-wrap:anywhere}.passbody,.pocket{padding:12px}.actions{gap:6px}.actions .btn{padding:8px 10px;font-size:14px}.route{font-size:14px}}
 @media print{.pocket,.switch,dialog,#privateActions,nav.days{display:none!important}}
+/* 訂單總覽 */
+#bookings{margin:22px 0 0}
+#bookings h2{margin:0 0 10px}
+.ledger{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
+.ledger header,.reservation{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:12px 15px}
+.ledger header{background:var(--sea-soft);color:var(--sea);font-weight:700}
+.ledger header b{font:700 clamp(19px,5vw,23px)/1.4 var(--mono)}
+.ledger header small{flex-basis:100%;font:500 14px/1.55 var(--sans)}
+.reservation+.reservation{border-top:1px dashed var(--line)}
+.reservation a{font-weight:700}
+.reservation strong{font:700 15px/1.5 var(--mono);white-space:nowrap}
+.reservation p{width:100%;font-size:14px;color:var(--muted);margin:0}
+.reservation em{font-style:normal;font-weight:700;color:var(--sun)}
+.reservation .paid{color:var(--ok)}
+.strip{flex-wrap:wrap;gap:4px 8px}
+@media print{.reservation,.ledger header{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -165,6 +181,7 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <nav class="days" aria-label="日期與分類導覽">
   <ol>
     <li><a class="tab" href="#pick">報到</a></li>
+<li><a class="tab" href="#bookings">訂單</a></li>
     <li><a href="#d0205" data-date="2027-02-05"><b>2/5</b>五</a></li>
     <li><a href="#d0206" data-date="2027-02-06"><b>2/6</b>六</a></li>
     <li><a href="#d0207" data-date="2027-02-07"><b>2/7</b>日</a></li>
@@ -188,7 +205,7 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <button data-choice="0" aria-pressed="true">2/5<b>去程</b></button><button data-choice="1" aria-pressed="false">2/5<b>邦勞</b></button><button data-choice="2" aria-pressed="false">2/8<b>馬卡蒂</b></button><button data-choice="3" aria-pressed="false">2/10<b>回程</b></button>
 </div>
 <div id="pass">
-<div class="strip"><span id="issuer">CEBU PACIFIC · 5J311</span><span>已確認</span></div>
+<div class="strip"><span id="issuer">CEBU PACIFIC · 5J311</span><span id="passStatus">已出票</span></div>
 <div class="passbody">
 <div id="journey" aria-live="polite"></div>
 <div id="shortcuts" class="actions"></div>
@@ -199,8 +216,7 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <input type="file" id="file" accept="application/pdf,.pdf" hidden>
 <p class="fine">選取手機裡的 PH-2027-Check-in.pdf 後，可出示訂位代碼、姓名及機票或住宿憑證。檔案只在本頁讀取，重新整理後須再選一次。請保留原始 PDF 備用。</p>
 </div></div>
-<div class="actions"><a class="btn" href="https://etravel.gov.ph/" target="_blank" rel="noopener">eTravel 免費登記</a><a class="btn" href="#todo">出發清單</a><a class="btn" href="#compare">最新比價</a></div>
-<p class="note"><strong>國內線還缺兩段訂位確認。</strong>2/5 馬尼拉 → 邦勞、2/8 邦勞 → 馬尼拉均未找到出票信。<a href="#flights">查國內線</a>，另確認行李和航廈。機場接送與三個一日遊行程都尚未確認。</p>
+<div class="actions"><a class="btn" href="#bookings">訂單總覽</a><a class="btn" href="https://etravel.gov.ph/" target="_blank" rel="noopener">eTravel 免費登記</a><a class="btn" href="#todo">出發清單</a><a class="btn" href="#compare">最新比價</a></div>
 <details><summary>入境文件與報到時間</summary><div class="inner">
 <p><b>2/2 05:50 起</b>，依預計抵菲時間前 72 小時計算。兩人登機前完成免費 <a href="https://etravel.gov.ph/frequently-asked-questions">eTravel</a>，各自存好 QR 碼。</p>
 <p>持台灣普通護照短期觀光，現行 14 天免簽試辦至 2027/6/30。準備返程後仍有 6 個月效期的護照、回程票、住宿證明與財力證明。出發前再核對<a href="https://www.boca.gov.tw/sp-foof-countrycp-02-11-6fcbf-02-1.html">領務局</a>和<a href="https://www.philippinetourism.com.tw/travel_info/entry_notice">菲律賓觀光部</a>。</p>
@@ -209,7 +225,31 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <noscript><p>請開啟 JavaScript 使用報到卡。也可直接出示手機中的私人 PDF，並往下查看住宿與航班。</p></noscript>
 <dialog id="desk" aria-labelledby="deskTitle"><div class="spread bar"><b id="deskTitle">Check-in</b><button id="closeDesk" class="btn" autofocus>關閉 ×</button></div><div id="english" lang="en"></div><div id="docs" class="actions"></div><div id="preview"></div></dialog>
 </section>
-<h2>每日行程 <small>DAY BY DAY</small></h2><p class="rule">國際線與住宿已確認。國內線、接送與景點為規劃，車資與時間為預估。付款前請先確認 2/5、2/8 兩段國內線。</p>
+<section id="bookings" aria-labelledby="h-bookings">
+<h2 id="h-bookings">訂單總覽 <small>2026/12/22 核對</small></h2>
+<div class="ledger">
+<header><span>兩人已訂合計</span><b>NT$27,627.29</b>
+<small>已付 NT$20,396　待扣 NT$7,231.29</small></header>
+<div class="reservation">
+<a href="#flights">桃園 ⇄ 馬尼拉</a><strong>NT$20,396</strong>
+<p><em class="paid">11/4 已付</em> · 易遊網 · 宿霧太平洋航空</p>
+<p>2/5 去程 5J311　03:15 → 05:50<br>2/10 回程 5J310　23:35 → 2/11 02:00</p>
+<p>去回程各有 1 件 20 kg 託運額度，已加購在同一位旅客名下。</p>
+</div>
+<div class="reservation">
+<a href="#makati-booking">Mosaic Tower</a><strong>NT$4,310.29</strong>
+<p><em>1/26 預計扣款</em> · Airbnb · 2/8–10 共 2 晚</p>
+<p>2/3 15:00 前可免費取消</p>
+</div>
+<div class="reservation">
+<a href="#shas-booking">Shas Resort</a><strong>NT$2,921</strong>
+<p><em>2/1 預計扣款</em> · Trip.com · 2/5–8 共 3 晚</p>
+<p>2/3 18:00 前可免費取消</p>
+</div>
+</div>
+<p class="note"><strong>尚待確認</strong>　<a href="#flights">2/5、2/8 馬尼拉 ⇄ 邦勞國內線</a>、機場接送與<a href="#tours">三天的遊覽行程</a>都未找到確認信，費用未計入。訂購前請先核對平台訂單。</p>
+</section>
+<h2>每日行程 <small>DAY BY DAY</small></h2><p class="rule">國際線與住宿已確認。國內線、接送與景點時間為暫定，請以實際訂單為準。</p>
 
 <article class="ticket" id="d0205" data-date="2027-02-05">
   <div class="stub"><div class="m">FEB</div><div class="d">05</div><div class="w">五</div></div>
@@ -218,10 +258,10 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
     <ol class="tl">
       <li><time>前晚</time><span><b>2/4 23:15 到桃園 T1</b>，2/5 00:15 開櫃，02:15 截止</span></li>
       <li><time>03:15</time><span>宿霧太平洋 5J311 起飛<span class="badge ok">PDF 已核對</span></span></li>
-      <li><time>05:50</time><span>抵達馬尼拉 NAIA T3，先入境、領行李、過海關。國內線另行報到，購票後確認航廈</span></li>
-      <li><time>待訂</time><span>馬尼拉 → 薄荷島邦勞機場<span class="badge">未見出票</span></span></li>
+      <li><time>05:50</time><span>抵達馬尼拉 NAIA T3，先入境、領行李、過海關。國內線另行報到，請依國內線機票確認航廈</span></li>
+      <li><span class="t">待確認</span><span>馬尼拉 → 薄荷島邦勞機場<span class="badge">未見確認信</span></span></li>
       <li><time>抵達後</time><span>抵達邦勞國際機場（TAG），搭飯店接送或機場計程車</span></li>
-      <li><span class="t">傍晚</span><span>入住 Shas Resort（14:00–18:00；若晚到先聯絡住宿方），到 Alona 海灘散步、吃晚餐</span></li>
+      <li><span class="t">入住</span><span>14:00–18:00 到 <a href="#shas-booking">Shas Resort</a> 辦理入住。若會晚到，請先聯絡飯店。晚上到 Alona 海灘散步、吃晚餐</span></li>
     </ol>
     <p class="note">今晚請櫃台預約明天 10:00 的嘟嘟車包半天，先講好總價。</p>
   
@@ -232,9 +272,10 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <article class="ticket" id="d0206" data-date="2027-02-06">
   <div class="stub"><div class="m">FEB</div><div class="d">06</div><div class="w">六</div></div>
   <div class="body">
-    <h3>邦勞島嘟嘟車半日遊<span class="badge">大年初一</span><a href="#tours" class="badge">未訂 · 比價</a></h3>
+    <h3>邦勞島嘟嘟車半日遊<span class="badge">大年初一</span><a href="#tours" class="badge">待確認 · 比價</a></h3>
     <ol class="tl">
-      <li><time>10:00</time><span>嘟嘟車到飯店接：前一天請櫃台叫，講好總價（估 ₱800～1,200）、路線和「每站等我們」，回飯店再付錢</span></li>
+      <li><span class="t">提醒</span><span>請在入住前至少兩天透過 Airbnb 提交兩人有效證件照片，供 <a href="#makati-booking">Mosaic Tower</a> 入住登記。建議出發前完成，最晚今天送出。</span></li>
+      <li><time>10:00</time><span>嘟嘟車到飯店接，前一天請櫃台叫，講好總價（估 ₱800～1,200）、路線和「每站等我們」，回飯店再付錢</span></li>
       <li><span class="t">上午</span><span>鐘乳石洞 Hinagdanan（門票約 ₱50／人，只看不下水）→ 道伊斯古教堂</span></li>
       <li><span class="t">中午</span><span>蜜蜂農場吃午餐（自費）：海景餐廳，評論最推薦這站</span></li>
       <li><time>14:00</time><span>回到飯店（想多玩就跟司機講好加多少錢）</span></li>
@@ -251,13 +292,14 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <article class="ticket" id="d0207" data-date="2027-02-07">
   <div class="stub"><div class="m">FEB</div><div class="d">07</div><div class="w">日</div></div>
   <div class="body">
-    <h3>薄荷島本島一日遊<a href="#tours" class="badge">未訂 · 比價</a></h3>
+    <h3>薄荷島本島一日遊<a href="#tours" class="badge">待確認 · 比價</a></h3>
     <ol class="tl">
       <li><span class="t">08:50</span><span>若訂 Klook 私人團，提前 10 分鐘等候 09:00 接送。拼團改為 07:50 到邦勞麥當勞，依訂單集合點為準</span></li>
       <li><span class="t">上午</span><span>巧克力山 → 眼鏡猴保育區</span></li>
       <li><span class="t">中午</span><span>羅伯河遊船午餐</span></li>
       <li><span class="t">下午</span><span>人造森林、教堂等（依團）</span></li>
-      <li><span class="t">16:00</span><span>私人團預計回飯店，拼團則回集合點</span></li>
+      <li><time>16:00</time><span>私人團預計回飯店，拼團則回集合點</span></li>
+      <li><span class="t">晚上</span><span>查看 <a href="#makati-booking">Mosaic Tower</a> 明天的自助入住指引。若尚未收到，透過 Airbnb 聯絡房東。</span></li>
     </ol>
     <p class="note">行程暫定。偏好 Corella 保育區，訂前問清楚實際停靠點及是否包含遊船午餐。不碰觸或餵食眼鏡猴。</p>
     <div class="actions"><a class="btn primary" href="https://www.klook.com/zh-TW/activity/70844-countryside-tour-bohol/" target="_blank" rel="noopener">Klook 比較私人團與拼團</a></div>
@@ -273,8 +315,8 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
     <ol class="tl">
       <li><span class="t">上午</span><span>自由活動。Shas Resort 09:00–12:00 退房，行李先問櫃台能不能寄放</span></li>
       <li><time>待定</time><span>依國內線機票與航空公司規定，提前到邦勞機場</span></li>
-      <li><time>待訂</time><span>薄荷島 → 馬尼拉<span class="badge">未見出票</span></span></li>
-      <li><time>落地後</time><span>抵達馬尼拉，搭 Grab 到 Mosaic Tower（15:00 後自助入住，詳細指引預計 2/7 收到）</span></li>
+      <li><span class="t">待確認</span><span>薄荷島 → 馬尼拉<span class="badge">未見確認信</span></span></li>
+      <li><time>落地後</time><span>搭 Grab 到 Mosaic Tower。15:00 後依 Airbnb 指引自助入住，提早抵達可先在櫃檯寄放行李</span></li>
       <li><span class="t">晚上</span><span>Greenbelt 商場一帶吃晚餐</span></li>
     </ol>
   
@@ -285,7 +327,7 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <article class="ticket" id="d0209" data-date="2027-02-09">
   <div class="stub"><div class="m">FEB</div><div class="d">09</div><div class="w">二</div></div>
   <div class="body">
-    <h3>大雅台一日遊<a href="#tours" class="badge">未訂 · 比價</a></h3>
+    <h3>大雅台一日遊<a href="#tours" class="badge">待確認 · 比價</a></h3>
     <ol class="tl">
       <li><span class="t">早上</span><span>馬卡蒂飯店接送（時間依訂的團，私人團約 7 小時）</span></li>
       <li><span class="t">白天</span><span>塔爾火山觀景台、天空公園（People's Park in the Sky）、水果市場</span></li>
@@ -303,9 +345,9 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
   <div class="body">
     <h3>馬尼拉市區 → 搭機回台</h3><div class="actions"><a class="btn" data-pass="3" href="#pick">回程報到</a></div>
     <ol class="tl">
-      <li><span class="t">上午</span><span>12:00 前退房。房東表示可寄放行李於櫃檯，但可寄放至幾點仍待櫃檯確認</span></li>
+      <li><span class="t">上午</span><span>12:00 前退房。房東同意行李寄放櫃檯，請先<a href="#makati-booking">確認最晚取件時間</a>再出門</span></li>
       <li><span class="t">白天</span><span>王城區 Intramuros（聖奧古斯丁教堂、聖地牙哥堡）→ 唐人街 Binondo</span></li>
-      <li><time>17:30</time><span>預計回住處拿行李，視路況再提早</span></li>
+      <li><time>17:30</time><span>暫定回住處拿行李，依櫃檯回覆和路況提早</span></li>
       <li><time>19:35</time><span>前到馬尼拉 NAIA T3，20:35 開櫃，22:35 截止</span></li>
       <li><time>23:35</time><span>宿霧太平洋 5J310 起飛<span class="badge ok">已購</span></span></li>
     </ol>
@@ -323,21 +365,29 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 </article>
 
 <h2 id="stay">住宿 <small>WHERE TO SLEEP</small></h2>
-<p class="rule">已確認的 5 晚合計 NT$7,231.29，兩筆均待扣款。加上已付國際線 NT$20,396，兩人已訂合計 <b>NT$27,627.29</b>。不含國內線、接送、活動或餐飲。</p><h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>
+<p class="rule">已訂 5 晚，兩筆住宿共 <b>NT$7,231.29</b>，均待扣款。<a href="#bookings">查看扣款與免費取消期限</a></p><h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>
 <section class="stay pick">
 <h4 id="shas-booking">Shas Resort<span class="badge ok">Trip.com 已確認</span></h4>
-<p class="why">標準房，露台、花園景觀，1 間 3 晚、不含餐。憑證僅列一位住客姓名，房型最多容納兩位成人。請帶有效證件。若航班延誤會超過 18:00，請先聯絡飯店。</p><p class="per">NT$2,921 <small>Trip.com・3 晚含稅總額（約 NT$974／晚）</small></p>
+<p class="why">花園景觀標準房，附露台、1 張大床，住 3 晚，不含餐。憑證只列一人姓名，房型可住兩位成人。請先確認雙人入住，報到時攜帶有效證件。若航班延誤會超過 18:00，請先聯絡飯店。</p><p class="per">NT$2,921 <small>Trip.com・3 晚含稅總額（約 NT$974／晚）</small></p>
 <table class="cmp"><tr><th>入住</th><td>2/5 14:00–18:00</td></tr><tr><th>退房</th><td>2/8 09:00–12:00</td></tr><tr><th>預定扣款</th><td>2/1（Apple Pay、Trip Coins）</td></tr><tr><th>取消</th><td>2/3 18:00 前免費；其後至 2/5 18:00 前收 NT$1,046；再之後不可退款</td></tr><tr><th>早餐</th><td>不含早餐；信件列成人每位 ₱350（07:00–10:00，是否供應須與住宿方確認）</td></tr></table>
 <a class="btn" data-pass="1" href="#pick">出示 Shas 憑證</a><div class="actions"><a class="btn primary" href="https://tw.trip.com/" target="_blank" rel="noopener">Trip.com 首頁</a><a class="btn" href="https://www.booking.com/hotel/ph/shas-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 比價</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Shas%20Resort%20Panglao" target="_blank" rel="noopener" aria-label="Shas Resort：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shas+Resort+Panglao" target="_blank" rel="noopener" aria-label="Shas Resort：地圖（另開新分頁）">地圖</a></div>
 </section>
 <h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 寄放至晚上待確認）</h3>
 <section class="stay pick">
-<h4 id="makati-booking">Airbnb：泳池＋健身房單間（Legazpi 公園旁）<span class="badge ok">已確認</span></h4>
-<p class="why">Mosaic Tower，兩位成人。房東回覆入住前可寄放行李，退房後可詢問大樓櫃檯。可寄放至幾點尚未確認，建議先確認 17:30 取件。</p><p class="per">NT$4,310.29 <small>Airbnb・2 晚含稅總額（約 NT$2,155／晚）</small></p>
+<h4 id="makati-booking">Mosaic Tower · Airbnb（馬卡蒂）<span class="badge ok">已確認</span></h4>
+<p class="why">Legazpi 公園旁的單間公寓，附泳池與健身房，預訂兩位成人。房東確認 2/8 提早到可先寄放行李。2/10 退房後也能寄放，取件時間須再向櫃檯確認。</p><p class="per">NT$4,310.29 <small>Airbnb・2 晚含稅總額（約 NT$2,155／晚）</small></p>
 <table class="cmp"><tr><th>入住</th><td>2/8 15:00 後</td></tr><tr><th>退房</th><td>2/10 12:00 前</td></tr><tr><th>預定扣款</th><td>1/26（Apple Pay）</td></tr><tr><th>免費取消</th><td>2/3 15:00 前；其後至 2/8 15:00 前可獲部分退款</td></tr><tr><th>入住前登記</th><td>最晚 2/6 透過 Airbnb 傳送兩位房客的有效證件照片</td></tr><tr><th>入住指引</th><td>預計 2/7 發送智慧鎖自助入住指引，請在 Airbnb App 查看</td></tr></table>
+<details><summary>確認 2/10 行李寄放時間</summary><div class="inner">
+<p>預計 17:30 取件。房東已詢問寄放多久，尚未確認能否放到傍晚。可在 Airbnb 內傳送這段訊息。</p>
+<p lang="en">Could you please check with the front desk whether we can leave our bags after check-out at noon on February 10 and pick them up at 5:30 pm that day? Thank you!</p>
+<a class="btn" href="https://www.airbnb.com.tw/trips" target="_blank" rel="noopener">開啟 Airbnb 旅程</a></div></details>
 <a class="btn" data-pass="2" href="#pick">出示 Airbnb 入住摘要</a><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Airbnb：泳池＋健身房單間（Legazpi 公園旁）：Airbnb（另開新分頁）">Airbnb 房源</a></div>
 </section>
-<p class="note">舊頁曾列 Shas 的 Booking 房價，信箱未見另筆訂單或取消通知。為免重訂，可再查 <a href="https://www.booking.com/myreservations.zh-tw.html">Booking 訂單</a>。</p><h2 id="compare">換房值得嗎？ <small>12/22 · 兩人含稅</small></h2>
+<details><summary>邦勞島舊訂單與取消紀錄</summary><div class="inner">
+<p>2/5–8 的 Airbnb 舊房源已於 12/18 取消。平台通知已解除 NT$1,808.22 預先授權，收據調整後為 NT$0，未計入旅費。銀行端以帳單為準。</p>
+<p>Shas Resort 的確認信來自 Trip.com。舊版列出的 Booking.com 房價未找到對應確認信，未列入合計。可登入<a href="https://www.booking.com/myreservations.zh-tw.html">查看 Booking.com 訂單</a>，確認有無重複預訂。</p>
+</div></details>
+<h2 id="compare">換房值得嗎？ <small>12/22 · 兩人含稅</small></h2>
 <p class="rule">以下皆為候選，不會變更任何訂單。延用原本 Booking 8.8 分以上、至少 100 則評語的偏好。若願意放寬，以下三間才值得比較。Booking 價格含當下顯示的 Genius 折扣與稅費，現場付費以當地幣別為準。</p>
 <section class="stay"><h3>2/5–8　邦勞島 · 3 晚</h3>
 <p class="why"><b>保留 Shas 最穩。</b>Booking 8.9 分／108 則，清潔與舒適均 9.4，有泳池。相似花園房在 Booking 是 NT$3,469，比已訂貴 NT$548。若只求乾淨好睡，先看 Malunggay’s Inn。</p>
@@ -497,11 +547,11 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>1,920</b> <em>最低</em></li></ul>
 <div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/27220874?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Gramercy 67 樓景觀公寓：Airbnb（另開新分頁）">Airbnb</a></div>
 </section></div></details>
-</div></details><h2 id="tours">一日遊比價 <small>尚未預訂</small></h2>
+</div></details><h2 id="tours">一日遊比價 <small>待確認</small></h2>
 <p class="rule">以下均以兩人計。活動未見確認信，價格不代表指定日還有名額。換算採 <a href="https://rate.bot.com.tw/xrt?Lang=zh-TW">臺銀 12/22 09:32</a> 披索現金賣出 0.5811、美元即期賣出 33.13 估算，未計刷卡費。中文導遊每人多超過 NT$1,000 就優先英文。</p>
 <section class="stay"><h3>2/6　邦勞半日 · 約 4 小時</h3><p class="why">鐘乳石洞 → 道伊斯教堂 → 蜜蜂農場 → 住宿。希望省錢，前晚請櫃檯詢問嘟嘟車整台含等候價，先以 ₱800–1,200（約 NT$465–697）作議價預算，尚無車行確認。</p><p class="why"><b>想吹冷氣</b>已選 2/6 查價，Klook 1–3 人每車 4 小時 NT$1,323、8 小時 NT$1,512。頁面標示 24 小時前免費取消。英語或菲律賓語司機。門票和餐食另計。延長 1 小時現付 ₱1,000（約 NT$581），若想悠閒用餐，直接選 8 小時只差 NT$189。</p><div class="actions"><a class="btn primary" href="https://www.klook.com/zh-TW/activity/20902-bohol-car-rental-with-driver/">Klook 包車</a><a class="btn" href="#d0206">半日路線</a></div></section>
 <section class="stay"><h3>2/7　巧克力山、眼鏡猴、羅伯河</h3>
-<p class="per">NT$2,920 <small>兩人私人團 · 查到 2/7 可選，未訂</small></p>
+<p class="per">NT$2,920 <small>兩人私人團 · 查到 2/7 可選，未見訂單</small></p>
 <p class="why">Klook 的 Southwest Tours 選「私人遊 → 2–4 人團體 → 2 人」，每人 NT$1,460。英語或菲律賓語司導，約 09:00–16:00，含邦勞飯店往返、主要門票、羅伯河共乘遊船及午餐。天候不佳可能改餐廳。ATV、沙灘車及小費另計，24 小時前可免費取消。</p>
 <p class="why">同日「組團遊」每人 NT$1,240，兩人 NT$2,480。07:50 到邦勞麥當勞集合，含主要門票和遊船午餐，可能改走洛艾河。私人團只多付 NT$440，省下往返集合點的車資與等候時間。兩人只包陸上車輛，船上仍與其他遊客共乘。</p>
 <div class="actions"><a class="btn primary" href="https://www.klook.com/zh-TW/activity/70844-countryside-tour-bohol/">查 Klook 兩人團</a><a class="btn" href="#d0207">查看路線</a></div>
@@ -519,14 +569,14 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <h2 id="flights">航班 <small>FLIGHTS</small></h2>
 <table class="cmp">
   <tr><th>2/5</th><td>5J311 桃園 T1 03:15 → 馬尼拉 T3 05:50</td><td><span class="badge ok">已購</span></td></tr>
-  <tr><th>2/5</th><td>國內線 MNL → TAG<br>原規劃 14:05–15:40，尚未出票</td><td><span class="badge">待購</span></td></tr>
-  <tr><th>2/8</th><td>國內線 TAG → MNL<br>原規劃 16:45–18:25，尚未出票</td><td><span class="badge">待購</span></td></tr>
+  <tr><th>2/5</th><td>國內線 MNL → TAG<br>原規劃 14:05–15:40，未見出票信</td><td><span class="badge">待確認</span></td></tr>
+  <tr><th>2/8</th><td>國內線 TAG → MNL<br>原規劃 16:45–18:25，未見出票信</td><td><span class="badge">待確認</span></td></tr>
   <tr><th>2/10</th><td>5J310 馬尼拉 T3 23:35 → 桃園 T1 2/11 02:00</td><td><span class="badge ok">已購</span></td></tr>
 </table>
 <p class="note"><b>國際線已出票（11/4 易遊網付款、機票 PDF 已核對）：兩人 NT$20,396。</b>去程／回程各 1 件 20kg 託運（僅其中一人加購，另一人無託運額度）。原票規不可改期、不可退票。國內線兩段仍未找到訂票確認，時刻為原規劃、須購票時再核實。</p>
 
 <div class="actions"><a class="btn" data-pass="0" href="#pick">去程報到</a><a class="btn" data-pass="3" href="#pick">回程報到</a><a class="btn" href="https://www.skyscanner.com.tw/transport/flights/mnl/tag/270205/270208/?adultsv2=2&amp;cabinclass=economy&amp;rtn=1&amp;preferdirects=true">查 MNL ⇄ TAG 雙人票</a></div>
-<p class="rule">2/5 先完成入境、行李提取及可能的航廈轉換，再搭國內線。優先選能在 18:00 前辦妥 Shas 入住的班次。比較兩人含一件 20 kg 託運的來回總價。<a href="https://www.cebupacificair.com/">Cebu Pacific</a> · <a href="https://www.philippineairlines.com/">Philippine Airlines</a> · <a href="https://www.airasia.com/">AirAsia</a></p><section class="stay"><h3>國內線試算 <span class="badge">未訂 · 不能報到</span></h3>
+<p class="rule">2/5 先完成入境、行李提取及可能的航廈轉換，再搭國內線。優先選能在 18:00 前辦妥 Shas 入住的班次。比較兩人含一件 20 kg 託運的來回總價。<a href="https://www.cebupacificair.com/">Cebu Pacific</a> · <a href="https://www.philippineairlines.com/">Philippine Airlines</a> · <a href="https://www.airasia.com/">AirAsia</a></p><section class="stay"><h3>國內線試算 <span class="badge">參考價 · 未見出票信</span></h3>
 <p class="why">Trip.com 兩位成人、直飛來回，12/22 查得。下表是選班時的兩人報價，未統一加購託運，付款條件可能不同。</p>
 <table class="cmp"><tr><th>2/5 去</th><th>2/8 回</th><th>兩人價與取捨</th></tr>
 <tr><td>14:05</td><td>16:45</td><td>NT$12,492。原時段，轉機 8 小時 15 分，15:40 抵達邦勞，留意 18:00 入住截止。</td></tr>
@@ -559,19 +609,20 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
 <h2 id="todo">出發前清單 <small>CHECKLIST</small></h2>
 <p class="sub" style="font-size:14px">勾選會存在這支手機上。</p>
 <ul class="check" id="check">
-  <li><label><input type="checkbox" data-k="domestic"><span>買 2/5、2/8 國內線機票＋托運行李</span></label></li>
+  <li><label><input type="checkbox" data-k="domestic"><span>核對 2/5、2/8 國內線的訂位、航廈與託運行李。若尚未購票，再安排訂票</span></label></li>
   <li><label><input type="checkbox" data-k="flight_verified_20261222" checked><span>國際線 5J311／5J310、航廈、行李額度已核對機票 PDF</span></label></li>
-  <li><label><input type="checkbox" data-k="stay1" checked><span>訂邦勞島 2/5–2/8 住宿</span></label></li>
-  <li><label><input type="checkbox" data-k="stay2" checked><span>訂馬卡蒂 2/8–2/10 住宿</span></label></li>
-  <li><label><input type="checkbox" data-k="shas_duplicate"><span>確認 Shas Resort 舊 Booking 方案有無重複訂房（原頁記錄 1/29 前可免費取消，需核對實際訂單）</span></label></li>
-  <li><label><input type="checkbox" data-k="hotel_payments"><span>確認 1/26 Airbnb 與 2/1 Trip.com 預定扣款成功</span></label></li>
+  <li><label><input type="checkbox" data-k="stay1" checked><span>2/5–8 邦勞島 Shas Resort（Trip.com）已確認</span></label></li>
+  <li><label><input type="checkbox" data-k="stay2" checked><span>2/8–10 馬卡蒂 Mosaic Tower（Airbnb）已確認</span></label></li>
+  <li><label><input type="checkbox" data-k="shas_duplicate"><span>到 Booking.com 檢查有無重複訂房。Shas Resort 已透過 Trip.com 確認</span></label></li>
+  <li><label><input type="checkbox" data-k="pay_mosaic"><span>1/26 核對 Airbnb 扣款 NT$4,310.29（Mosaic Tower）</span></label></li>
+  <li><label><input type="checkbox" data-k="pay_shas"><span>2/1 核對 Trip.com 扣款 NT$2,921（Shas Resort）</span></label></li>
   <li><label><input type="checkbox" data-k="airbnb_ids"><span>建議出發前、最晚 2/6 經 Airbnb 提交兩位房客有效證件照片</span></label></li>
   <li><label><input type="checkbox" data-k="airbnb_instructions"><span>2/7 確認已收到自助入住指引</span></label></li>
   <li><label><input type="checkbox" data-k="airbnb_bag"><span>向櫃檯確認 2/10 行李能否寄放至 17:30，視路況提早取件</span></label></li>
   <li><label><input type="checkbox" data-k="airport_transfer"><span>確認機場接送（易遊網 95 折優惠信有效至 2027/3/31，訂購時核對適用條件）</span></label></li>
   <li><label><input type="checkbox" data-k="t1"><span>2/5 晚上請飯店櫃台預約 2/6 10:00 嘟嘟車包半天（或訂 Klook 4 小時包車）</span></label></li>
-  <li><label><input type="checkbox" data-k="t2"><span>訂 2/7 本島一日遊</span></label></li>
-  <li><label><input type="checkbox" data-k="t3"><span>訂 2/9 大雅台一日遊</span></label></li>
+  <li><label><input type="checkbox" data-k="t2"><span>確認 2/7 本島一日遊的預訂與集合地點</span></label></li>
+  <li><label><input type="checkbox" data-k="t3"><span>確認 2/9 大雅台一日遊的預訂與接送時間</span></label></li>
   <li><label><input type="checkbox" data-k="etravel"><span>菲律賓入境 eTravel 登記（2/2 05:50 起至登機前，兩人各自保存 QR 碼，<a href="https://etravel.gov.ph" target="_blank" rel="noopener">官方網站</a>免費）</span></label></li>
   <li><label><input type="checkbox" data-k="peso"><span>換披索現金（環境費、午餐、小費、車資）</span></label></li>
   <li><label><input type="checkbox" data-k="sim"><span>網卡／eSIM、下載 Grab</span></label></li>
@@ -586,7 +637,7 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
   <p class="sub" style="font-size:14px">電話資料來源：外交部領事事務局，2026/12/17 查詢。</p>
 </section>
 </main>
-<footer>2026/12/22 核對訂單與比價。時間為台灣與菲律賓當地時間。離線時只讀取上次儲存的行程，外部服務需要網路，行程摘要不代替登機證、證件或正式訂單。</footer></div><script>
+<footer>2026/12/22 依機票、住宿憑證與房東回覆更新<a href="#bookings">訂單總覽</a>。時間為台灣與菲律賓當地時間。離線時只讀取上次儲存的行程，外部服務需要網路，行程摘要不代替登機證、證件或正式訂單。</footer></div><script>
 (function(){
   // 依菲律賓時間標出今天（台灣同時區）
   var today = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(new Date());
@@ -601,7 +652,11 @@ nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}na
   // 清單勾選存在本機
   var KEY='trip2027-check', saved={};
   try{ saved=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
-  document.querySelectorAll('#check input').forEach(function(el){
+  // 保留舊版合併勾選，同步後兩筆付款可各自調整。
+if(saved.hotel_payments===true){
+  for(const k of ['pay_mosaic','pay_shas']) if(!(k in saved)) saved[k]=true;
+}
+document.querySelectorAll('#check input').forEach(function(el){
     el.checked=(el.dataset.k in saved)?!!saved[el.dataset.k]:el.defaultChecked;  // 沒存過就用 HTML 預設（已訂的項目預設打勾）
     el.addEventListener('change',function(){ saved[el.dataset.k]=el.checked; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} });
   });
@@ -612,8 +667,8 @@ const $=id=>document.getElementById(id);
 const ceb='https://www.cebupacificair.com/en-PH/CheckIn/Retrieve';
 const info=[
 {tag:'CEBU PACIFIC · 5J311',route:['桃園 T1','03:15','馬尼拉 T3','05:50'],date:'2/5（五）出發 · 2/4 晚上 23:15 到桃園 T1',web:'2/3 03:15 – 2/5 01:15',desk:'2/5 00:15 – 02:15',eng:'TPE T1 → MNL T3',time:'05 Feb 2027 · 03:15 – 05:50',url:ceb,airport:'https://www.taoyuan-airport.com/flight_depart'},
-{tag:'TRIP.COM · 3 NIGHTS',eng:'Shas Resort',date:'2/5 14:00–18:00 入住 · 2/8 09:00–12:00 退房',time:'05 Feb 2027, 14:00–18:00 to 08 Feb, 09:00–12:00',address:'3 Tawala Rd, Panglao Municipality, Central Visayas 6340, Philippines',note:'花園景觀標準房，有露台、一張加大雙人床，不含餐。憑證列一位姓名，房型可住兩成人。若晚於 18:00 到，請先聯繫飯店。',url:'https://tw.trip.com/',link:'Trip.com'},
-{tag:'AIRBNB · 2 NIGHTS',eng:'Mosaic Tower',date:'2/8 15:00 後自助入住 · 2/10 12:00 前退房',time:'08 Feb 2027 from 15:00 to 10 Feb by 12:00',address:'115 Trasierra Street, Legazpi Village, Makati City 1229, Metro Manila, Philippines',note:'2 位成人。最晚 2/6 透過 Airbnb 傳兩人的有效證件，2/7 留意房東指引。房號、門鎖資訊請在 App 查看。退房後行李可寄放多久，仍需問櫃檯。',url:'https://www.airbnb.com.tw/trips',link:'Airbnb 行程'},
+{tag:'TRIP.COM · 3 NIGHTS',charge:'2/1',eng:'Shas Resort',date:'2/5 14:00–18:00 入住 · 2/8 09:00–12:00 退房',time:'05 Feb 2027, 14:00–18:00 to 08 Feb, 09:00–12:00',address:'3 Tawala Rd, Panglao Municipality, Central Visayas 6340, Philippines',note:'花園景觀標準房，有露台、一張加大雙人床，不含餐。憑證列一位姓名，房型可住兩成人。若晚於 18:00 到，請先聯繫飯店。',url:'https://tw.trip.com/',link:'Trip.com'},
+{tag:'AIRBNB · 2 NIGHTS',charge:'1/26',eng:'Mosaic Tower',date:'2/8 15:00 後自助入住 · 2/10 12:00 前退房',time:'08 Feb 2027 from 15:00 to 10 Feb by 12:00',address:'115 Trasierra Street, Legazpi Village, Makati City 1229, Metro Manila, Philippines',note:'最晚 2/6 經 Airbnb 提交兩人證件照片，2/7 留意自助入住指引。提早到可先寄放行李。2/10 退房後能否寄放至 17:30，仍待櫃檯確認。',url:'https://www.airbnb.com.tw/trips',link:'Airbnb 行程'},
 {tag:'CEBU PACIFIC · 5J310',route:['馬尼拉 T3','23:35','桃園 T1','02:00 ⁺¹'],date:'2/10（三）19:35 到馬尼拉 T3 · 2/11 抵台',web:'2/8 23:35 – 2/10 21:35',desk:'2/10 20:35 – 22:35',eng:'MNL T3 → TPE T1',time:'10 Feb 2027, 23:35 – 11 Feb, 02:00',url:ceb,airport:'https://newnaia.com.ph/'}
 ];
 let pack=null,cur=0,gen=0;
@@ -643,10 +698,12 @@ function host(){return 'https://www.airbnb.com.tw/messaging/thread/'+pack.air+'?
 function render(i){
 cur=i;const b=info[i],p=$('journey'),r=b.route;
 document.querySelectorAll('[data-choice]').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.choice===i)));
-$('issuer').textContent=b.tag;p.replaceChildren();$('shortcuts').replaceChildren();$('privateActions').replaceChildren();
+$('issuer').textContent=b.tag;
+$('passStatus').textContent=r?'已出票':'已訂 · '+b.charge+' 預計扣款';
+p.replaceChildren();$('shortcuts').replaceChildren();$('privateActions').replaceChildren();
 if(r){const c=el(p,'div','','route');el(el(c,'span',r[0]),'b',r[1]);el(c,'i','→');el(el(c,'span',r[2]),'b',r[3])}else el(p,'h3',b.eng);
 el(p,'p',b.date,'when');
-if(r){el(p,'p','網路報到　'+b.web);el(p,'p','機場櫃檯　'+b.desk);el(p,'div','兩人合計 1 件 20 kg 託運。請備護照及正式登機證。','fine')}
+if(r){el(p,'p','網路報到　'+b.web);el(p,'p','機場櫃檯　'+b.desk);el(p,'div','兩人合計 1 件 20 kg 託運，請由加購行李的旅客辦理。備妥護照及登機證。','fine')}
 else{el(p,'p',b.address);el(p,'div',b.note,'fine')}
 act('shortcuts',pack?'出示給櫃檯':'英文報到卡',show,true);
 act('shortcuts',r?'航空公司報到':b.link,b.url);
