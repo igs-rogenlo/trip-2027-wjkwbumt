@@ -8,7 +8,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B191D" media="(prefers-color-scheme: dark)">
-<title>薄荷島・馬尼拉 2/5–2/11 旅遊隨身手冊</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>報到與入住｜薄荷島・馬尼拉 2/5–2/11 旅遊隨身手冊</title>
 <style>
 :root{
   --bg:#F4EEE2; --paper:#FFFDF8; --ink:#11262C; --muted:#4A5F64; --line:#D8CDB8;
@@ -130,23 +132,39 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 @media (min-width:640px){ .ticket{grid-template-columns:96px 1fr} .tl li{grid-template-columns:64px 1fr} }
 @media (prefers-reduced-motion:no-preference){ .ticket{animation:rise .35s ease-out both} @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}} html{scroll-behavior:smooth} }
 @media print{ nav.days{position:static} body{background:#fff} .btn{border:0;padding:0;min-height:0} }
+[hidden]{display:none!important}button{font-family:inherit;cursor:pointer}header.hero{padding:21px 0 5px}h1{font-size:clamp(25px,7vw,36px)}.hero p,.fine,#offline,#state{font-size:13px;color:var(--muted)}.hero p,.fine{margin:5px 0 0}
+nav.days li:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}nav.days li:first-child a{color:var(--paper);background:var(--sea);font-weight:bold}
+#pick{margin-top:16px}.spread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#h-pick{margin:0}#offline.ready,#state.ready{color:var(--ok)}
+.switch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px}
+.switch button{font:600 13px/1.4 var(--mono);border-radius:11px;border:1px solid var(--line);padding:7px 1px;color:var(--muted);background:var(--paper)}
+.switch b{display:block;font:700 16px/1.5 var(--sans)}.switch button[aria-pressed=true]{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+#pass{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.strip{background:var(--sea-soft);color:var(--sea);font:700 13px/1.5 var(--sans);letter-spacing:.045em;display:flex;justify-content:space-between;padding:9px 15px}
+.passbody,.pocket{padding:14px 16px}.pocket{border-top:1px dashed var(--line);background:color-mix(in srgb,var(--bg) 40%,var(--paper))}
+#journey h3{font:700 clamp(21px,6vw,29px)/1.25 var(--sans)}
+#journey p,#english p{margin:7px 0;font-size:15px}
+#journey .when{font-weight:700;color:var(--sun)}
+.route{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;margin-bottom:10px}.route b{display:block;font:700 clamp(21px,6vw,27px)/1.4 var(--mono)}.route span:last-child{text-align:right}.route i{color:var(--sea);font:25px var(--mono)}
+#privateActions:empty,#docs:empty{display:none}.btn{text-align:center;justify-content:center}.passbody .btn,.pocket .btn,#desk .btn{padding:9px 11px;font-size:14px}
+#shortcuts .btn{flex-grow:1}#privateActions .btn{font-size:13px;min-height:40px}
+#desk{width:min(96vw,510px);border:1px solid var(--line);padding:0 17px 18px;color:var(--ink);background:var(--paper);border-radius:16px;max-height:92dvh;overscroll-behavior:contain}
+#desk::backdrop{background:#09191ee8}.bar{position:sticky;top:0;background:var(--paper);padding:10px 0;border-bottom:1px dashed var(--line);z-index:4}
+#english{overflow-wrap:anywhere}#english h3{font:700 24px/1.2 var(--sans);margin:15px 0}#english output{display:block;color:var(--sea);font:700 clamp(22px,7.5vw,32px)/1.4 var(--mono);letter-spacing:.04em}#english .big{font-weight:700;font-size:17px}
+#preview{overflow:auto}#preview img{display:block;width:100%;margin-top:10px;cursor:zoom-in}#preview img.zoom{width:200%;cursor:zoom-out}
+#compare th{white-space:normal}summary{cursor:pointer}#pass,#pick,.body,.ticket,.tl li span{min-width:0}h2{flex-wrap:wrap}
+@media(max-width:450px){.ticket{grid-template-columns:54px minmax(0,1fr)}.body{padding:14px 11px}.stub .d{font-size:24px}.tl li{gap:5px;grid-template-columns:48px 1fr;font-size:15px}.tl time,.tl .t{font-size:13px}.stay{padding:12px}.cmp td,.cmp th{white-space:normal!important;overflow-wrap:anywhere}.passbody,.pocket{padding:12px}.actions{gap:6px}.actions .btn{padding:8px 10px;font-size:14px}.route{font-size:14px}}
+@media print{.pocket,.switch,dialog,#privateActions,nav.days{display:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 <div class="wrap">
 <header class="hero">
-  <div class="kicker">Bohol · Manila · 2027</div>
-  <h1>薄荷島・馬尼拉<br>2/5 – 2/11 隨身手冊</h1>
-  <p class="sub">夫妻兩人，邦勞島 3 晚＋馬卡蒂 2 晚。點上方日期可以直接跳到當天；旅途中打開會自動標出「今天」。</p>
-  <ul class="facts">
-    <li>邦勞島 3 晚・已確認</li><li>馬卡蒂 2 晚・已確認</li><li>國際線已出票</li><li>國內線 2 段待購</li><li>一日遊 3 個待安排</li>
-  </ul>
-</header>
-
+<div class="kicker">PHILIPPINES　/　FEB 2027</div>
+<h1>薄荷島・馬尼拉</h1><p>2/5–2/11　兩人旅行　·　當地時間與台灣相同</p></header>
 <nav class="days" aria-label="日期與分類導覽">
   <ol>
-    <li><a class="tab" href="#pick">最終選擇</a></li>
+    <li><a class="tab" href="#pick">報到</a></li>
     <li><a href="#d0205" data-date="2027-02-05"><b>2/5</b>五</a></li>
     <li><a href="#d0206" data-date="2027-02-06"><b>2/6</b>六</a></li>
     <li><a href="#d0207" data-date="2027-02-07"><b>2/7</b>日</a></li>
@@ -154,7 +172,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
     <li><a href="#d0209" data-date="2027-02-09"><b>2/9</b>二</a></li>
     <li><a href="#d0210" data-date="2027-02-10"><b>2/10</b>三</a></li>
     <li><a href="#d0211" data-date="2027-02-11"><b>2/11</b>四</a></li>
-    <li><a class="tab" href="#stay">住宿</a></li>
+    <li><a class="tab" href="#compare">比價</a></li><li><a class="tab" href="#stay">住宿</a></li>
     <li><a class="tab" href="#tours">一日遊</a></li>
     <li><a class="tab" href="#flights">航班</a></li>
     <li><a class="tab" href="#cash">現金</a></li>
@@ -164,45 +182,57 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 </nav>
 
 <main id="main">
-<section class="final" id="pick" aria-labelledby="h-pick">
-  <h2 id="h-pick">最終選擇 <small>FINAL PICKS</small></h2>
-  <p class="sub" style="font-size:14px">住宿與國際機票以 2026/12/22 查閱的訂單確認信為準；未訂的活動價格是 12/17～21 的歷史比價，結帳前再確認。</p>
-  <ol class="fl">
-    <li><span class="fd">2/5–2/8</span><div class="fb"><b>住 Shas Resort（標準房・露台・花園景觀）<span class="badge ok">已確認</span></b><span>Trip.com・3 晚 NT$2,921・2/1 預定扣款・2/3 18:00 前免費取消</span></div><a class="btn" href="#shas-booking">住宿詳情</a></li>
-    <li><span class="fd">2/6</span><div class="fb"><b>邦勞島半日遊：請飯店叫嘟嘟車包半天<span class="badge">待安排</span></b><span>估 ₱800～1,200（約 NT$450～650）＋門票・想吹冷氣改 Klook 包車 NT$1,327</span></div><a class="btn primary" href="#d0206" aria-label="看 2/6 行程">看行程</a></li>
-    <li><span class="fd">2/7</span><div class="fb"><b>本島包車（含門票、午餐）<span class="badge">待訂</span></b><span>KKday・一組 NT$3,802 起</span></div><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener" aria-label="訂 2/7 本島包車，KKday（另開新分頁）">訂購</a></li>
-    <li><span class="fd">2/8–2/10</span><div class="fb"><b>住 Airbnb：Mosaic Tower 單間<span class="badge ok">已訂</span></b><span>Airbnb・2 晚 NT$4,310.29・1/26 預定扣款・2/3 15:00 前免費取消・2/6 前提交兩人證件</span></div><a class="btn" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Mosaic Tower 單間房源頁，Airbnb（另開新分頁）">房源頁</a></li>
-    <li><span class="fd">2/9</span><div class="fb"><b>大雅台私人團<span class="badge">待訂</span></b><span>GetYourGuide・兩人約 NT$6,000</span></div><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener" aria-label="訂 2/9 大雅台私人團，GetYourGuide（另開新分頁）">訂購</a></li>
-  </ol>
-  <p class="fnote"><b>已確認住宿 5 晚：NT$7,231.29；國際機票已付款：NT$20,396。合計 NT$27,627.29（兩人）。</b>住宿待扣款；未含國內線、接送、一日遊、餐飲等費用。</p>
-  <p class="note"><b>防止重複訂房：</b>舊頁記錄 Shas Resort 的 Booking 方案 NT$3,520（原記錄 1/29 免費取消截止），但本次未找到其確認或取消信。請確認 Booking 帳戶是否另有保留中的訂單；已確認的 Trip.com 方案詳見下方。</p>
-  <p class="fnote">為什麼這兩間性價比最好：你們白天都在外面，住宿主要是晚上睡覺。Shas 的舒適、清潔都 9.4 分，住客說安靜、床好睡，價格只有 Alona Royal Palm 的三成，晚上搭嘟嘟車 5 分鐘就到 Alona。有私人按摩浴缸又在預算內的只有 Bonsai，但它在機場航線下方、晚上可能吵，所以沒選。Legazpi 單間和 Diamond 一樣走路到 Greenbelt、評價一樣高，價格只要一半。</p>
+<section id="pick" aria-labelledby="h-pick">
+<div class="spread"><h2 id="h-pick">報到與入住</h2><span id="offline" role="status">網頁版</span></div>
+<div class="switch" role="group" aria-label="選擇已確認的預訂">
+<button data-choice="0" aria-pressed="true">2/5<b>去程</b></button><button data-choice="1" aria-pressed="false">2/5<b>邦勞</b></button><button data-choice="2" aria-pressed="false">2/8<b>馬卡蒂</b></button><button data-choice="3" aria-pressed="false">2/10<b>回程</b></button>
+</div>
+<div id="pass">
+<div class="strip"><span id="issuer">CEBU PACIFIC · 5J311</span><span>已確認</span></div>
+<div class="passbody">
+<div id="journey" aria-live="polite"></div>
+<div id="shortcuts" class="actions"></div>
+<div class="actions" id="privateActions"></div>
+</div>
+<div class="pocket">
+<div class="spread"><button class="btn" id="choose">匯入私人 PDF</button><button class="btn" hidden id="clear">清除本頁個資</button><span id="state" role="status">尚未匯入</span></div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<p class="fine">選取手機裡的 PH-2027-Check-in.pdf 後，可出示訂位代碼、姓名及機票或住宿憑證。檔案只在本頁讀取，重新整理後須再選一次。請保留原始 PDF 備用。</p>
+</div></div>
+<div class="actions"><a class="btn" href="https://etravel.gov.ph/" target="_blank" rel="noopener">eTravel 免費登記</a><a class="btn" href="#todo">出發清單</a><a class="btn" href="#compare">最新比價</a></div>
+<p class="note"><strong>國內線還缺兩段訂位確認。</strong>2/5 馬尼拉 → 邦勞、2/8 邦勞 → 馬尼拉均未找到出票信。<a href="#flights">查國內線</a>，另確認行李和航廈。接送與三日遊程都尚未確認。</p>
+<details><summary>入境文件與報到時間</summary><div class="inner">
+<p><b>2/2 05:50 起</b>，依預計抵菲時間前 72 小時計算。兩人登機前完成免費 <a href="https://etravel.gov.ph/frequently-asked-questions">eTravel</a>，各自存好 QR 碼。</p>
+<p>持台灣普通護照短期觀光，現行 14 天免簽試辦至 2027/6/30。準備返程後仍有 6 個月效期的護照、回程票、住宿證明與財力證明。出發前再核對<a href="https://www.boca.gov.tw/sp-foof-countrycp-02-11-6fcbf-02-1.html">領務局</a>和<a href="https://www.philippinetourism.com.tw/travel_info/entry_notice">菲律賓觀光部</a>。</p>
+<p>國際線網路報到使用該段 6 碼訂位代碼及旅客姓氏。請帶護照到櫃檯辦理託運和文件查驗。若未取得登機證，向地勤領取。登機門、時間以航空公司通知及現場為準。<a href="https://help.cebupacificair.com/article/check-in-and-boarding-122499">宿霧太平洋報到規則</a></p>
+</div></details>
+<noscript><p>請開啟 JavaScript 使用報到卡。也可直接出示手機中的私人 PDF，並往下查看住宿與航班。</p></noscript>
+<dialog id="desk" aria-labelledby="deskTitle"><div class="spread bar"><b id="deskTitle">Check-in</b><button id="closeDesk" class="btn" autofocus>關閉 ×</button></div><div id="english" lang="en"></div><div id="docs" class="actions"></div><div id="preview"></div></dialog>
 </section>
-
-<h2>每日行程 <small>DAY BY DAY</small></h2>
+<h2>每日行程 <small>DAY BY DAY</small></h2><p class="rule">國際線與住宿已確認。國內線、接送與景點為規劃，車資與時間為預估。付款前請先確認 2/5、2/8 兩段國內線。</p>
 
 <article class="ticket" id="d0205" data-date="2027-02-05">
   <div class="stub"><div class="m">FEB</div><div class="d">05</div><div class="w">五</div></div>
   <div class="body">
-    <h3>台灣 → 馬尼拉 → 薄荷島</h3>
+    <h3>台灣 → 馬尼拉 → 薄荷島</h3><div class="actions"><a class="btn" data-pass="0" href="#pick">機場報到</a><a class="btn" data-pass="1" href="#pick">Shas 入住</a></div>
     <ol class="tl">
-      <li><time>01:15</time><span>桃園 T1 報到（國際線建議起飛前 2 小時）</span></li>
+      <li><time>前晚</time><span><b>2/4 23:15 到桃園 T1</b>，2/5 00:15 開櫃，02:15 截止</span></li>
       <li><time>03:15</time><span>宿霧太平洋 5J311 起飛<span class="badge ok">PDF 已核對</span></span></li>
-      <li><time>05:50</time><span>抵達馬尼拉 NAIA T3，轉機約 8 小時（國內線航廈依航空公司確認）</span></li>
-      <li><time>14:05</time><span>馬尼拉 → 薄荷島邦勞機場<span class="badge">尚未購買</span></span></li>
-      <li><time>15:40</time><span>抵達邦勞國際機場（TAG），搭飯店接送或機場計程車</span></li>
+      <li><time>05:50</time><span>抵達馬尼拉 NAIA T3，先入境、領行李、過海關。國內線另行報到，購票後確認航廈</span></li>
+      <li><time>待訂</time><span>馬尼拉 → 薄荷島邦勞機場<span class="badge">尚未購買</span></span></li>
+      <li><time>抵達後</time><span>抵達邦勞國際機場（TAG），搭飯店接送或機場計程車</span></li>
       <li><span class="t">傍晚</span><span>入住 Shas Resort（14:00–18:00；若晚到先聯絡住宿方），到 Alona 海灘散步、吃晚餐</span></li>
     </ol>
     <p class="note">今晚請櫃台預約明天 10:00 的嘟嘟車包半天，先講好總價。</p>
   
-<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">邦勞機場 → Shas Resort</span><span class="mv-note">開車約 4 公里、5 分鐘。嘟嘟車一台約 ₱150～300、Grab 約 ₱200～450；飯店有付費接機，也可先在 Klook 預約（一台車 NT$228 起）</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5776730,123.7733382&amp;destination=9.5556345,123.7845145&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="邦勞機場 → Shas Resort：開車路線（另開新分頁）">開車路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5556345%26dropOffLongitude%3D123.7845145%26dropOffAddress%3DShas%2520Resort%252C%25203%2520Tawala%2520Rd%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="邦勞機場 → Shas Resort：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/" target="_blank" rel="noopener" aria-label="邦勞機場 → Shas Resort：Klook 接機（另開新分頁）">Klook 接機</a></span></li><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-note">嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（一台約 ₱100～200）；也可以叫 Grab，App 會先顯示價格</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5484479%26dropOffLongitude%3D123.7733915%26dropOffAddress%3DAlona%2520Beach%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5556345,123.7845145&amp;destination=9.5484479,123.7733915&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">Alona 海灘 → 回飯店</span><span class="mv-note">路邊攔嘟嘟車，先講好價再上車；攔不到再叫 Grab（晚上車少，可能要等）</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5556345%26dropOffLongitude%3D123.7845145%26dropOffAddress%3DShas%2520Resort%252C%25203%2520Tawala%2520Rd%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5484479,123.7733915&amp;destination=9.5556345,123.7845145&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈</span><span class="mv-note">依機票上的航廈為準</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=NAIA%20Terminal%203&amp;destination=NAIA%20Terminal%202&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">邦勞機場 → Shas Resort</span><span class="mv-note">開車約 4 公里、5 分鐘。嘟嘟車一台約 ₱150～300、Grab 約 ₱200～450；飯店有付費接機，也可先在 Klook 預約（舊參考價 NT$228 起）</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5776730,123.7733382&amp;destination=9.5556345,123.7845145&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="邦勞機場 → Shas Resort：開車路線（另開新分頁）">開車路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5556345%26dropOffLongitude%3D123.7845145%26dropOffAddress%3DShas%2520Resort%252C%25203%2520Tawala%2520Rd%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="邦勞機場 → Shas Resort：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/" target="_blank" rel="noopener" aria-label="邦勞機場 → Shas Resort：Klook 接機（另開新分頁）">Klook 接機</a></span></li><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-note">嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（一台約 ₱100～200）；也可以叫 Grab，App 會先顯示價格</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5484479%26dropOffLongitude%3D123.7733915%26dropOffAddress%3DAlona%2520Beach%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5556345,123.7845145&amp;destination=9.5484479,123.7733915&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">Alona 海灘 → 回飯店</span><span class="mv-note">路邊攔嘟嘟車，先講好價再上車；攔不到再叫 Grab（晚上車少，可能要等）</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5556345%26dropOffLongitude%3D123.7845145%26dropOffAddress%3DShas%2520Resort%252C%25203%2520Tawala%2520Rd%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5484479,123.7733915&amp;destination=9.5556345,123.7845145&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈</span><span class="mv-note">依機票上的航廈為準</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=NAIA%20Terminal%203&amp;destination=NAIA%20Terminal%202&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
 <article class="ticket" id="d0206" data-date="2027-02-06">
   <div class="stub"><div class="m">FEB</div><div class="d">06</div><div class="w">六</div></div>
   <div class="body">
-    <h3>邦勞島嘟嘟車半日遊<span class="badge">大年初一</span></h3>
+    <h3>邦勞島嘟嘟車半日遊<span class="badge">大年初一</span><a href="#tours" class="badge">未訂 · 比價</a></h3>
     <ol class="tl">
       <li><time>10:00</time><span>嘟嘟車到飯店接：前一天請櫃台叫，講好總價（估 ₱800～1,200）、路線和「每站等我們」，回飯店再付錢</span></li>
       <li><span class="t">上午</span><span>鐘乳石洞 Hinagdanan（門票約 ₱50／人，只看不下水）→ 道伊斯古教堂</span></li>
@@ -211,7 +241,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
       <li><span class="t">傍晚</span><span>按摩、海灘看日落，晚上 Alona 一帶吃飯</span></li>
     </ol>
     <p class="note"><b>穿著：不能穿拖鞋、短褲、背心或無袖上衣（要進教堂）。</b><b>鐘乳石洞不建議下水：</b>水質曾驗出汙染，維基百科也寫不建議下水，看看就好。</p>
-    <p class="note">門票現場自己付；嘟嘟車行情看<a href="#fare">這張表</a>。嘟嘟車沒有冷氣、路上比較顛，怕熱或怕暈車就改訂 Klook 4 小時包車（整台冷氣車 NT$1,327，不用講價）。貝殼博物館 Google 只有 3.9 分，沒排進來。</p>
+    <p class="note">門票現場自己付；嘟嘟車行情看<a href="#fare">這張表</a>。嘟嘟車沒有冷氣、路上比較顛，怕熱或怕暈車就改訂 Klook 4 小時包車（整台冷氣車 參考價 NT$1,323，不用講價）。貝殼博物館 Google 只有 3.9 分，沒排進來。</p>
     <div class="actions"><a class="btn" href="https://www.klook.com/zh-TW/activity/20902-bohol-car-rental-with-driver/" target="_blank" rel="noopener">想吹冷氣：Klook 包車</a></div>
   
 <div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">10:00 嘟嘟車到飯店接（包半天）</span><span class="mv-note">前一天請櫃台叫，講好總價和停靠點（鐘乳石洞 → 道伊斯教堂 → 蜜蜂農場 → 回飯店），回飯店再付</span></li><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-note">嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（一台約 ₱100～200）；也可以叫 Grab，App 會先顯示價格</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5484479%26dropOffLongitude%3D123.7733915%26dropOffAddress%3DAlona%2520Beach%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5556345,123.7845145&amp;destination=9.5484479,123.7733915&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">Alona 海灘 → 回飯店</span><span class="mv-note">路邊攔嘟嘟車，先講好價再上車；攔不到再叫 Grab（晚上車少，可能要等）</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5556345%26dropOffLongitude%3D123.7845145%26dropOffAddress%3DShas%2520Resort%252C%25203%2520Tawala%2520Rd%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5484479,123.7733915&amp;destination=9.5556345,123.7845145&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
@@ -221,16 +251,16 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 <article class="ticket" id="d0207" data-date="2027-02-07">
   <div class="stub"><div class="m">FEB</div><div class="d">07</div><div class="w">日</div></div>
   <div class="body">
-    <h3>薄荷島本島一日遊</h3>
+    <h3>薄荷島本島一日遊<a href="#tours" class="badge">未訂 · 比價</a></h3>
     <ol class="tl">
-      <li><span class="t">08–09</span><span>飯店接送（實際時間業者前一天確認）</span></li>
+      <li><span class="t">08–09</span><span>飯店接送（暫定，尚未訂團）</span></li>
       <li><span class="t">上午</span><span>巧克力山 → 眼鏡猴保育區</span></li>
       <li><span class="t">中午</span><span>羅伯河遊船午餐</span></li>
       <li><span class="t">下午</span><span>人造森林、教堂等（依團）</span></li>
       <li><span class="t">17:00</span><span>約這個時間回到飯店</span></li>
     </ol>
-    <p class="note">眼鏡猴要去 Corella 的官方保育區，出發時可以問司機一句。被推銷騎 ATV、買紀念品，不想要就直接說不要。KKday 包車有含門票和午餐；如果改訂 GetYourGuide 拼團，每人要現場付門票 ₱500＋午餐 ₱1,200。</p>
-    <div class="actions"><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener">本島首選（KKday 包車）</a></div>
+    <p class="note">行程暫定。偏好 Corella 保育區，訂前問清楚實際停靠點及是否包含遊船午餐。不碰觸或餵食眼鏡猴。</p>
+    <div class="actions"><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener">KKday 查日期</a></div>
   
 <div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → Alona 海灘（晚餐）</span><span class="mv-note">嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（一台約 ₱100～200）；也可以叫 Grab，App 會先顯示價格</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5484479%26dropOffLongitude%3D123.7733915%26dropOffAddress%3DAlona%2520Beach%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5556345,123.7845145&amp;destination=9.5484479,123.7733915&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → Alona 海灘（晚餐）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">Alona 海灘 → 回飯店</span><span class="mv-note">路邊攔嘟嘟車，先講好價再上車；攔不到再叫 Grab（晚上車少，可能要等）</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5556345%26dropOffLongitude%3D123.7845145%26dropOffAddress%3DShas%2520Resort%252C%25203%2520Tawala%2520Rd%252C%2520Panglao&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5484479,123.7733915&amp;destination=9.5556345,123.7845145&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="Alona 海灘 → 回飯店：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
   </div>
@@ -239,48 +269,48 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 <article class="ticket" id="d0208" data-date="2027-02-08">
   <div class="stub"><div class="m">FEB</div><div class="d">08</div><div class="w">一</div></div>
   <div class="body">
-    <h3>薄荷島 → 馬尼拉馬卡蒂</h3>
+    <h3>薄荷島 → 馬尼拉馬卡蒂</h3><div class="actions"><a class="btn" data-pass="2" href="#pick">Mosaic 入住</a></div>
     <ol class="tl">
       <li><span class="t">上午</span><span>自由活動。Shas Resort 09:00–12:00 退房，行李先問櫃台能不能寄放</span></li>
-      <li><time>15:15</time><span>前到邦勞機場（國內線建議起飛前 1.5 小時）</span></li>
-      <li><time>16:45</time><span>薄荷島 → 馬尼拉<span class="badge">尚未購買</span></span></li>
-      <li><time>18:25</time><span>抵達馬尼拉，搭 Grab 到 Mosaic Tower（15:00 後自助入住，詳細指引預計 2/7 收到）</span></li>
+      <li><time>待定</time><span>依國內線機票與航空公司規定，提前到邦勞機場</span></li>
+      <li><time>待訂</time><span>薄荷島 → 馬尼拉<span class="badge">尚未購買</span></span></li>
+      <li><time>落地後</time><span>抵達馬尼拉，搭 Grab 到 Mosaic Tower（15:00 後自助入住，詳細指引預計 2/7 收到）</span></li>
       <li><span class="t">晚上</span><span>Greenbelt 商場一帶吃晚餐</span></li>
     </ol>
   
-<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → 邦勞機場（15:15 前到）</span><span class="mv-note">開車約 4 公里、5 分鐘。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5556345,123.7845145&amp;destination=9.5776730,123.7733382&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（15:15 前到）：開車路線（另開新分頁）">開車路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5776730%26dropOffLongitude%3D123.7733382%26dropOffAddress%3DBohol-Panglao%2520International%2520Airport&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（15:15 前到）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（15:15 前到）：Klook 送機（另開新分頁）">Klook 送機</a></span></li><li><span class="mv-t">馬尼拉機場 → Airbnb（Mosaic Tower）</span><span class="mv-note">開車約 8 公里，不塞車 15 分鐘，傍晚下班時間會更久。地址 115 Trasierra St；房號和門鎖密碼看房東的 Airbnb 訊息，15:00 後入住</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5527283%26dropOffLongitude%3D121.0181891%26dropOffAddress%3DMosaic%2520Tower%252C%2520115%2520Trasierra%2520St%252C%2520Legazpi%2520Village%252C%2520Makati&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="馬尼拉機場 → Airbnb（Mosaic Tower）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5192261,121.0137547&amp;destination=14.5527283,121.0181891&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="馬尼拉機場 → Airbnb（Mosaic Tower）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">住處 → Greenbelt（晚餐）</span><span class="mv-note">走路約 550 公尺、7 分鐘</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5529988,121.0214001&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="住處 → Greenbelt（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">飯店 → 邦勞機場（依出票時間）</span><span class="mv-note">開車約 4 公里、5 分鐘。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=9.5556345,123.7845145&amp;destination=9.5776730,123.7733382&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（依出票時間）：開車路線（另開新分頁）">開車路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D9.5776730%26dropOffLongitude%3D123.7733382%26dropOffAddress%3DBohol-Panglao%2520International%2520Airport&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（依出票時間）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/" target="_blank" rel="noopener" aria-label="飯店 → 邦勞機場（依出票時間）：Klook 送機（另開新分頁）">Klook 送機</a></span></li><li><span class="mv-t">馬尼拉機場 → Airbnb（Mosaic Tower）</span><span class="mv-note">開車約 8 公里，不塞車 15 分鐘，傍晚下班時間會更久。地址 115 Trasierra St；房號和門鎖密碼看房東的 Airbnb 訊息，15:00 後入住</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5527283%26dropOffLongitude%3D121.0181891%26dropOffAddress%3DMosaic%2520Tower%252C%2520115%2520Trasierra%2520St%252C%2520Legazpi%2520Village%252C%2520Makati&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="馬尼拉機場 → Airbnb（Mosaic Tower）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5192261,121.0137547&amp;destination=14.5527283,121.0181891&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="馬尼拉機場 → Airbnb（Mosaic Tower）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">住處 → Greenbelt（晚餐）</span><span class="mv-note">走路約 550 公尺、7 分鐘</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5529988,121.0214001&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="住處 → Greenbelt（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
 <article class="ticket" id="d0209" data-date="2027-02-09">
   <div class="stub"><div class="m">FEB</div><div class="d">09</div><div class="w">二</div></div>
   <div class="body">
-    <h3>大雅台一日遊</h3>
+    <h3>大雅台一日遊<a href="#tours" class="badge">未訂 · 比價</a></h3>
     <ol class="tl">
       <li><span class="t">早上</span><span>馬卡蒂飯店接送（時間依訂的團，私人團約 7 小時）</span></li>
       <li><span class="t">白天</span><span>塔爾火山觀景台、天空公園（People's Park in the Sky）、水果市場</span></li>
       <li><span class="t">傍晚</span><span>回馬卡蒂。馬尼拉很塞車，回程常會延後</span></li>
     </ol>
-    <p class="note">私人團含接送和景點門票，午餐和遊船要自己付。坐船近看火山要看當天有沒有開放。</p>
-    <div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener">大雅台首選（私人團）</a></div>
+    <p class="note">先以陸上觀景為主。集合地點、門票、午餐是否包含，依選定的團確認。</p>
+    <div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener">查私人團</a></div>
   
-<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">住處 → Greenbelt（晚餐）</span><span class="mv-note">白天由大雅台私人團接送（在大樓門口上車）</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5529988,121.0214001&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="住處 → Greenbelt（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">住處 → Greenbelt（晚餐）</span><span class="mv-note">若選私人團，須確認能否在大樓門口接送</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5529988,121.0214001&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="住處 → Greenbelt（晚餐）：走路路線（另開新分頁）">走路路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
 <article class="ticket" id="d0210" data-date="2027-02-10">
   <div class="stub"><div class="m">FEB</div><div class="d">10</div><div class="w">三</div></div>
   <div class="body">
-    <h3>馬尼拉市區 → 搭機回台</h3>
+    <h3>馬尼拉市區 → 搭機回台</h3><div class="actions"><a class="btn" data-pass="3" href="#pick">回程報到</a></div>
     <ol class="tl">
-      <li><span class="t">上午</span><span>12:00 前退房。房東表示可寄放行李於櫃檯，但寄放到 19:00 仍待櫃檯確認</span></li>
+      <li><span class="t">上午</span><span>12:00 前退房。房東表示可寄放行李於櫃檯，但可寄放至幾點仍待櫃檯確認</span></li>
       <li><span class="t">白天</span><span>王城區 Intramuros（聖奧古斯丁教堂、聖地牙哥堡）→ 唐人街 Binondo</span></li>
-      <li><span class="t">傍晚</span><span>回住處拿行李</span></li>
-      <li><time>20:30</time><span>前到 NAIA T3（國際線建議起飛前 3 小時）</span></li>
+      <li><time>17:30</time><span>預計回住處拿行李，視路況再提早</span></li>
+      <li><time>19:35</time><span>前到馬尼拉 NAIA T3，20:35 開櫃，22:35 截止</span></li>
       <li><time>23:35</time><span>宿霧太平洋 5J310 起飛<span class="badge ok">已購</span></span></li>
     </ol>
   
-<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">住處 → 王城區（聖奧古斯丁教堂）</span><span class="mv-note">中午 12 點退房；寄放至晚間的時間仍待櫃檯確認</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5889053%26dropOffLongitude%3D120.9753570%26dropOffAddress%3DSan%2520Agustin%2520Church%252C%2520Intramuros&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="住處 → 王城區（聖奧古斯丁教堂）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5889053,120.9753570&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="住處 → 王城區（聖奧古斯丁教堂）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">聖奧古斯丁教堂 → 聖地牙哥堡</span><span class="mv-note">王城區內走路</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5889053,120.9753570&amp;destination=14.5944616,120.9700900&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="聖奧古斯丁教堂 → 聖地牙哥堡：走路路線（另開新分頁）">走路路線</a></span></li><li><span class="mv-t">聖地牙哥堡 → 唐人街（Binondo 教堂）</span><span class="mv-note">可走過 Jones Bridge，或叫 Grab</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5944616,120.9700900&amp;destination=14.6002054,120.9746985&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="聖地牙哥堡 → 唐人街（Binondo 教堂）：走路路線（另開新分頁）">走路路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.6002054%26dropOffLongitude%3D120.9746985%26dropOffAddress%3DBinondo%2520Church%252C%2520Manila&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="聖地牙哥堡 → 唐人街（Binondo 教堂）：Grab 叫車（另開新分頁）">Grab 叫車</a></span></li><li><span class="mv-t">唐人街 → 住處拿行李</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5527283%26dropOffLongitude%3D121.0181891%26dropOffAddress%3DMosaic%2520Tower%252C%2520115%2520Trasierra%2520St%252C%2520Legazpi%2520Village%252C%2520Makati&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="唐人街 → 住處拿行李：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.6002054,120.9746985&amp;destination=14.5527283,121.0181891&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="唐人街 → 住處拿行李：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">住處 → NAIA 第 3 航廈（20:30 前到）</span><span class="mv-note">傍晚很塞車，建議 19:00 前出發</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5192261%26dropOffLongitude%3D121.0137547%26dropOffAddress%3DNAIA%2520Terminal%25203&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="住處 → NAIA 第 3 航廈（20:30 前到）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5192261,121.0137547&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="住處 → NAIA 第 3 航廈（20:30 前到）：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
+<div class="moves"><p class="lbl">今天的交通</p><ul class="mv"><li><span class="mv-t">住處 → 王城區（聖奧古斯丁教堂）</span><span class="mv-note">中午 12 點退房；寄放至晚間的時間仍待櫃檯確認</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5889053%26dropOffLongitude%3D120.9753570%26dropOffAddress%3DSan%2520Agustin%2520Church%252C%2520Intramuros&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="住處 → 王城區（聖奧古斯丁教堂）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5889053,120.9753570&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="住處 → 王城區（聖奧古斯丁教堂）：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">聖奧古斯丁教堂 → 聖地牙哥堡</span><span class="mv-note">王城區內走路</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5889053,120.9753570&amp;destination=14.5944616,120.9700900&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="聖奧古斯丁教堂 → 聖地牙哥堡：走路路線（另開新分頁）">走路路線</a></span></li><li><span class="mv-t">聖地牙哥堡 → 唐人街（Binondo 教堂）</span><span class="mv-note">可走過 Jones Bridge，或叫 Grab</span><span class="mv-a"><a class="btn sm primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5944616,120.9700900&amp;destination=14.6002054,120.9746985&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="聖地牙哥堡 → 唐人街（Binondo 教堂）：走路路線（另開新分頁）">走路路線</a><a class="btn sm" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.6002054%26dropOffLongitude%3D120.9746985%26dropOffAddress%3DBinondo%2520Church%252C%2520Manila&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="聖地牙哥堡 → 唐人街（Binondo 教堂）：Grab 叫車（另開新分頁）">Grab 叫車</a></span></li><li><span class="mv-t">唐人街 → 住處拿行李</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5527283%26dropOffLongitude%3D121.0181891%26dropOffAddress%3DMosaic%2520Tower%252C%2520115%2520Trasierra%2520St%252C%2520Legazpi%2520Village%252C%2520Makati&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="唐人街 → 住處拿行李：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.6002054,120.9746985&amp;destination=14.5527283,121.0181891&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="唐人街 → 住處拿行李：開車路線（另開新分頁）">開車路線</a></span></li><li><span class="mv-t">住處 → NAIA 第 3 航廈（19:35 前到）</span><span class="mv-note">傍晚很塞車，先抓 18:00 前出發，依即時車程提早</span><span class="mv-a"><a class="btn sm primary" href="https://grab.onelink.me/2695613898?af_dp=grab%3A%2F%2Fopen%3FscreenType%3DBOOKING%26dropOffLatitude%3D14.5192261%26dropOffLongitude%3D121.0137547%26dropOffAddress%3DNAIA%2520Terminal%25203&amp;af_web_dp=https%3A%2F%2Fwww.grab.com%2Fph%2Ftransport%2F" target="_blank" rel="noopener" aria-label="住處 → NAIA 第 3 航廈（19:35 前到）：Grab 叫車（另開新分頁）">Grab 叫車</a><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;origin=14.5527283,121.0181891&amp;destination=14.5192261,121.0137547&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="住處 → NAIA 第 3 航廈（19:35 前到）：開車路線（另開新分頁）">開車路線</a></span></li></ul></div><!--/moves-->
   </div>
 </article>
 
@@ -293,22 +323,35 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 </article>
 
 <h2 id="stay">住宿 <small>WHERE TO SLEEP</small></h2>
-<p class="rule">篩選標準：Booking 8.8 分以上、Airbnb 4.5 分以上，評論都要 100 則以上，每晚不超過 NT$5,000；房間有私人按摩浴缸加分（公共的不算）。全部查過的平台：Booking、Agoda、Trip.com、Hotels.com、Airbnb 都逐頁看完；再用 Google 飯店逐家比價，同時比到 Klook、易遊網、Expedia、Vio.com、Tripadvisor、trivago、Kiwi.com、Traveloka 和飯店官網。價格是 2026/12/17～18 查到的「每晚含稅」價格，會變動。</p>
-<h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>
-<p class="why small">薄荷島本島（Tagbilaran、Baclayon、Loboc、巧克力山、Anda 等）也查過，符合標準的有 20 間，但到機場和 2/6 跳島出發點要多 15 分鐘到 2 小時，沒有一間比 Shas 划算，所以沒列。</p>
-<p class="grp">性價比最高</p>
+<p class="rule">已確認的 5 晚合計 NT$7,231.29，兩筆均待扣款。加上已付國際線 NT$20,396，兩人已訂合計 <b>NT$27,627.29</b>。不含國內線、接送、活動或餐飲。</p><h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>
 <section class="stay pick">
 <h4 id="shas-booking">Shas Resort<span class="badge ok">Trip.com 已確認</span></h4>
-<p class="why">新的小型度假村，大泳池、房間有陽台。住客最常稱讚安靜、床好睡、員工親切；櫃台 24 小時有人，2/6 清晨接送和晚上叫嘟嘟車都方便。過年沒有加價。12/18 訂房確認信：標準房、露台、花園景觀，1 間 3 晚（可住 2 位成人），不含餐點。</p>
-<p class="per">NT$2,921 <small>Trip.com・3 晚含稅總額（約 NT$974／晚）</small></p>
+<p class="why">標準房，露台、花園景觀，1 間 3 晚、不含餐。憑證僅列一位住客姓名，房型最多容納兩位成人。請帶有效證件。若航班延誤會超過 18:00，請先聯絡飯店。</p><p class="per">NT$2,921 <small>Trip.com・3 晚含稅總額（約 NT$974／晚）</small></p>
 <table class="cmp"><tr><th>入住</th><td>2/5 14:00–18:00</td></tr><tr><th>退房</th><td>2/8 09:00–12:00</td></tr><tr><th>預定扣款</th><td>2/1（Apple Pay、Trip Coins）</td></tr><tr><th>取消</th><td>2/3 18:00 前免費；其後至 2/5 18:00 前收 NT$1,046；再之後不可退款</td></tr><tr><th>早餐</th><td>不含早餐；信件列成人每位 ₱350（07:00–10:00，是否供應須與住宿方確認）</td></tr></table>
-<ul class="chips meta"><li>到 Alona 海灘開車約 3 公里・嘟嘟車約 5 分鐘</li></ul>
-<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Booking <b>8.9</b>（108 則）</li><li>Agoda <b>8.9</b>（125 則）</li><li>Google <b>4.8</b>（34 則）</li></ul>
-<p class="lbl">歷史每晚比價（12/17～18，非實際訂單）</p><ul class="chips"><li class="low">ZenHotels <b>1,023</b> <em>最低</em></li><li>Trip.com <b>1,029</b></li><li>Agoda <b>1,098</b></li><li>Booking <b>1,173</b></li><li>Klook <b>1,229</b></li><li>官網 <b>1,291</b></li></ul>
-<p class="why small">Booking 的分項：舒適 9.4、清潔 9.4、員工 9.5、地點 8.0。已確認的訂單以 Trip.com 通知為準；另請確認舊 Booking 方案是否重複訂房。</p>
-<div class="actions"><a class="btn primary" href="https://tw.trip.com/" target="_blank" rel="noopener">Trip.com 查看我的訂單</a><a class="btn" href="https://www.booking.com/hotel/ph/shas-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 舊房源</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Shas%20Resort%20Panglao" target="_blank" rel="noopener" aria-label="Shas Resort：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shas+Resort+Panglao" target="_blank" rel="noopener" aria-label="Shas Resort：地圖（另開新分頁）">地圖</a></div>
+<a class="btn" data-pass="1" href="#pick">出示 Shas 憑證</a><div class="actions"><a class="btn primary" href="https://tw.trip.com/" target="_blank" rel="noopener">Trip.com 首頁</a><a class="btn" href="https://www.booking.com/hotel/ph/shas-resort.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 比價</a><a class="btn" href="https://www.google.com/travel/search?hl=zh-TW&amp;gl=tw&amp;curr=TWD&amp;q=Shas%20Resort%20Panglao" target="_blank" rel="noopener" aria-label="Shas Resort：Google 比價（另開新分頁）">Google 比價</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shas+Resort+Panglao" target="_blank" rel="noopener" aria-label="Shas Resort：地圖（另開新分頁）">地圖</a></div>
 </section>
-<p class="grp">走路就到 Alona 海灘</p>
+<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 寄放至晚上待確認）</h3>
+<section class="stay pick">
+<h4 id="makati-booking">Airbnb：泳池＋健身房單間（Legazpi 公園旁）<span class="badge ok">已確認</span></h4>
+<p class="why">Mosaic Tower，兩位成人。房東回覆入住前可寄放行李，退房後可詢問大樓櫃檯。可寄放至幾點尚未確認，建議先確認 17:30 取件。</p><p class="per">NT$4,310.29 <small>Airbnb・2 晚含稅總額（約 NT$2,155／晚）</small></p>
+<table class="cmp"><tr><th>入住</th><td>2/8 15:00 後</td></tr><tr><th>退房</th><td>2/10 12:00 前</td></tr><tr><th>預定扣款</th><td>1/26（Apple Pay）</td></tr><tr><th>免費取消</th><td>2/3 15:00 前；其後至 2/8 15:00 前可獲部分退款</td></tr><tr><th>入住前登記</th><td>最晚 2/6 透過 Airbnb 傳送兩位房客的有效證件照片</td></tr><tr><th>入住指引</th><td>預計 2/7 發送智慧鎖自助入住指引，請在 Airbnb App 查看</td></tr></table>
+<a class="btn" data-pass="2" href="#pick">出示 Airbnb 入住摘要</a><div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Airbnb：泳池＋健身房單間（Legazpi 公園旁）：Airbnb（另開新分頁）">Airbnb 房源</a></div>
+</section>
+<p class="note">舊頁曾列 Shas 的 Booking 房價，信箱未見另筆訂單或取消通知。為免重訂，可再查 <a href="https://www.booking.com/myreservations.zh-tw.html">Booking 訂單</a>。</p><h2 id="compare">換房值得嗎？ <small>12/22 · 兩人含稅</small></h2>
+<p class="rule">以下皆為候選，不會變更任何訂單。延用原本 Booking 8.8 分以上、至少 100 則評語的偏好。若願意放寬，以下三間才值得比較。Booking 價格含當下顯示的 Genius 折扣與稅費，現場付費以當地幣別為準。</p>
+<section class="stay"><h3>2/5–8　邦勞島 · 3 晚</h3>
+<p class="why"><b>保留 Shas 最穩。</b>Booking 8.9 分／108 則，清潔與舒適均 9.4，有泳池。相似花園房在 Booking 是 NT$3,469，比已訂貴 NT$548。若只求乾淨好睡，先看 Malunggay’s Inn。</p>
+<table class="cmp"><tr><th>雙人選項</th><th>含稅總額</th><th>換房差異</th></tr>
+<tr><td><a href="https://www.booking.com/hotel/ph/malunggays-inn.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD">Malunggay’s Inn</a><br>9.1／41 則</td><td>NT$1,786<br>省 1,135</td><td>整間公寓、雙人床、私人衛浴、陽台。清潔 9.3，樣本較少。2/4 前免費取消，14–21 時入住，須先通知抵達時間。</td></tr>
+<tr><td><a href="https://www.booking.com/hotel/ph/alona-guest-house.zh-tw.html?checkin=2027-02-05&amp;checkout=2027-02-08&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD">Alona Guest House</a><br>8.6／391 則</td><td>NT$1,557<br>省 1,364</td><td>15 ㎡、加大床、獨立衛浴、距海灘約 800 m。2/3 前免費取消，最晚 21 時入住。只收現金，有住客提到附近施工。</td></tr></table>
+<p class="fine">免費取消皆不含所列當日。Malunggay’s 不可退方案只再省 NT$179。The Village 的低價為兩個混合宿舍床位，已排除。</p></section>
+<section class="stay"><h3>2/8–10　馬卡蒂 · 2 晚</h3>
+<p class="why"><b>保留 Mosaic Tower。</b>想改飯店櫃檯服務可比較下面兩間，退房後寄放到傍晚均須另問。</p>
+<table class="cmp"><tr><th>飯店</th><th>含稅總額</th><th>換房差異</th></tr>
+<tr><td><a href="https://www.booking.com/hotel/ph/jinjiang-inn-makati.zh-tw.html?checkin=2027-02-08&amp;checkout=2027-02-10&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD">Jinjiang Inn</a><br>8.3／736 則</td><td>NT$4,036</td><td>兩張單人床，2/7 前可免費取消，省約 274 元。同取消條件的特大床房 4,461 元，反而更貴。</td></tr>
+<tr><td><a href="https://tw.trip.com/hotels/list?city=62744&amp;checkin=2027-02-08&amp;checkout=2027-02-10&amp;adult=2&amp;crn=1&amp;curr=TWD">Valero Grand Suites</a><br>Trip.com 8.8／1,214 則</td><td>NT$3,682</td><td>尊貴大床房，省約 628 元。列表價未確認取消條件，地點與原公寓不同。</td></tr></table>
+<p class="fine">不要先取消原訂房。確認替代房型、入住兩人、稅費、付款與寄放條件，再決定是否更換。</p></section>
+<details><summary>12/17–21 歷史房價和其他備選</summary><div class="inner"><p class="rule">保留舊資料供參考。以下均非本次訂房，價格、評分和庫存未全部重查。</p><h3>邦勞島</h3><p class="grp">走路就到 Alona 海灘</p>
 <section class="stay">
 <h4>Alona Royal Palm<span class="badge ok">走路到 Alona</span></h4>
 <p class="why">小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐。過年只比平常貴約一成。大床房（高級特大雙人床房）3 晚 NT$11,852，12/18 只剩 1 間。館內按摩池是公共的。</p>
@@ -391,18 +434,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 <p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">3 JR／4 JR <b>1,444</b> <em>最低</em></li><li>2 XL <b>1,547</b></li></ul>
 <div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/757786450468668351?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）：3 JR（另開新分頁）">3 JR</a><a class="btn" href="https://www.airbnb.com.tw/rooms/769845776278013939?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）：4 JR（另開新分頁）">4 JR</a><a class="btn" href="https://www.airbnb.com.tw/rooms/685426162615152348?check_in=2027-02-05&amp;check_out=2027-02-08&amp;adults=2" target="_blank" rel="noopener" aria-label="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）：2 XL（另開新分頁）">2 XL</a></div>
 </section></div></details>
-<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 寄放至晚上待確認）</h3>
-<section class="stay pick">
-<h4 id="makati-booking">Airbnb：泳池＋健身房單間（Legazpi 公園旁）<span class="badge ok">已確認</span></h4>
-<p class="why">排名前 5%，走路到 Greenbelt，價格只要 Diamond 的一半，過年沒加價。房源在 Mosaic Tower，已確認兩名成人入住。房東 12/18 確認入住前可寄放行李；12/19 回覆退房後可放櫃檯，但仍需確認寄放時長；12/21 已知回程是晚班機，尚無寄放至 19:00 的明確確認。</p>
-<p class="per">NT$4,310.29 <small>Airbnb・2 晚含稅總額（約 NT$2,155／晚）</small></p>
-<table class="cmp"><tr><th>入住</th><td>2/8 15:00 後</td></tr><tr><th>退房</th><td>2/10 12:00 前</td></tr><tr><th>預定扣款</th><td>1/26（Apple Pay）</td></tr><tr><th>免費取消</th><td>2/3 15:00 前；其後至 2/8 15:00 前可獲部分退款</td></tr><tr><th>入住前登記</th><td>最晚 2/6 透過 Airbnb 傳送兩位房客的有效證件照片</td></tr><tr><th>入住指引</th><td>預計 2/7 發送智慧鎖自助入住指引，請在 Airbnb App 查看</td></tr></table>
-<ul class="chips meta"><li>走路到 Greenbelt</li></ul>
-<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips"><li>Airbnb <b>4.96</b>（147 則）</li></ul>
-<p class="lbl">歷史比價（12/17～21，非實際訂單）</p><ul class="chips"><li>Airbnb <b>2,152</b></li></ul>
-<div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/1169479717716397353?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Airbnb：泳池＋健身房單間（Legazpi 公園旁）：Airbnb（另開新分頁）">Airbnb</a></div>
-</section>
-<section class="stay">
+<h3>馬卡蒂</h3><section class="stay">
 <h4>Makati Diamond Residences<span class="badge ok">飯店首選</span></h4>
 <p class="why">五個平台分數都很高，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。</p>
 <p class="per">每晚 NT$4,189 起 <small>Trip.com・含稅</small></p>
@@ -465,28 +497,34 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
 <p class="lbl">每晚價格比較</p><ul class="chips"><li class="low">Airbnb <b>1,920</b> <em>最低</em></li></ul>
 <div class="actions"><a class="btn primary" href="https://www.airbnb.com.tw/rooms/27220874?check_in=2027-02-08&amp;check_out=2027-02-10&amp;adults=2" target="_blank" rel="noopener" aria-label="Gramercy 67 樓景觀公寓：Airbnb（另開新分頁）">Airbnb</a></div>
 </section></div></details>
-<details><summary>Traveloka、KKday 怎麼辦</summary><div class="inner"><p class="why">Traveloka 網站擋自動查詢，我只能透過 Google 比到它的價格。想自己確認可以用 Traveloka App 搜上面的飯店名。KKday 的訂房沒有查。</p></div></details>
-
-<h2 id="tours">一日遊 <small>TOURS</small></h2>
-<p class="rule">11/5 已向菲趣詢問 2/6 邦勞島中文導遊半日遊及 2/7 巧克力山、眼鏡猴、Loboc 河中文團；截至 12/22 信件查詢未找到回覆或預訂確認。以下保留原本備選方案，尚待安排；2/9 大雅台也未找到訂單確認。</p>
-<section class="stay"><h3>2/6 冷氣備案：Klook「薄荷島包車（含司機）」選 4 小時</h3><p class="why">省錢首選是請飯店叫嘟嘟車包半天（估 ₱800～1,200，見每日行程），這張是想吹冷氣、不想講價時的選擇。整台車只算一次錢，司機、服務各項評分 4.8～4.9。景點自己選、想多待就多待；固定行程的陸地半日遊寫 NT$1,516 起，沒寫清楚是每人還是每團，而且排了 Google 只有 3.9 分的貝殼博物館。不含門票；4 小時方案只能在邦勞島範圍；超時每小時付司機 ₱1,000。24 小時前免費取消。</p><p class="per">整台車 NT$1,327 <small>4 小時・1–3 人・門票另付</small></p><table class="cmp"><tr><th>評分</th><td>4.7（1,300 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.klook.com/zh-TW/activity/20902-bohol-car-rental-with-driver/" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.klook.com/zh-TW/activity/5614-panglao-island-land-tour-bohol/" target="_blank" rel="noopener">備選：陸地半日遊（含門票）</a><a class="btn" href="https://www.klook.com/zh-TW/activity/5616-island-hopping-bohol/" target="_blank" rel="noopener">想看海豚：出海拼團</a></div></section>
-<section class="stay pick"><h3>2/7 本島：KKday「薄荷島郊區包車一日遊（含導遊）」</h3><p class="why">兩人包車，含門票和羅伯河遊船午餐，現場不用再付。6 天內取消要收 10%。</p><p class="per">每組 NT$3,802 起 <small>選 2 位大人後以結帳金額為準</small></p><table class="cmp"><tr><th>評分</th><td>4.7（228 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.kkday.com/zh-tw/product/18629" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.getyourguide.com/zh-tw/panglao-l217868/bohol-premium-chocolate-hills-tarsiers-river-experience-t891844/" target="_blank" rel="noopener">備選：GetYourGuide</a><a class="btn" href="https://www.klook.com/zh-TW/activity/5608-countryside-tour-bohol/" target="_blank" rel="noopener">備選：Klook</a></div></section>
-<section class="stay pick"><h3>2/9 大雅台：GetYourGuide「私人大雅台高地＋塔爾火山」</h3><p class="why">只有你們兩人的私人團，行程可以調整，含馬尼拉市區接送和景點門票。24 小時前免費取消。</p><p class="per">每人 US$94 <small>午餐、遊船另外付</small></p><table class="cmp"><tr><th>評分</th><td>4.8（173 則）</td></tr></table><div class="actions"><a class="btn primary" href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/" target="_blank" rel="noopener">訂購</a><a class="btn" href="https://www.getyourguide.com/zh-tw/manila-l235/from-manila-tagaytay-countryside-wonders-a-half-day-tour-t918081/" target="_blank" rel="noopener">備選：半日拼團</a></div></section>
-
+</div></details><h2 id="tours">一日遊比價 <small>尚未預訂</small></h2>
+<p class="rule">以下均以兩人計。活動未見確認信，價格不代表指定日還有名額。換算採 <a href="https://rate.bot.com.tw/xrt?Lang=zh-TW">臺銀 12/22 09:32</a> 披索現金賣出 0.5811、美元即期賣出 33.13 估算，未計刷卡費。中文導遊每人多超過 NT$1,000 就優先英文。</p>
+<section class="stay"><h3>2/6　邦勞半日 · 約 4 小時</h3><p class="why">鐘乳石洞 → 道伊斯教堂 → 蜜蜂農場 → 住宿。希望省錢，前晚請櫃檯詢問嘟嘟車整台含等候價，先以 ₱800–1,200（約 NT$465–697）作議價預算，尚無車行確認。</p><p class="why"><b>想吹冷氣</b>可選 Klook 1–3 人車，4 小時 NT$1,323、8 小時 NT$1,512，英語或菲律賓語司機。門票和餐食另抓預算，勿把包車當中文導覽。</p><div class="actions"><a class="btn primary" href="https://www.klook.com/zh-TW/activity/20902-bohol-car-rental-with-driver/">Klook 包車</a><a class="btn" href="#d0206">半日路線</a></div></section>
+<section class="stay"><h3>2/7　巧克力山、眼鏡猴、羅伯河</h3>
+<p class="why"><b>先比含接送、門票、遊船午餐的兩人總價。</b>KKday 日曆未能選到 2/7，不能把兒童價或其他人數的起價當作雙人總價。</p>
+<table class="cmp"><tr><th>通路</th><th>價格與限制</th></tr>
+<tr><td><a href="https://www.kkday.com/zh-tw/product/18629">KKday</a></td><td>英語司機兼導遊，包車每組 NT$3,781 起。若兩位成人同日總額未超過約 NT$4,256，可優先選。</td></tr>
+<tr><td><a href="https://boholanotravelandtours.com.ph/bohol-countryside-tour">Boholano</a></td><td>私人冷氣車，選 With Loboc River Lunch。兩人 ₱3,662 × 2 ＝ ₱7,324，約 NT$4,256。含邦勞接送及門票，未確認專職中文導遊及當日車位。</td></tr>
+<tr><td><a href="https://triphappy.ph/bohol/countryside-tours/">TripHappy</a></td><td>英語等語言的專業導遊拼團，含門票、午餐和接送。兩人 ₱8,600，另 5% 不退手續費，共約 NT$5,247。出發前 4 天內取消收全額。</td></tr></table></section>
+<section class="stay"><h3>2/9　大雅台 · 馬卡蒂出發</h3>
+<p class="why"><a href="https://www.getyourguide.com/zh-tw/taal-volcano-l104067/manila-private-tagaytay-highlands-and-taal-volcano-tour-t842575/?date_from=2027-02-09&amp;date_to=2027-02-09">GetYourGuide 私人團</a> 7 小時，英文、含接送，每人 US$94 起，兩人按起價估約 NT$6,228，另計午餐。須確認 Mosaic Tower 接送及兩人結帳價。</p>
+<p class="why"><a href="https://www.awnwtravel.com/tagaytay-day-tour.html">A Whole New World</a> 兩人包車 ₱7,300（約 NT$4,242），約 12 小時，Pasay 上下車，門票、餐食和往返集合點另計，旺季優惠可能不適用。比私人團起價少約 NT$1,986，需先確認檔期和附加費。</p>
+<p class="why"><a href="https://www.klook.com/zh-TW/activity/8558-tagaytay-day-tour-manila/">Klook 這款拼團</a> 最少購買 6 位，不能用 NT$1,003 × 2 試算。<a href="https://tw.trip.com/things-to-do/detail/108094501/">Trip.com 中文司機</a> 頁面起價 NT$14,827，超出語言加價上限。</p></section>
 <h2 id="flights">航班 <small>FLIGHTS</small></h2>
 <table class="cmp">
   <tr><th>2/5</th><td>5J311 桃園 T1 03:15 → 馬尼拉 T3 05:50</td><td><span class="badge ok">已購</span></td></tr>
-  <tr><th>2/5</th><td>國內線 馬尼拉 14:05 → 薄荷島 15:40</td><td><span class="badge">待購</span></td></tr>
-  <tr><th>2/8</th><td>國內線 薄荷島 16:45 → 馬尼拉 18:25</td><td><span class="badge">待購</span></td></tr>
+  <tr><th>2/5</th><td>國內線 MNL → TAG<br>原規劃 14:05–15:40，未核實</td><td><span class="badge">待購</span></td></tr>
+  <tr><th>2/8</th><td>國內線 TAG → MNL<br>原規劃 16:45–18:25，未核實</td><td><span class="badge">待購</span></td></tr>
   <tr><th>2/10</th><td>5J310 馬尼拉 T3 23:35 → 桃園 T1 2/11 02:00</td><td><span class="badge ok">已購</span></td></tr>
 </table>
 <p class="note"><b>國際線已出票（11/4 易遊網付款、機票 PDF 已核對）：兩人 NT$20,396。</b>去程／回程各 1 件 20kg 託運（僅其中一人加購，另一人無託運額度）。原票規不可改期、不可退票。國內線兩段仍未找到訂票確認，時刻為原規劃、須購票時再核實。</p>
 
-<h2 id="cash">現金準備 <small>PESO</small></h2>
+<div class="actions"><a class="btn" data-pass="0" href="#pick">去程報到</a><a class="btn" data-pass="3" href="#pick">回程報到</a><a class="btn" href="https://www.skyscanner.com.tw/transport/flights/mnl/tag/270205/270208/?adultsv2=2&amp;cabinclass=economy&amp;rtn=1&amp;preferdirects=true">查 MNL ⇄ TAG 雙人票</a></div>
+<p class="rule">2/5 先完成入境、行李提取及可能的航廈轉換，再搭國內線。優先選能在 18:00 前辦妥 Shas 入住的班次。比較兩人含一件 20 kg 託運的來回總價。<a href="https://www.cebupacificair.com/">Cebu Pacific</a> · <a href="https://www.philippineairlines.com/">Philippine Airlines</a> · <a href="https://www.airasia.com/">AirAsia</a></p><h2 id="cash">現金準備 <small>PESO</small></h2>
 <table class="cmp">
   <tr><th>2/6 半日遊</th><td>嘟嘟車包半天 <span class="n">估 ₱800～1,200</span>、門票（鐘乳石洞約 <span class="n">₱50 × 2</span>）、午餐、小費</td></tr>
-  <tr><th>2/7 本島</th><td>KKday 包車已含門票午餐；若改拼團 <span class="n">（₱500＋₱1,200）× 2 人 = ₱3,400</span></td></tr>
-  <tr><th>2/9 大雅台</th><td>午餐、遊船自費</td></tr>
+  <tr><th>2/7 本島</th><td>未訂團。先核對方案是否包含接送、門票及羅伯河遊船午餐</td></tr>
+  <tr><th>2/9 大雅台</th><td>午餐、未含門票及集合點交通</td></tr>
   <tr><th>其他</th><td>嘟嘟車、按摩、小費、Grab（也可綁信用卡）</td></tr>
 </table>
 <p class="lbl" id="fare">嘟嘟車／Grab 行情（2 人、整台車，2025～2026 網路資料）</p>
@@ -500,7 +538,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
   <tr><td>包半天（3 站、司機等）</td><td class="n" style="white-space:nowrap">估&nbsp;₱800～1,200</td><td>—</td></tr>
   </tbody>
 </table>
-<p class="note"><b>短程開價超過 ₱300 就是喊高，換一台。</b>上車前講好價、問清楚是「整台」還是「每人」；準備 ₱20／₱50／₱100 小鈔，到了再付。可以先裝薄荷島在地的嘟嘟車叫車 App「Pedi」，車資固定，方便跟路邊開價比。嘟嘟車在邦勞島一般安全，常見問題是喊價不是治安；車子沒有安全帶、兩側開放，包包放腿上抓好。晚上離開 Alona 大路、比較暗的地方，改叫 Grab 或請飯店叫車。</p>
+<p class="note">問清楚是整台還是每人、含不含等候和回程，再跟 Grab 即時價比較。準備 ₱20、₱50、₱100 小鈔。</p>
 
 <h2 id="todo">出發前清單 <small>CHECKLIST</small></h2>
 <p class="sub" style="font-size:14px">勾選會存在這支手機上。</p>
@@ -511,18 +549,18 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
   <li><label><input type="checkbox" data-k="stay2" checked><span>訂馬卡蒂 2/8–2/10 住宿</span></label></li>
   <li><label><input type="checkbox" data-k="shas_duplicate"><span>確認 Shas Resort 舊 Booking 方案有無重複訂房（原頁記錄 1/29 前可免費取消，需核對實際訂單）</span></label></li>
   <li><label><input type="checkbox" data-k="hotel_payments"><span>確認 1/26 Airbnb 與 2/1 Trip.com 預定扣款成功</span></label></li>
-  <li><label><input type="checkbox" data-k="airbnb_ids"><span>2/6 前經 Airbnb 提交兩位房客有效證件照片</span></label></li>
+  <li><label><input type="checkbox" data-k="airbnb_ids"><span>建議出發前、最晚 2/6 經 Airbnb 提交兩位房客有效證件照片</span></label></li>
   <li><label><input type="checkbox" data-k="airbnb_instructions"><span>2/7 確認已收到自助入住指引</span></label></li>
-  <li><label><input type="checkbox" data-k="airbnb_bag"><span>向房東確認 2/10 退房後行李可寄放至 19:00</span></label></li>
+  <li><label><input type="checkbox" data-k="airbnb_bag"><span>向櫃檯確認 2/10 行李能否寄放至 17:30，視路況提早取件</span></label></li>
   <li><label><input type="checkbox" data-k="airport_transfer"><span>確認機場接送（易遊網 95 折優惠信有效至 2027/3/31，訂購時核對適用條件）</span></label></li>
   <li><label><input type="checkbox" data-k="t1"><span>2/5 晚上請飯店櫃台預約 2/6 10:00 嘟嘟車包半天（或訂 Klook 4 小時包車）</span></label></li>
   <li><label><input type="checkbox" data-k="t2"><span>訂 2/7 本島一日遊</span></label></li>
   <li><label><input type="checkbox" data-k="t3"><span>訂 2/9 大雅台一日遊</span></label></li>
-  <li><label><input type="checkbox" data-k="etravel"><span>菲律賓入境 eTravel 登記（出發前 72 小時內，<a href="https://etravel.gov.ph" target="_blank" rel="noopener">官方網站</a>免費）</span></label></li>
+  <li><label><input type="checkbox" data-k="etravel"><span>菲律賓入境 eTravel 登記（2/2 05:50 起至登機前，兩人各自保存 QR 碼，<a href="https://etravel.gov.ph" target="_blank" rel="noopener">官方網站</a>免費）</span></label></li>
   <li><label><input type="checkbox" data-k="peso"><span>換披索現金（環境費、午餐、小費、車資）</span></label></li>
   <li><label><input type="checkbox" data-k="sim"><span>網卡／eSIM、下載 Grab</span></label></li>
   <li><label><input type="checkbox" data-k="pack"><span>防曬、防水袋、暈船藥（備用）、長褲或過膝衣物（2/6 進教堂）、薄外套（大雅台較涼）</span></label></li>
-</ul>
+<li><label><input type="checkbox" data-k="checkin_go"><span>2/3 03:15 起辦去程網路報到，存兩人登機證或至櫃檯領取</span></label></li><li><label><input type="checkbox" data-k="checkin_return"><span>2/8 23:35 起辦回程網路報到，確認託運與航廈</span></label></li><li><label><input type="checkbox" data-k="paper"><span>下載私人 PDF、兩人護照與正式登機文件備妥，原始訂單保留在 App</span></label></li><li><label><input type="checkbox" data-k="shasnames"><span>確認 Shas 兩人入住與抵達時間，若超過 18:00 先通知</span></label></li></ul>
 
 <h2 id="sos">緊急聯絡 <small>SOS</small></h2>
 <section class="stay sos">
@@ -532,13 +570,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
   <p class="sub" style="font-size:14px">電話資料來源：外交部領事事務局，2026/12/17 查詢。</p>
 </section>
 </main>
-
-<footer>
-  <p>旅遊方案歷史比價日期：2026/12/17～21；訂單與房東通知最近核對：2026/12/22。未訂方案的價格及空房隨時變動，以實際訂購頁面為準。Agoda 頁面顯示的是每晚未稅價；其他平台寫的是含稅總價。</p>
-</footer>
-</div>
-
-<script>
+<footer>2026/12/22 核對訂單與比價。時間為台灣與菲律賓當地時間。離線時只讀取上次儲存的行程，外部服務需要網路，行程摘要不代替登機證、證件或正式訂單。</footer></div><script>
 (function(){
   // 依菲律賓時間標出今天（台灣同時區）
   var today = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(new Date());
@@ -547,8 +579,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
   if (link && card){
     link.classList.add('is-today'); link.setAttribute('aria-current','date');
     card.classList.add('today');
-    link.scrollIntoView({inline:'center',block:'nearest'});
-    if (!location.hash) card.scrollIntoView({block:'start'});
+
+
   }
   // 清單勾選存在本機
   var KEY='trip2027-check', saved={};
@@ -558,6 +590,86 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px dashed v
     el.addEventListener('change',function(){ saved[el.dataset.k]=el.checked; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} });
   });
 })();
-</script>
-</body>
-</html>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const ceb='https://www.cebupacificair.com/en-PH/CheckIn/Retrieve';
+const info=[
+{tag:'CEBU PACIFIC · 5J311',route:['桃園 T1','03:15','馬尼拉 T3','05:50'],date:'2/5（五）出發 · 2/4 晚上 23:15 到桃園 T1',web:'2/3 03:15 – 2/5 01:15',desk:'2/5 00:15 – 02:15',eng:'TPE T1 → MNL T3',time:'05 Feb 2027 · 03:15 – 05:50',url:ceb,airport:'https://www.taoyuan-airport.com/flight_depart'},
+{tag:'TRIP.COM · 3 NIGHTS',eng:'Shas Resort',date:'2/5 14:00–18:00 入住 · 2/8 09:00–12:00 退房',time:'05 Feb 2027, 14:00–18:00 to 08 Feb, 09:00–12:00',address:'3 Tawala Rd, Panglao Municipality, Central Visayas 6340, Philippines',note:'花園景觀標準房，有露台、一張加大雙人床，不含餐。憑證列一位姓名，房型可住兩成人。若晚於 18:00 到，請先聯繫飯店。',url:'https://tw.trip.com/',link:'Trip.com'},
+{tag:'AIRBNB · 2 NIGHTS',eng:'Mosaic Tower',date:'2/8 15:00 後自助入住 · 2/10 12:00 前退房',time:'08 Feb 2027 from 15:00 to 10 Feb by 12:00',address:'115 Trasierra Street, Legazpi Village, Makati City 1229, Metro Manila, Philippines',note:'2 位成人。最晚 2/6 透過 Airbnb 傳兩人的有效證件，2/7 留意房東指引。房號、門鎖資訊請在 App 查看。退房後行李可寄放多久，仍需問櫃檯。',url:'https://www.airbnb.com.tw/trips',link:'Airbnb 行程'},
+{tag:'CEBU PACIFIC · 5J310',route:['馬尼拉 T3','23:35','桃園 T1','02:00 ⁺¹'],date:'2/10（三）19:35 到馬尼拉 T3 · 2/11 抵台',web:'2/8 23:35 – 2/10 21:35',desk:'2/10 20:35 – 22:35',eng:'MNL T3 → TPE T1',time:'10 Feb 2027, 23:35 – 11 Feb, 02:00',url:ceb,airport:'https://newnaia.com.ph/'}
+];
+let pack=null,cur=0,gen=0;
+function el(parent,tag,txt,css=''){const x=document.createElement(tag);x.textContent=txt;x.className=css;parent.append(x);return x}
+function act(p,s,handler,primary=false){const a=el($(p),typeof handler==='string'?'a':'button',s,'btn'+(primary?' primary':''));if(typeof handler==='string'){a.href=handler;if(handler.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}}else a.onclick=handler;return a}
+function show(){
+const b=info[cur],e=$('english');e.replaceChildren();$('docs').replaceChildren();$('preview').replaceChildren();
+$('deskTitle').textContent=b.tag;
+el(e,'h3',b.eng);el(e,'p',b.time,'big');
+if(pack){
+el(e,'small',b.route?'Airline booking reference':cur===1?'Hotel confirmation number':'Airbnb confirmation code');
+el(e,'output',pack.c[cur]);
+if(b.route){el(e,'p',pack.n[0],'big');el(e,'p','1 checked bag · 20 kg');el(e,'p',pack.n[1],'big');el(e,'p','No checked baggage')}
+else if(cur===1)el(e,'p',pack.n[2],'big');
+}
+if(b.address)el(e,'p',b.address);
+el(e,'p',b.route?'Please check us in for this flight. We have one checked bag.':cur===1?'We would like to check in. Our room has one queen bed, a patio and a garden view.':'We have an Airbnb reservation for two adults. Could you help us register at the front desk?');
+el(e,'small',b.route?'Itinerary only · Not a boarding pass':'Reservation summary · Please check against the booking');
+if(!pack){el(e,'p','未匯入私人 PDF，目前只顯示行程。','note');act('docs','匯入私人 PDF',()=>$('file').click())}
+else if(cur===2){act('docs','Airbnb 預訂',b.url,true);act('docs','房東訊息',host())}
+else for(const i of b.route?[0,1]:[2])act('docs',b.route?'行程單 · '+pack.n[i].split('/')[0]:'Trip.com 英文憑證',()=>{
+const prev=$('preview');prev.replaceChildren();const im=el(prev,'img','');im.alt='Document preview';im.src='data:image/png;base64,'+pack.imgs[i];im.onclick=()=>im.classList.toggle('zoom');im.onload=()=>$('docs').scrollIntoView({block:'start'});$('docs').style.scrollMarginTop='70px'
+});
+if(!$('desk').open)$('desk').showModal();$('desk').scrollTop=0
+}
+function host(){return 'https://www.airbnb.com.tw/messaging/thread/'+pack.air+'?thread_type=home_booking&inbox_type=guest'}
+function render(i){
+cur=i;const b=info[i],p=$('journey'),r=b.route;
+document.querySelectorAll('[data-choice]').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.choice===i)));
+$('issuer').textContent=b.tag;p.replaceChildren();$('shortcuts').replaceChildren();$('privateActions').replaceChildren();
+if(r){const c=el(p,'div','','route');el(el(c,'span',r[0]),'b',r[1]);el(c,'i','→');el(el(c,'span',r[2]),'b',r[3])}else el(p,'h3',b.eng);
+el(p,'p',b.date,'when');
+if(r){el(p,'p','網路報到　'+b.web);el(p,'p','機場櫃檯　'+b.desk);el(p,'div','兩人合計 1 件 20 kg 託運。請備護照及正式登機證。','fine')}
+else{el(p,'p',b.address);el(p,'div',b.note,'fine')}
+act('shortcuts',pack?'出示給櫃檯':'英文報到卡',show,true);
+act('shortcuts',r?'航空公司報到':b.link,b.url);
+if(r)act('shortcuts','機場資訊',b.airport);
+else act('shortcuts','導航','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(b.eng+', '+b.address));
+if(pack){
+act('privateActions',r?'複製訂位代碼':'複製確認碼',async ev=>{const a=ev.currentTarget;try{await navigator.clipboard.writeText(pack.c[cur]);a.textContent='已複製'}catch{show()}});
+if(r)act('privateActions','複製旅客姓氏',async ev=>{const a=ev.currentTarget;try{await navigator.clipboard.writeText(pack.n[0].split('/')[0]);a.textContent='已複製姓氏'}catch{show()}});
+if(i===1)act('privateActions','致電飯店','tel:'+pack.phone);
+if(i===2)act('privateActions','房東訊息',host())
+}
+$('choose').textContent=pack?'重選 PDF':'匯入私人 PDF';$('state').textContent=pack?'已匯入 · 僅本次':'尚未匯入';$('state').className=pack?'ready':'';$('clear').hidden=!pack;
+}
+$('closeDesk').onclick=()=>$('desk').close();
+$('desk').onclose=()=>['english','docs','preview'].forEach(id=>$(id).replaceChildren());
+$('choose').onclick=()=>$('file').click();
+function reset(){gen++;pack=null;$('file').value='';$('desk').close();['english','docs','preview'].forEach(id=>$(id).replaceChildren());render(cur)}
+$('clear').onclick=reset;
+addEventListener('pagehide',reset);
+$('file').onchange=async ev=>{
+const f=ev.target.files[0];if(!f)return;ev.target.value='';const nonce=++gen;
+try{
+if(f.size>10000000)throw Error();
+const raw=new TextDecoder('latin1').decode(await f.arrayBuffer());if(nonce!==gen)return;
+const key='{"ph27":"',pos=raw.indexOf(key),end=raw.indexOf('"}',pos+key.length);
+if(!raw.startsWith('%PDF-')||pos<0||end<pos)throw Error();
+const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.slice(pos+key.length,end)),ch=>ch.charCodeAt(0))));
+if(!Array.isArray(data.c)||data.c.length!==4||!data.c.every((s,i)=>typeof s==='string'&&[/^[A-Z0-9]{6}$/, /^\d{9}$/, /^[A-Z0-9]{10}$/, /^[A-Z0-9]{6}$/][i].test(s))||!Array.isArray(data.n)||data.n.length!==3||!data.n.every(s=>typeof s==='string'&&/^[A-Z /]{3,70}$/.test(s))||!/^\+63\d{10}$/.test(data.phone)||!/^\d{6,14}$/.test(data.air)||!Array.isArray(data.imgs)||data.imgs.length!==3||!data.imgs.every(s=>typeof s==='string'&&s.startsWith('iVBORw0KGgo')&&/^[A-Za-z0-9+/=]+$/.test(s)))throw Error();
+pack=data;render(cur);if($('desk').open)show()
+}catch{reset();$('state').textContent='無法讀取，請選原始 PH-2027-Check-in.pdf'}
+};
+document.querySelectorAll('[data-choice],[data-pass]').forEach(t=>t.onclick=()=>{render(Number(t.dataset.choice??t.dataset.pass));if(t.dataset.pass)$('pick').scrollIntoView()});
+const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Manila'});render(now<'2027-02-05 05:50'?0:now<'2027-02-08 12:00'?1:now<'2027-02-10 12:00'?2:3);
+const off=$('offline');
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(async reg=>{
+if(reg.scope!==new URL('./',location.href).href)return;
+const cache=await caches.open('ph-trip-2027-v1');if(await cache.match(reg.scope)){off.textContent='行程頁可離線';off.className='ready'}
+}).catch(()=>{off.textContent='離線請用 PDF'})
+}
+})();
+</script></body></html>
