@@ -1,167 +1,20 @@
-# 產生住宿區 HTML，取代 index.html 中 <h2 id="stay"> 到 <h2 id="tours"> 之間的內容
-# 資料：2026/12/17 實查（Booking／Agoda／Trip.com／Hotels.com 全清單＋Google 飯店逐家比價）；12/18 改首選為 Shas、拿掉每晚超過 NT$5,000 的選項
-import html, re, urllib.parse
-
-PG = dict(cin="2027-02-05", cout="2027-02-08", n=3)
-MK = dict(cin="2027-02-08", cout="2027-02-10", n=2)
-
-def bk(slug, d): return f"https://www.booking.com/hotel/ph/{slug}.zh-tw.html?checkin={d['cin']}&checkout={d['cout']}&group_adults=2&no_rooms=1&group_children=0"
-def bks(q, d): return f"https://www.booking.com/searchresults.zh-tw.html?ss={urllib.parse.quote_plus(q)}&checkin={d['cin']}&checkout={d['cout']}&group_adults=2&no_rooms=1&group_children=0"
-def ag(slug, city, d): return f"https://www.agoda.com/zh-tw/{slug}/hotel/{city}.html?checkIn={d['cin']}&checkOut={d['cout']}&rooms=1&adults=2&children=0"
-def gg(q): return "https://www.google.com/travel/search?hl=zh-TW&gl=tw&curr=TWD&q=" + urllib.parse.quote(q)
-def ab(room, d): return f"https://www.airbnb.com.tw/rooms/{room}?check_in={d['cin']}&check_out={d['cout']}&adults=2"
-def mp(q): return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(q)
-TRIP_PG = "https://tw.trip.com/hotels/list?city=35804&checkin=2027-02-05&checkout=2027-02-08&adult=2&crn=1&curr=TWD"
-TRIP_MK = "https://tw.trip.com/hotels/list?city=62744&checkin=2027-02-08&checkout=2027-02-10&adult=2&crn=1&curr=TWD"
-
-def card(h, pick=False):
-    e = html.escape
-    prices = h.get("prices", [])
-    low = min(prices, key=lambda t: t[1]) if prices else None
-    out = [f'<section class="stay{" pick" if pick else ""}">', f'<h4>{e(h["name"])}' + (f'<span class="badge{" ok" if h.get("ok") else ""}">{e(h["tag"])}</span>' if h.get("tag") else "") + "</h4>"]
-    out.append(f'<p class="why">{e(h["why"])}</p>')
-    if low:
-        out.append(f'<p class="per">每晚 NT${low[1]:,} 起 <small>{e(low[0])}・含稅{("・" + e(h["note"])) if h.get("note") else ""}</small></p>')
-    out.append(f'<ul class="chips meta"><li>{e(h["dist"])}</li></ul>')
-    out.append('<p class="lbl">評分（住過才能評的平台＋Google 參考）</p><ul class="chips">' + "".join(f"<li>{e(p)} <b>{e(s)}</b>（{e(c)} 則）</li>" for p, s, c in h["rates"]) + "</ul>")
-    if prices:
-        out.append('<p class="lbl">每晚價格比較</p><ul class="chips">' + "".join(
-            (f'<li class="low">{e(p)} <b>{v:,}</b> <em>最低</em></li>' if (p, v) == low else f"<li>{e(p)} <b>{v:,}</b></li>") for p, v in sorted(prices, key=lambda t: t[1])) + "</ul>")
-    if h.get("extra"): out.append(f'<p class="why small">{e(h["extra"])}</p>')
-    out.append('<div class="actions">' + "".join(f'<a class="btn{" primary" if i == 0 else ""}" href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(h["name"])}：{e(t)}（另開新分頁）">{e(t)}</a>' for i, (t, u) in enumerate(h["links"])) + "</div>")
-    out.append("</section>")
-    return "\n".join(out)
-
-def mini(rows):
-    e = html.escape
-    return '<table class="cmp">' + "".join(f'<tr><th>{e(a)}</th><td>{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in rows) + "</table>"
-
-P0 = [
- dict(name="Shas Resort", tag="已訂", ok=True, why="新的小型度假村，大泳池、房間有陽台。住客最常稱讚安靜、床好睡、員工親切；櫃台 24 小時有人，2/6 清晨接送和晚上叫嘟嘟車都方便。過年沒有加價。選「加大雙人床房－附陽台」：3 晚 NT$3,520，1/29 前免費取消、1/27 前不用付款。這個方案不含早餐。",
-      dist="到 Alona 海灘開車約 3 公里・嘟嘟車約 5 分鐘",
-      rates=[("Booking", "8.9", "108"), ("Agoda", "8.9", "125"), ("Google", "4.8", "34")],
-      prices=[("Booking", 1173), ("ZenHotels", 1023), ("Trip.com", 1029), ("Agoda", 1098), ("Klook", 1229), ("官網", 1291)],
-      extra="Booking 每晚只貴約 NT$150，但可以免費取消、晚點付款，所以建議在 Booking 訂。Booking 的分項：舒適 9.4、清潔 9.4、員工 9.5、地點 8.0。",
-      links=[("Booking 訂房", bk("shas-resort", PG)), ("Google 比價", gg("Shas Resort Panglao")), ("地圖", mp("Shas Resort Panglao"))]),
-]
-P1 = [
- dict(name="Alona Royal Palm", tag="走路到 Alona", ok=True, why="小飯店、乾淨安靜，含早餐，早起跑行程會幫你準備外帶早餐。過年只比平常貴約一成。大床房（高級特大雙人床房）3 晚 NT$11,852，12/18 只剩 1 間。館內按摩池是公共的。",
-      dist="離 Alona 海灘 700 公尺・走路約 12 分鐘", note="含早餐",
-      rates=[("Booking", "9.0", "399"), ("Agoda", "9.1", "526"), ("Google", "4.5", "224")],
-      prices=[("Booking", 3687), ("Agoda", 4039), ("Vio.com", 4055), ("trivago", 4055)],
-      links=[("Booking 訂房", bk("alona-royal-palm-resort-panglao-city1", PG)), ("Google 比價", gg("Alona Royal Palm Resort Panglao")), ("地圖", mp("Alona Royal Palm Resort Panglao"))]),
-]
-P2 = [
- dict(name="Izla Soanna", tag="最省", ok=True, why="分數高又非常便宜，有行李寄放和機場接送。是經濟雙人房、房間小，訂前請確認是不是獨立衛浴。",
-      dist="離 Alona 海灘 1.8 公里・搭嘟嘟車",
-      rates=[("Booking", "9.2", "236"), ("Google", "4.8", "93")],
-      prices=[("Booking", 391), ("Agoda", 493), ("Tripadvisor", 495)],
-      links=[("Booking 訂房", bks("Izla Soanna Panglao", PG)), ("Google 比價", gg("Izla Soanna Panglao")), ("地圖", mp("Izla Soanna Panglao"))]),
- dict(name="Mmint Resort", why="離機場 2 公里，2/8 去機場最近。1/29 前可免費取消、1/27 前不用付款，可以先訂起來保底。",
-      dist="離 Alona 海灘 1.9 公里・搭嘟嘟車",
-      rates=[("Booking", "9.3", "254"), ("Google", "4.8", "74")],
-      prices=[("Booking", 2269), ("Agoda", 2769), ("Tripadvisor", 2780)],
-      links=[("Booking 訂房", bk("mmint-resort", PG)), ("地圖", mp("Mmint Resort Panglao"))]),
- dict(name="Selectum Mangrove Resort", why="紅樹林旁很安靜，晚上看得到螢火蟲。飯店官網最便宜。",
-      dist="離 Alona 海灘 2.3 公里・搭嘟嘟車",
-      rates=[("Booking", "9.1", "264"), ("Google", "4.7", "181"), ("Trip.com", "9.0", "18")],
-      prices=[("官網", 2267), ("Klook", 2667), ("Trip.com", 2711), ("Agoda", 2730), ("易遊網", 2731), ("Tripadvisor", 2733), ("Booking", 2870)],
-      links=[("Google 比價（找官網）", gg("Selectum Mangrove Resort Danao Panglao")), ("Booking", bk("selectum-mangrove-residence", PG)), ("地圖", mp("Selectum Mangrove Resort Panglao"))]),
- dict(name="Bohol Sojourn Villa Alona", why="一房公寓 33㎡、有溫水泳池。只在 Booking 查到價格。",
-      dist="離 Alona 海灘 1.3 公里・走路約 17 分鐘或搭車",
-      rates=[("Booking", "9.0", "112")],
-      prices=[("Booking", 2481)],
-      links=[("Booking 訂房", bk("bohol-sojourn-resort-alona", PG)), ("地圖", mp("Bohol Sojourn Villa Alona Panglao"))]),
-]
-P3 = [
- dict(name="La Bonito Villa Upscale Jungle Garden", tag="9.8 分", ok=True, why="只收成人的獨棟別墅 80㎡、有廚房，地點評 9.4 分，評價非常高。",
-      dist="離 Alona 海灘 3.3 公里・搭車",
-      rates=[("Booking", "9.8", "145")],
-      prices=[("Booking", 3335)],
-      links=[("Booking 訂房", bks("La Bonito Villa Upscale Jungle Garden", PG)), ("地圖", mp("La Bonito Villa Upscale Jungle Garden Panglao"))]),
-]
-P_OTHERS = [("Villa del OZ", "9.5（147 則）・離 Alona 4.3 公里", "每晚 1,487"),
-            ("GREENSPACE（只收成人）", "9.0（208 則）・2.8 公里", "每晚 572"),
-            ("Casa D'Hiyas", "9.0（143 則）・3.3 公里", "每晚 638"),
-            ("Pitaya Native Guest House", "9.2（115 則）・4.4 公里", "每晚 574"),
-            ("Commander Suites（含早）", "9.0（159 則）・5.5 公里", "每晚 1,801"),
-            ("Mario Dive Resort（含早）", "9.2（114 則）・6.1 公里", "每晚 2,638"),
-            ("HIGALA（只收成人、含早）", "9.1（279 則）・7.2 公里", "每晚 1,145"),
-            ("Zinc Fitness Retreat", "9.6（123 則）・8.5 公里", "每晚 1,313")]
-P_AB = [
- dict(name="Sophia 的房子 1", why="泳池旁、有門禁社區，排名前 5%。開車 3 分鐘到 Alona，兩房六床，兩人住偏大。", dist="離 Alona 開車 3 分鐘",
-      rates=[("Airbnb", "4.96", "449")], prices=[("Airbnb", 1908)], links=[("Airbnb", ab("16118452", PG))]),
- dict(name="Alona Vikings Lodge #5", why="獨棟小屋、特大床。入住付 ₱1,500 押金，房東回訊息偏慢。", dist="走路 10 分鐘到海灘",
-      rates=[("Airbnb", "4.88", "102")], prices=[("Airbnb", 1443)], links=[("Airbnb", ab("38746589", PG))]),
- dict(name="Bonsai 按摩浴缸套房（3 JR／4 JR／2 XL）", why="同一棟的三間，陽台有私人按摩浴缸，1/6 前免費取消。缺點：在機場航線下方，每天 4～6 班飛機飛過；對面酒吧卡拉 OK 唱到晚上 10 點左右，房東會給耳塞。要住選 2 XL，在後側比較安靜。", dist="離 Alona 約 2 公里",
-      rates=[("Airbnb 3 JR", "4.86", "182"), ("4 JR", "4.84", "166"), ("2 XL", "4.81", "152")], prices=[("3 JR／4 JR", 1444), ("2 XL", 1547)],
-      links=[("3 JR", ab("757786450468668351", PG)), ("4 JR", ab("769845776278013939", PG)), ("2 XL", ab("685426162615152348", PG))]),
-]
-M1 = [
- dict(name="Airbnb：泳池＋健身房單間（Legazpi 公園旁）", tag="已訂", ok=True, why="排名前 5%，走路到 Greenbelt，價格只要 Diamond 的一半，過年沒加價。退房時間中午 12 點、2/3 前免費取消。房源在 Mosaic Tower，可寄放行李；跟房東確認 2/10 寄放到 19:00。", dist="走路到 Greenbelt",
-      rates=[("Airbnb", "4.96", "147")], prices=[("Airbnb", 2152)], links=[("Airbnb", ab("1169479717716397353", MK))]),
- dict(name="Makati Diamond Residences", tag="飯店首選", ok=True, why="五個平台分數都很高，地點 9.6 分，走路到 Greenbelt 商場。41㎡、有浴缸和簡易廚房。",
-      dist="Legazpi Village・走路到 Greenbelt",
-      rates=[("Booking", "9.2", "1,473"), ("Agoda", "9.2", "12,688"), ("Trip.com", "9.3", "428"), ("Hotels.com", "9.4", "1,014"), ("Google", "4.7", "約 4,500")],
-      prices=[("Trip.com", 4189), ("易遊網", 4198), ("Klook", 4200), ("官網", 4451), ("Hotels.com", 4826), ("Booking", 4896), ("Agoda", 4896)],
-      links=[("Trip.com（搜飯店名）", TRIP_MK), ("Google 比價", gg("Makati Diamond Residences")), ("Agoda", ag("makati-diamond-residences", "manila-ph", MK)), ("Booking", bk("makati-diamond-residences", MK)), ("地圖", mp("Makati Diamond Residences"))]),
- dict(name="Somerset Central Salcedo", tag="省錢", ok=True, why="服務式公寓，在安靜的 Salcedo 區，清潔 9.4～9.5 分。Booking 最便宜的是不可退款方案；2/7 前可免費取消的方案每晚約 NT$4,114。",
-      dist="Salcedo Village",
-      rates=[("Booking", "9.0", "1,012"), ("Agoda", "9.1", "3,523"), ("Hotels.com", "9.4", "287"), ("Google", "4.7", "732")],
-      prices=[("Booking", 3497), ("Agoda", 3870), ("Hotels.com", 4057), ("Trip.com", 4544)],
-      links=[("Booking 訂房", bk("somerset-central-salcedo-makati", MK)), ("Agoda", ag("somerset-salcedo-makati-2-bed-executive", "manila-ph", MK)), ("地圖", mp("Somerset Central Salcedo Makati"))]),
-]
-M_AB = [
- dict(name="Emerald Luxe（Salcedo）", why="Salcedo 區，評價數多。", dist="Salcedo Village",
-      rates=[("Airbnb", "4.97", "285")], prices=[("Airbnb", 2062)], links=[("Airbnb", ab("24564410", MK))]),
- dict(name="陽光充足的 Greenbelt 單間", why="Greenbelt 旁。", dist="Greenbelt",
-      rates=[("Airbnb", "4.95", "210")], prices=[("Airbnb", 2118)], links=[("Airbnb", ab("15163554", MK))]),
- dict(name="高評分 Greenbelt 房源（陽台＋泳池）", why="可寄放行李，退房時間上午 11 點，2/3 前免費取消。", dist="走路到 Greenbelt",
-      rates=[("Airbnb", "4.89", "262")], prices=[("Airbnb", 2005)], links=[("Airbnb", ab("823576119091161724", MK))]),
- dict(name="Air Residences（Ayala 大道）", why="最便宜，離 Greenbelt 稍遠。", dist="Ayala Ave 延伸段",
-      rates=[("Airbnb", "4.95", "151")], prices=[("Airbnb", 983)], links=[("Airbnb", ab("1282727194793649340", MK))]),
- dict(name="Gramercy 67 樓景觀公寓", why="高樓景觀，在 Century City，離 Poblacion 餐廳酒吧區近。", dist="Century City",
-      rates=[("Airbnb", "4.98", "290")], prices=[("Airbnb", 1920)], links=[("Airbnb", ab("27220874", MK))]),
-]
-
-H = []
-H.append('<h2 id="stay">住宿 <small>WHERE TO SLEEP</small></h2>')
-H.append('<p class="rule">篩選標準：Booking 8.8 分以上、Airbnb 4.5 分以上，評論都要 100 則以上，每晚不超過 NT$5,000；房間有私人按摩浴缸加分（公共的不算）。'
-         '全部查過的平台：Booking、Agoda、Trip.com、Hotels.com、Airbnb 都逐頁看完；再用 Google 飯店逐家比價，同時比到 Klook、易遊網、Expedia、Vio.com、Tripadvisor、trivago、Kiwi.com、Traveloka 和飯店官網。'
-         '價格是 2026/12/17～18 查到的「每晚含稅」價格，會變動。</p>')
-H.append('<h3 class="sub3">邦勞島 2/5、2/6、2/7（3 晚住同一間）</h3>')
-H.append('<p class="why small">薄荷島本島（Tagbilaran、Baclayon、Loboc、巧克力山、Anda 等）也查過，符合標準的有 20 間，但到機場和 2/6 跳島出發點要多 15 分鐘到 2 小時，沒有一間比 Shas 划算，所以沒列。</p>')
-H.append('<p class="grp">性價比最高</p>')
-H += [card(h, pick=True) for h in P0]
-H.append('<p class="grp">走路就到 Alona 海灘</p>')
-H += [card(h) for h in P1]
-H.append('<p class="grp">搭嘟嘟車 5～10 分鐘（1.3～2.3 公里）</p>')
-H += [card(h) for h in P2]
-H.append('<details><summary>離 Alona 較遠但評分很高（3 公里以上）</summary><div class="inner">' + "\n".join(card(h) for h in P3) +
-         '<p class="lbl">其他 9 分以上、評論 100 則以上（都要搭車，Booking 價格）</p>' + mini(P_OTHERS) +
-         '<p class="why small">沒列入：每晚超過 NT$5,000 的 Henann Resort Alona Beach、Henann Premier Coast（房間有私人按摩浴缸，每晚約 NT$11,000）、Amorita、Bathala、The Bellevue、Modala、Bohol Beach Club、Tana Mysterious Garden；Henann Tawala（Booking 8.7 分）、Alona Austria／Pyramid Beach／Amarela（已滿房）、Peaceland Hostel（共用衛浴）、Luxu／Halamanan（評論不到 100 則）。</p></div></details>')
-H.append('<details><summary>Airbnb（4.8 分以上、評論 100 則以上）</summary><div class="inner">' + "\n".join(card(h) for h in P_AB) + "</div></details>")
-H.append('<h3 class="sub3">馬卡蒂 2/8、2/9（2 晚住同一間，2/10 退房後先寄放行李）</h3>')
-H += [card(h, pick=(i == 0)) for i, h in enumerate(M1)]
-H.append('<details><summary>Airbnb（4.8 分以上、評論 100 則以上、在馬卡蒂）</summary><div class="inner">' + "\n".join(card(h) for h in M_AB) + "</div></details>")
-H.append('<details><summary>Traveloka、KKday 怎麼辦</summary><div class="inner"><p class="why">Traveloka 網站擋自動查詢，我只能透過 Google 比到它的價格。想自己確認可以用 Traveloka App 搜上面的飯店名。KKday 的訂房沒有查。</p></div></details>')
-stay = "\n".join(H) + "\n\n"
-
-p = "index.html"; s = open(p, encoding="utf-8").read()
-a = s.index('<h2 id="stay">'); b = s.index('<h2 id="tours">')
-s = s[:a] + stay + s[b:]
-css = """.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
-.chips li{font-size:13px;line-height:1.35;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.chips li b{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.chips li.low{border:2px solid var(--sun);background:var(--sun-soft);padding:3px 7px}
-.chips li.low em{font-style:normal;font-weight:700;color:var(--sun);margin-left:4px}
-.chips.meta li{background:var(--sea-soft);border-color:transparent;color:var(--sea);font-weight:600}
-.lbl{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:12px 0 0}
-.why.small{font-size:13px}
-.grp{font:700 14px/1.4 var(--sans);color:var(--sea);margin:18px 0 4px;letter-spacing:.06em}
-h3.sub3{margin-top:24px}
-"""
-if ".chips{" not in s:
-    s = s.replace("details{background", css + "details{background", 1)
-open(p, "w", encoding="utf-8").write(s)
-print("住宿區已更新：", len(stay), "字元")
+# Original maintenance source, encrypted to keep itinerary details private.
+# Local recovery with Python 3 and cryptography installed:
+# python3 build_stay.py > private-copy.py
+# Keep the recovered source outside the published site.
+from base64 import b64decode as decode
+from getpass import getpass
+from hashlib import pbkdf2_hmac
+import re,sys,unicodedata
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.exceptions import InvalidTag
+def recover():
+    secret=unicodedata.normalize("NFKC",getpass("Journey password: "))
+    secret=re.sub(r"[-\s‐‑–—]","",secret).upper().encode()
+    key=pbkdf2_hmac("sha256",secret,decode("iVO1uvEzz75xjgo1fy/6uQ=="),650000,32)
+    return AESGCM(key).decrypt(decode("L+vOW+GqOtuVPpX/"),decode("97jEEA+VO7tSrm71Jvukq9S7Eb5Kq9Fb5n9tTixUD3hVi5XjbErTKVY1Wryvito3t/QwShLm7or5lOqZfn7MU8413/pa4ivYoMinq4U0WqWNo0TVdHKywQ3MZ8EYk07gvkXfi2GOWHjxsxcp0vw9d+clP0/rzuZ5Bqe6fm5agfu+3iHsYshg/XEM5mrJB6PodoI4z04trU6gJPyIj5y81hZZYsAg4zWUa9OXlBEVpM3iJgD3RKK8xv4Lr8tS7KRleRggwe2jHf+k0BW8Kk4ivwXb2DVSOcXBvTsoodgWX0T6CR7VhfH+3tuSg65U738LJybW6r+kx0nojmwjxF9PB3cker9td0hxOQSf7b4ZPYCgWZG+k/RObZRhOKDmh1ehlxl8cENUkLw0AiquzN6ZpfCh6QN/++zKyXvVLJ86dIKVJBO2YMYvCM6V+huaLGQmhb24DsebtxrImd7O//MQ3c/lxCAjlQfgHpyfpW5Rrfv0/T6uIDxYbuCwGx8GS/QTdWBP1iXy7reXCqeNECRhKMfjbij8lx/0aDBkHfu3cn3TdRTnNvx79ixMMjmXT8xO1dpgWDGfarVkBULezYMrHxcH4tDZXmkZN6jaRjRT5xtMpAN+Hh9eOBJuT6Q/NdHdhL9meCgVBZb65o2W94jrTG38s6+OX0TumVdx1OVx59GGAPfkBm+uXunTDzSHQYAsLNf5qAR6wfYk/B+emKJL/mwdRD+2B8Erjo4M677hB+z7TgsUInIxB8AYXq8EV+1bIEGrLfvc3AKHMvAvAT/wsrk8Hig2bZ3PmRbwxX0CiQP5pgvKYx4xmycvkgjcrKnL58hj4MPorvaAnlGiWK9Js0vytTkjpLmRxtx3Gft+FmuU7bxgJUQqevKuT3k2CX48H5lKi19YODauHRIA80daQCMieDalkm9vpLGNv4cVPix6XCFh5pJw+ZfCX8c1X9sdEBwpe4pCiSSRhq4iH5yX6GlMCohqxamIg5+Zy4N7qZybCZ72SCVnFVrajJy8m/U0EWI4Ll57I/Qs2Kf4OF/10dtTuDO3JmekfIxkS/ZIKinZvgwIDAqz8UcHF9kPFVRtGFyb5T9RZpnX1hJSdvUEnoo3x843W2gyrwAuWf6sOw8Hf5FC05q8s2VdG/SZ62TI0oAEDBSp/ldus5xTcApWHQTe2txkX/y0YADR0pk5+nJXF+rwhivphXdPfLnBkZLCMSvbDii+jeJQY+P4+PXGu2merJC6bQIbtcQvvyLRuQ4jCrXwljXEgc36czN5/29ZYNdKdVaLNC/+ux79UPTG37zOT8WcVqZPxyP/T4OnoqSQfdRfHv1DIKAh6P2U03i6coX3+/OLiyXrbmtA096haPcyATIAB5cBKU/GW0BNB4e/aTaZNu1Au+1tF9h/LvvUC+GJi2NXqllU6cc0y71wt5p8bN3oROjVwCJripnKQtpzY80q97Bbw+dwXITKkZuQnAWRBKzvy7uhF+ZV2XqS6NCmuKczwy9Nx3NutkRDNBqPQj7buQgz7EixUlPoVhJeY5PuLDFQK3353LwgwzhG1Cxa6M7HxMyQLr3dkMbT+bn6oRFfZ7AeZd9PXNuGPxzEgCQ8s5irx/y7d7OnTHGjygn5HwOV7vlpEsIESEDEY7k1jbTDKrQ1LsPtewtxR6BWYLRiGRDrpFRBb1Z7hlB1b12jc4L8Tl8NPEGzMm9QtDwN91JLkCqdfF6f4I9zU9ROXZfcC7+kAR55ZkVexuQlp4BX+5QzQi1CfyWYDmWkTBYneysWwP/eV01iub6oKywjK+LfYYrC7fKIMypZVFWyq6XwBMKgSA9QetbNSSiH76S6GYILGLRU7TXz1KzkXbUEoqs6yYQrB7ACxufA0dk4cgSYIykb1scQzeHaTBVgwzCJhhL77XM62u/vY4aLCCj6Cb0wjxR2XnAOJPPs7esFdLd2sFa0BPkwV/w7dgXXRtWD0XGHWZb884lnJEZc34dID5/X8aghHvFrV32MCYsaBlCjl4tooR0SYhk7YpeWOSbyAnuR/dnBUHAczV0aG4eoWJlJv0g6ODo2GfgXCss3MXQecZ0XzCEzGHEOplOREuB+0s3xNRWurnVxA8SdTJ6t2vNN4kH9epbWQxY3X2cIl0toFE2siafnJYi505X7WMvI4wcozeHHvI8jDGwZrJWtiIXz2JVclLlSk/NUDZ1+sTP+uZDXc5mrSZ5rd8W4Ecjb5jvNFKiHwG7764n79xGI8qBs4GLRzmjFBgQBtSxpJBOCBOAoQCCy1EFyS8QB0llyuuJPwcifU8kjJfoEw0v5UDe9EggCxHJaZbVDHFJVzY2wx2brAJiv6hUPGiAIhfR8gpskF+yq9CIOJmWlGYfnvoTzXkU2j0A7P+wq8DVxNtNvtWJZHPMWo6jfIHRb8CIi6lClcI3FwZXXN8sUDgGBN/1D9E06QfL9V8f7fOTD0YcwjSPvNgFFDySLveGD+apFBRc89jD3V8HdOAqPxZRyFuCvi26zLKe/j4JZKqD7DEEJO3bamFsmPXiTYX0RQhbZimmdXbktobHy/t/1HjsGior7tt31yTvq5Onqonfht2eoH/X1Haqxv/sMp2mLUIPhGn7gtbWExvpXAL6xWe0PkIbPcsBp6X/FSxNu+Jsk3svHFTifJWJLl4Xo4QyBIPNFRTVQYwi/JjpREZbId517eEUJVr3wgNPRgIqIDjVGeCZlAC8vyaaH6XW+yZJPA2FyatUxOPjInYheKTwtyOi0hifECmZRAQAzgXRpC9et6tuGjXrhIHo7pAVwsY1KRGPxukgl8Z7Ywd4uzaQ+g/P8LLxuXzFTqcUpl7ySl4U9wNlU/coGO5HOVFXGvzOtwhtUYZek8H9vjqZ9ytZVmIaw+Kx80ewwOBWAlAF9reYFj7vEXoT7c6O95bETw5L/+iv2sBSoRqBfUar3xHaGzVzRA7+sY37TfXwrIkK2ls3w3hRlz55clk5BR2BLyBJS6mCsSLWelOTf1kizsmqYOl4npewCRAHjbhDJvCaTP2DjhcX+CEly0NuigIYLPDTfuNPOrYXiuPOoEjkYy+A71E77oS/D7NyINZtrQbA1u3kPcaUUD9VbSBaZH2Yn5VDAJGQaojiSVfBRvHqkXZ4zq9enundromfNkTnYnGiuQvrTbIgJEm0eCNnFlc5ddfGlf3UJkLSjoy0j1xSlC4xhuwQ1+Tldg5XiJz4FfelV84SUnryCQ41VOV0YDJ+wVZBMOaOVXCz3cNnIpuumMilDjzu9kHpkxL0ygcsA0Ua5o+zLFeDvqy0XrK6cX/706DfRI60o4jUWY6r36VEHWm8kGRICsUR//9j7s0xQ+r4KMB+QH8lrPoF/AxgtRD3TL7ggdxDm5wz5W7v8X+VSuu905h1SIb7a45MoUvMhrcU1DqtBN2zBa6blNg7TtezRZCsEYNkt+wLmYfwKsTepgfvyi8tH8gbJ0mwa6CiEd6iLCYMY2cSIZKzlDtZZGSFe5C4/J+SB+nQfPaAuEpW6kBjY6BP0SVmgkcbDDuLSNuzI8AuuXtgdNYZzsz0ycumr5EFT2/lrIVD4oB4Hp/JGorxrK8Rkkp4eKysZpmCi1aIn/ldBRcN+Zu/VKowpRWrHum4Frp8SO+VefEVAGIJOaMOqGa0HcEKmuAGkD7nsdOPHHqIQUlj7nXRF0gvU5hg89kzqGWd69ONZhrrYuV7TRkVyO5WWZfFnKKfXJfOSRj2oodAg3VhgosKeib0QHFlBiPDleDeTt16dV/ceZKr1U6IFQmc9J0VnHlPh32+rJfbRqoYPMj5V76cS1hDR8RP5+RWaPzisXJgStfSPZ5n04EdwGgIuR/38VtXGZhwlOWRpBLFh9qfCD1JpdOAQcn2bsWyajQuqPLqtccnXzu0J1E+rwW42ADAAV9TToJ45dT+FM52enAadOKvTijxMudaFIUYdOfxfjOIIWXwkSVd1uMu1rsI7OQY9qeXoRz1fmQ+juhmrFMlvedDrvGqx3Z+KHKUdHCTJCj4espwY2wNL7rf5pLGso10LLO9bOg5fk5JtywMNKF3sDW96Kitm+JqsBW4l1OLHoKx8C9wp7AKHuZ3kQ+Gv61Kkb7hSWYxwB0+J7BNeu2TMmZ/9Z5kREQkQTwaLSWB5AR9oDuxMDWt8E4I+dFDvY/qA652M89SWVbq8hr/kLUdW+Q23PohZPju/hdbibJki274Gq11Yr7IYSCOx4TShB7V2c2V1SWv0tXM0CfR7Pk3PlJU1lTczcK6yqAd367V3f33CCj8H2wSuCGiyx5tV8WAEqG92XBR7OxavvX/Mgrfi9NFmsumgrJmMnjFhhTDQT7UyGdMtF2fAdDorW2iPbyF8+/64IhcsT+ac3jSSrxlB8U6BOIk2Er3IOo8bFRS64mVeIjBDYJAzuJh0NoyqBnIOJua3slUYVnVd4Ky8YaDE7A/gM3YvN9msFJHPucuk7Rl24UAWn1s7RKQzR6LtrRAbtecfDJ8oAs+Ps4zeV0lkAT4W5v6evADX5NgPlEIz3FgN/sIh1hFBLgdcbRNPyWWyvj4Hdu3D7lQvOAnzBIOEd9v4PdnSceYmw3mQQYq5jwiNmBQBh3+uaGnJ/ftlc18IGE5yA0ksgqPByW/sIG/ilKMvo8R6QtvH8l2hKjOv/IUYI6RN4oa74fo0Hq5c5dABjbytIgLoqgJb+xkvEA+c3uPxXJel3CNQHQe8g7w6h5V0O98uRvunsdIec9imdPKnL4SnKM92EfDP/V/DWHTd61crXYUc5wYpaJwKSLXMTwx7Xiu8CuBTpyJ7lQOPEreq5CMF1AJN39bogTrulI4kcLMmWFHo9Eq8t5/22XSYzkEN856D/sfIsc/o1ATvbCxhnikQbO9UOifQ1jIBEI6VjwLWRb+Mh2JJXM4eGJnE5ODQO9QPDy72NyliQFcIPYuI1eANVAPj0l1wHIKg6XMsugBWt2qySv1a9kc24IuySquiF2HfFu/7TiwuWa7zFrjSGwWAX9I9Z2UFSVHoc642nyPhzBdUoeGS3xfqbSIzLbjIeBJmFEul1uEdHuxO1/ueQwvKoFAf6M8x8xUJoCbhkhhcobOmt7xAPtywt7dg3zSsEnPkxZ9RZEc5/bFaJnNU/bbdptcIQlOsGY6BnoJ8m7pfNDMFDTK03dzoBn2wMIo7LIfmC+/ySFj6jqH7GnGZ7amVy4g4r3eEHT5oxHSlCYKSOqFNRpM95gQdimpLcUeYdz3ol/w9+QZU+G576o4fG6OrsFyZCUPVSvo4u45zE8JGTyoFxuwGUdAhGAWWRi+qBhCV9m0bVP4Q7nPRnFkKw+cp+QzSZopgrT9KT7zeOfyZgERLkqQtNqQNgOq1jX0kWYxt02hssvF0rc1OXPzB5bfr9unTtptyipx2ORRCVQhq46lcgrTbt8786B74NUlGzukemCr7fSMdMQ+/S3tzA/2o9d7KNFCiMQNEd5GQlxozbosFEnEKpAneK6pC1K2frGGQEWtqPqkI5nxd6sHqNGU3udkuUaB9M1NNLn6RpXiUGX2BFEja479vEWH1ev0h1I3XA1Wb8cAz6TcxtlD7ae4Zo7ZF2hqGQOWMEnxM7pul6ZxF4fmPMj/uI+tiRt5LxgQL1LdCS7aXQpojcbWHDXmPxzpQrCSHEEQBFYe2gBR9DA/w/0R8j75iVabj7G2hTFisSEHiDz7uhWIFx8V0JQnNcUcj34LkAQWNs0Fs7ZRYImwXFyuBSAk6pE8G5Z1F1RmSgU/kV1bhd/vrF38Euy5bccGCZDKNASSwbNgXZH6/vRWDOMlYGw5NMAcCYXOO/7DqI57kiVQ6nViShghmS9ilXiBxJvDzY3a9qHc2Y/+F/B7FkjQsUkpBLYDlWHVBvbNfB84qFAxKndqOrRBrkZY9k5/Kkx3rH0xa1vdU0zq3sY2Fm6npV5cGmukVVdmw0mDAyWXP3wbY8aMv0EKAn+TnFc+Ee4v+JGVaY60T8WUW2WX3tWr6MwyO2sUsAfJHsuGXBX3ImmU4uqrI83vfC+uzisLrOt2SXMcRAaieULc0YgHEUXSInhLDQy0GY8+ruif+j5Jh4hxbYaaHWE+Nmazutiq6NVJB1Bai+LBB8tGWYMizNnP/uV6GSn/cDPzSvnNV+NxCHcVia1yQK1JFLHOckejksOZB9ULs2Gn3ZhgfuZ572sAHhtWRmmozPzCiC2sbxIel0IwtYOG2z2NfO2DD5efBbaUeu28upiztfS3mF+THQkBT29UIYT1/c1jFDw/79Qm1/E6OGamrKrk8Uw7Lcmlpfj9KInGxWTzXv8XjciG5VT8CE0QmWlzU90YDuWfFjGzAbk9mptFMvEHjEQV3Pt7Qg9N3NmPIavrAgECdILrr+NMr6gCAxyuimTxuFJoZl8AL8+nebVYpQQW8EQRKcvhZz8Mx02joGfS9G6RTEv6+A69RxJtk2AGuhW+gCmfk8L5oHFzgdnTbEjrjmWoKqcSiKjrJbnhG3hLnXYJ8prMsOKq2j7Npvcfx6RVrSahfmwriiAs9KR4e0tapqdE4MMsLE1jG4g7UjZ2HvtFPeB7jVntq4rirtNaoRcWxhSxDYzTIDGTxsaCugjn4u5jrv0XZr9UxUGeXH9fAP6RIUjE5dlh6hWvDtjC4H++IqqpERwx+JnRGQEcyHroR1nuViyJF96AiG1ZQtkrgZQeWJyWXAenK0BzwfahOTulau+TSWwg36WZMdxM61Dlb9wGjal4x+P2DKjgQASx6VyuSL96lLv7ZicUkYh/FjYjI0JuRzEyLVqpDKhvvJELPFrDUGWzZOjZQbUI6yH1tR5TWrzR7YPGDz4A7ba5O9ivUAb+gTPhl2CC5+ME8hODJ0CJ5gMr4l1/5xX6VeJv2QjGJ0DjMxBZcj66jL49XCn9vQsfSKdc/VDiiPPAlRij+PtqBkjnIE7M7O4TEfYKILP7bpptTud3dGhCc4Buk3jKRM9q/p3Zjo9LX+B06MaVmK92s9GI/G+hjOOnBsb3wT8bj/yJlmIG6qEe0k8zBb0o7u7Ey8w5wA1k73gyBECSfjwq3ECrrJrJ+nnmDGWSLQwbeybAZ5WBa+gM7JZ97uyd63MfRGpUo7YR94jgEqaqGM8u8ey1MFse7iRsSmGMpAcM6K8BZjCwwEU1H76oj+Bx5LDGJ++WN0uzpVPRxnJS1mof635lica8HR8QXUUJH9DVnt1s2x0O7LntXQieYcVKgz67wN+Sv4ODDd6cwmZOrKk3dHbWxpxw40EscvKPzkMcl6fV/GKfgtZ3kTYHJiz9hAdV+hi/2rbAEa3/evtNkRvOfuZuyrv+ToBiK+dvac9JYB+83RooxccLI7MJA/Su5cLDpwfqK5DeZpJaOp5Qz/Cl+ZlmZGqkrMiR3m71E7LJ5ApTbjWPPoAqBuhb1TMrSk84xOntmccVqFt7rAQaU8E3lyEMYcKT9G6dE++MXyVSIuWxtHH+ctlaaB24E7aMbC9lJTj7qiPoHhyswEFgwpXysSt5Iz6tqJyCHqT1gR+TsQxDCspij8SX65EpbUVVLLHb8Xv9A4HridByL6TZf1mJO811fKhdQrV/P+/GK6McyyyoxAh/xahsC3BlHXDs968FF7BJFmsgQc/P8IbTVj2WPg8nIFVqGWBIJBcpUl7CV9O9V2Mnh2IVn7jboHQfG4egAJ+vocGlb/fL3vjz+Obx8aEYvkUsHgiCR6N0/dSdwxMwAFN3OwjdO7VUoJJd2PDgbwIqA3ZyjJtYXDzp+82GEocMR7aJbb4bFh0Ihksbx8jtuP3awX++G8p8/XHNcshDEBoZNUGwFTZnb97jk0/TWav90TxjJ1cwqdvNM3omoKoEpj0MxKavKCFKnGwwEoFxrCxgWa96QUwFdXsIN+9kglByc2iA2K0/RqDm0Q21dLQdGDqUZVbglTAwOIex1Ricsbn4w1yNypAURNQHjIjsX1HWaZvqDpiWNNx+jKvTZXPjhjWB1bYqUJAWLmoaIzgMsy9j1oZgLn/eqPj/gESJ2PSSiU9Lh/NHN0Ohci0kAbCsYKjufWjvtgBNgIggfR+gAQJ6w9pMkvRENEUxNUhuhveCjY8AkThlskWUU/5dHvB+45JeleXj1PEZeKURcvQ7y+YyaiDU8vYZ161bTIwH9aw4J3IzFSNiXubWddrjCXbMpMfwpESefOyiW6d7y9n7cbN6wuDmQi8brkNUyNtwkrlNtOMenTLAOIyiE7Yxfs0rzOLsnVKym4Fr5+8Rs3F0QEfGaE1a9CMAxjNGDldP5pXEA20IbnclLa2WKyvPG7oIbulYAgAAdJahpQNZIpC77HOPK10xVX7RY6aDPPjuqEbiApg1rc0n/u9ybw6K8rZZO7DqBb5PW2uovN8Tomz1HX6g0wxOSFj/e8Bo3FZF5xA+HVQcRIZAqSOB8t8MOYh3HMBqs4C0UV0+iw9MMQ8FrDyezkC0kSytgIOaRCcP8mhKT+Zir9dkG9Gz49Gp8LAjXYl8kOqxV7C0yUM0fpBkU8/krDM81J5IS5AAt8NVW62+9ecg48BG86j85G3BMTdon7xON1KHiymojh8LuMzNbbDU2AqKJ2jUJXByiK/lz00iQ5Z5w6+2XwYPnTAKmI3Q252oe3GpdMipEaaHzYzeCACgj1NPExWK3dQd7ymbwsU/jnUFaKL2yrfet2WGccoVdSWtQ72X/TVNGagjqqNckby5H9nxCunjaF3MR5OaCt+9XktN3ZyvAhrNf303Epqskf13r0z23Tm7QwcJEPWj2ygkIPXcQMDh7TpE2LW+lCSPmX3GKRjkh6481WCCorQ6EXCuTTqDb1sTRXiVvPqYITnMqebsUxSVG0HpzQowiAfrlvasMO4XeTzfCvTEZYKB3Ahc9+6QCfkYCmr8iF5gVnplVaUCCDJXxVNpMoecYKcRCBHBMaD8ajmMk0l/PabWZa+JnI4sZTrqdjs+ZqdlgisqEmTu6Icp7LXW8DqXt6NTFlkdjSGLbAifr1qGETZ63yZNjbesTDSsY3tL9LseXTChQRaFrS2tS3zFhwm1VsKiumfovwwcbW7qn3ZHmbJivaOy/CxIxqwRGv7m+5xWKRAyOlcXG6/df1z2fRxGe5RGpH1o+W3gNDck2qn1YfWt+6BfOnfZvDW7GNKi3sbb4KBPtaYHaXm3AN92lHeT0SDvSX248FsjLGlcZW2XsitNHHy+sEjkB5K7Vxqj5ewb7WyHHTejs2dnHU9iB4CIieQcWS+apqNUG77M1ZEK4PlXWAmVyBpujikHG2VwMtGF3l/x6eoK1/Nuhv5gMJ9CgVXD36rpFTW3S+sPoliRcDC6gU0F80cpGXhSzNn33p0V/AFVnb71ULIYo4JEIz8HskpUTge0tTOBthtp00d84KiNlVxUUoW4neI0x/I9Fm8jHja3VNGWJbdd4Ziem3hB0XFP+SSPHMsiqiulON+SCzqszB/VcDsUxLlkkGKhF/uwjIBTrGXd4mgZnfctUSBUSp4aYnxGcHT1ac5vAXtJnO5P8VWUSWFAXp0/RkUUH93Wk1nq4mZKRJai3XnJmrjwr0Uq794fZkIpQl1CNgy/49R99S6SqwKb13yc7O3z5GNoonndrsoOy3lZvPYkIyKK7ZeRM+EoQB5pboLJ2AyBW3fgizd+GSETWIhpSN+EnsPEkK2gwb9ZRrve0c/q6DaXJkitggMTjcWSQEvMQqbTagxKxyHQ9M1VBxyRKm6K75H/6J3ml6M95AMc5NKB4L3kQDU9U9b3wAvICMC0cgCC9gtF2nnT6ebSIinyMBVFaLTqgl+7R9U90Gjm5vI/OmURrDKd2DhptO7h2RAcbsxe+W7e//E/y5dpsuhcqYiz9dbA5ieVc2rM/ICmNQfLpblIabvFW0+duH9evf+v2/J/dcgi+qWNVTRPWqRRau91bEUwbyuGvCDbUS2VmUeX8qZuG1o4cxzLgvmqynFKSMesqEL8Dm5FHr9PvOvQfjV2+LaJ7Kj2kNv8pTGkDDnn/b5pnXMxOMdMCG7tF46iR2+d433HeOTeLcnRQ0BTH1Gy3nEhvS4kCLTnFzuCTCevgt4QPnddcWOvt7NokHVuh4QUymy0e9JqkTlEuFoP4LdqQm1x1A9UFAm0vu5Ne3vTsF4kbDQ7t/hsrOEjMXQFvxQw/+FLGTVfgNaGfEKfyQ1fzCnPCT7JQBNbz3/96vwMwuL3FafaJVUbSQ1MoJryookZSABIC6YzoKzEX4lkUoH4o5AOqt2fBk12Ln+xU7qPd0f8bQTIjLtF8X1wfoyO9mFiowE/g0rKFatPyzQ1ie2LAmD1OykuGf0rlTAMHFx5kNyQfsDKD3xLOkk92CXIy7Ox7S9GaGBvgKkA5ANVKAApoQKoihDhveB7CSmjuDPCnV5/2UL4x9WfGoWY17KoiQg3QQX43IXy0jnS9ffPIXU0bbSCcWi10Wq99kYEswh2WJxkK5JGN9wAIknk7KLstQzuNYkxR1zoSBTJ/AibcUtygc15J8lJtbjSbXc8+sGEl0KuTOLtw5PnNFgDWDqgeCVRWc3YlXApcRb7NdDCFcia9IG/97+hIxOwhYnIY40pyQCsFfK6LEq6PsbIBunGncsWxHdyguxtXx8E4Mz1Id48zYhXIL9CoFEWAcoJIoyG9gGFtiyvq5yST/gWX9vVTDDhPF1OTKcOiubMyB67aOXWwkPu7MIKtLTx+g+DWB1a8UXPpg8N3aJJ1trdvRLhp2CjZcL5Fmp3z6Cfytil7WrD5sNAVOUAuzM6FmyDv1XW5y/UvXHSQkfebbRfhPN7fpvNA2K4HqsLBVXrx7cN+OACZEkaRHrP26bLO/Cz7V9yIbCeDAhlZBpV768NcefTHGBoNLgF/yFEGfBTdiGxsFMFxvv3290O4D8IRiYOGXA/rzVFU8yOJY+MiAJziNsJ7u1d5idh6wtM4YELZDWO4bFu/9hoMNoAUh1kgtj+jxd1QtWHdoI78bEam67ajJplA9/8SUAeVowc+lqIZ8eX3sQEK+5wUiZVnYdeCmxmwCL5tKUK++mVYzOZhDa/l7CBSbpOWzDe6bHNHDzQo9Tba/F1dhBtwSO274bWlSw7HkvTry0jyPWlcjxNLWykyR9N0uyqLMed3s6wyodaX4P2RYcEDINOnUOO5EZhE7f6/uhHjB77JphICXEY6Ix2rbdn12vEFUz+coycB2bbwubxs8AeHJLvMHUm8HKJwB86dMWZlII958OkbN7lVq1H0M7Lain7ChXn8nuePk5yFoClBFT/qvOatDUFu1I1wK1YWImNeE+HzEceeY61ohjHUOMaydtODkl2Hgj+sCFQXLEKxs6byAecqM8Om2K5lD9rtBLes+uGjLn1drlE/irhsKDHZkJRcru3RshZ1M1R1ai3/9onwHx9kFGJleIVeBBPobG7KyHnGZp6EWdGA/k2RjkP3J74iGhXN6j6fyPLRAaOCRx6ZuFNAX4k7roVfDmq90mxVf4xAbGpIMPgxOaThUk3Q0iZw1Q6G45/NJlzIEyYUdTa4crXnfQcsbRGJmn2FcVqrATqq75t8ViRvZR7HMZ/uZt0mygWBTo5u+3x+kKQHKumF88Meyo++gSqtJbBQXnvnibh40byc7lvIIwe8DwEAKC+AxUG4Z/dc72x6yTXreGO+Pa1rSKr6IkxUHX0onn7l7btRjzSic+b4OeuGjd/S4nMC8WTTZxSjFzZs4Y15vgIBcCn9lnpHLp/cR7YxSATHixMNNLeu+uV7qELrBiXkYoZucqerfG/Wj1GoyH3pS7/JE2qNvFEx6nWdAXfpbhVEaTePOWM+qiSk6hk5OTUwFCdMQC7WPFLBRwTP7oWGel9VzYPykCbZeXh0BnBR4AB02J9ZYRk2hLzczSasTjdqkcSimCbyD/JJy+o928NiU+8wIEMqsWBxoIC6bkfJunxNJoF8T5cojnsx85AjnSldkm2stMM1UNDjGzU8fKOlQEoEl2PK2F4NJ0hFqAla9SnfugCBau9b3qdvBALaareqLXR9joNI5eE2zvIqiN/dYdH6Eoj2Jtif/oLj/tenHdNKXm3HSTeySSzxdDH0Yu1wKR356ZFx2aXRp8U0z9J06fcuhggCM2+KCHrBQZ69vVbCjydoKjHoSJJwsLgjfmI4dxWIKS8XE/ae3V7lZMoa7CLbb4ZnTLq0RSRZEjFPIrBmn0/rWjlA7LF24MjJWJmzzmxozxWpeugxuC8hEhEEHqBnA64jHujY7QKh8bWDUYFbx4SImJesmSpLZPIuxv3/7JpYBqL7opWe6S0o/C668lNwJHNLe3aP/4EVajSflnySSjG4wYr09l0rHDMrX7Jxn2Ph9hAwMIW/0hojlKIkU0ZzCn/vbIdfgBccHwXZ5irROL4UzuLOUBAZtCuqBB2d9KFpm5dVw5BL1uZzY7I5jP383wD/P7wkdEXc3KIwh0ZMulABkbYiCQguYvPLVgBMDJ1karxADiS6AqkWfirY8JbYC+NCrgIdEQ4d7Wu5xNtSH9qvlYLo37/ej3zx3wvjovu8eO//hLHRMiCuSXsnEx84qSiUp+uCPavndFl9kOG2v9x+RsRfFb5V3vYVTYP7tNk8WhOjkYiG5Z9kFeyT8xozkZTvFHf0LBX7wBVNS1H1/VwvHwFfRXQrknqMsxn/JVXnOmNVbD1JnY6pBDXf1EvL1iLftTfFOg+lQUT/v0Z7gY9h1UCr700A3LIvC/bYDS1PYt/fZ7q5Gzk4dpUiu4S/EKDPJ19rPatUWWtcg7xD5zpW+/kLSFalrMdRNGEsUjasxmzHMVfpsEC9hruGsvK4VVkvWV6Tpn+Ws5fKmoK85PHQgQ1BFGTGiGwBs8aYfm+S4ky6f529pk54el9V8moXr7DwgyGJ0BBEYHfokIyP1Wta/JyWFFT/AkTiEWUSxIq56D49ojmDzC7AAqQjUGVQOgY/aflyrQ0PeshAZj+J32r9ipKQbbNyN8wMQGVqpxbzFkYJTp3D1xSur8kuhp91FHU1QgOVCYax/DavlW+th67aVEuBbLnvV/QN6ki95k0GMMPutTa2TVwJWYpitl7rsYqgZ/o31aLf44ny4k9NfERjkQ//sDr0YmEDeQHr5SEVhKbCVMM7Wtq+SNUA7jnaeQApN6AiZA6JAmZMEJNPfIFFFdH/AWFzbj0ctQ/80MGmZ/OswX4Njj+J1Up0lekA8Nzx2e0iLPQBlzqf+53myOmB+ro1uMpIyrOWrteszzxNzzDleXpVJKeacNMcibzLFc0EfMp+hgwdrUETbFWwsBk3dRIaF5HDRs8TyoCquAX/uxdj6s1mQ5aeC98aWTwOPS1P6dSJy4iE1Q66yqQTCcuscAdDeoyeDuhnuZCSlwUWCmzkz1woO/jW/XApTA52AahkgU4KMXVpfcx/qbjsThdzFmM9dR7uiDpVhb6pP8Q9aUawS//rrXztXtyl0tLu0SyOH2UvQ9Zimn5ObP9/EwB1pllHbAli7sK5IfT5oj9Q2oOgyJ/0DL9p/Kkp0VXY3V7LOA4Y3avhh7KSMMXrq2BX2tBr8f/xVQkk+CVATPFn1xPKhoEq9PmoFvOfTMYfWPIPc+y2gF1hVodCS977SlPqBQym9m8Imk3eo/VjsUdM9B2FE1aKJScf0ycIR6DwQ9opPZe4dTM64EBJ0tIJphcr2AgGm5ZNSReEOaDUMrHGFUam21FgDvYanvsK9Mb+CfAKCRtRZkeW76ueXeojHUBWwIFf/zcLUuNkcEXbgFl6pUqu5ZaZSAGjE+kUwAkTMvOA62/GS9Nr93dz7mpS9mDQV7Qm7F6nN6FfuwNGd0Tq+xttz9+dKS6YVzLg9g8ZQahVF5EToA+To+CLIKVlilo6HeIrdn7Z8Id4C3J0H53HDjyGKyo5DeGA0S7LObV/GvhX5PnuW2INOJ+kV7I+RviqOsjZ6sTYuyXu4p/ylwLcBGrg7Ddt3f3ElH11Vp5W3SH/sJMH27rZGP6a0Df+YtMS22npRW0eFUkLO7DZIR2ZVQS2qb5V9JSCkz1la5YzxYXYu53IJxCuss5rHBTl2xnO7fsUJkl7sO4KHa3BjDxdvey8Jnp3kLVaSo/TUFuPeqBO397e1Upl4yTmr0M/24jBjJ/jLWLwLReGHb1LLiX56eml8pGhxOHcWYJ0LQd3T8RZhzAVH/JFo4hnpNnq4iD4AFmVtvGs+QiVsYYGt0fQfR5p0EW+h6M+vWrckQWgH9Ge4ID7hRrnZnZDn7mTuJKlbVX2UjKVWvHCknWMqIxJgtKqKME13wuxdVI4ySEjNSzMyDo99mUPj2qJJLqEvJKw8NuY+cAYRkd60BWVBI21zMwldhocSTqzoRw+aiM1dAoS64YGNS9Y9+hgGpxfeqcFdjXUwxhhOsBBaOuWe2svAMHDZjwJRCDDJ+R0glMFPqraKcTFgIaAWrAt7zUFYrZSPjEI0tjvCWKPjs3MAPhcyz43NwYSaxghY7Aa6mVGu8Rt1WqgV+gYB15b7jDBVw6+hjYyk5/VPsUyyO6BiSCFVB8Fgo1SrsxzwJ5eco8oXTkQdVc4ypu4f3aPEGIct28GWARohmy9avkC/3X0xgsXqt3mZw+ErftEWpfsyU6JDvoBP8qyJl7ohgHnJ/uig/Tm3Cci37oGdVcORPd2gMmcwY5kqGnY/wwMFyM7nUAanlPjzxDgjA+7aWEnEBD0zS1cN52jxgGu4Bxsk55HyVMpLjzmwuwB2iFXAlePqABS8RhcqG/+CY/ONV4J6XU6FemHg/wRzo92pqTMEWsQzJ+jC5WoeOtYGiM8DmkOkJqoRmZps6FtX1V8Ksrg/4wNv6uIwSdjmIqOfccK3p7RllxIjFkxtsXItpqzPZ4JthdIkpkgqssZwFC7YqT6IcpYX9fZAJJaLpmzKchsfymbIK4Rklhodw0myhIZtDQt+V0yL9GS7j4WG0CuUThXdTd9saCOymslUqLiYn1aFpanckkBuiT7pYp5NWOSPgZy0lVh//WUM9La6jCEAp98xr5MgnlTk99TVl7vLCsxiqGi5QCcfmUhR7wFpqA3JXstmlzYf7S70Fpo6xhlzHKmfZfxkDml3uMtW0vawCBXSKwYNpSRXKW7hd+imxK80zG4nXcSQ9XiTnNiE96xGDaqGurPM+c5vZXwldnzIXZyeXzRmTu4TNGioHohP15b7Xb4ObRiR1FYZwz2dGIJFgsQc5vfm/jKISRPb6r5AmX31Fr4S7G8ey6X7P75ycPZWbSLoNjE9nhRsnDIk3/34ioYtMzZXySDlU0VIokQbLTXIJmENC8B9RSdkuk0gOMJ4PCLxZPHDZ5S92hw4UmZcWef+HANA/bVQLgvcwPxwmC+n8cpa9hjoIEuLdnGa22SVfUhDwkCMVEkZo8Arb+xncFb61gCbLqica922v06otc7YZO/3a/iiB7VvnJ0aAkdcfD9VoE7XrpRPZ/UNLHGgT7aZ4BXDZli6mk10+2AkzSwtNRgwAqnfqQc0+6YzcA8q9FEmf4xHT6jxFhYSFLcBsyNEwKZwXx5BzQrHb9i/hypuNHMdCLSAgY4fTtH2694kpYLQ685KKrPTAi6g9JzF/uHzjLnpx1QeKQr2MZT00rN+nmEg84h9KSj+37tvNLRFSMrSUM8oVAbPDnCCa8OEkvOQaZTu2RkQMHsjpxtbp09kpoRwJC5mfpRE7psPkkKkZ3Zjh2llJqSAXU8ShVCcBouOW9tH3/r+qnW+Qb1PCEl/lgSbNnYTxS24D1cw1ZUE/yShckxdixGrdyb/ahI73bAbylcg0u085gflA+udoTnFWwXvtkwFp98my/JU+cZvNMf+5WafGHE6iMTnVykfMgpcfKkD+Uq0QzDz7iDtAgEoGvEv0DdFPzndkoj2mzG21vtEpzWioYSdVymGK6OVhPdR23MjvmWFnb4z02bdJhFhlbZFY10vN90scQ2RzTCeyVghgfJZptILxzjdTPelzJ1g17Y2OlCm3EzugSbrXWiRHzNFoW9F17BtwNp+upSkKNoKwDZvAWpKi7txxtzTuAC2opeN5rCD+QbtUUslmS6j/hHHEg7OPsLXWI0JkX3hUekcaCPOLcQ98jj4SGgsugSxNqN60UAOixEasWQ/mSqr0rsYUC9VVVeif/WRwK7n2y1xbmYABQGzIXMd/kGP6wN4DYHndXZKSlsv73YwNH2WZgK56h20i0FUUuWxQUK9POmMtA/qeajtXs3ehDwzMwU0Ew1JrkvFwfFzW6oEGwGOpQYs4pC5EnU21IL875L865cEjMlsFMmlRdRYJDlU49SBt6M1c5lb5OQNdT0OfcFmWZ2+gzAMgzcDfGET1G8RyrS02Fb7ltKZ3X/FLkeL2fijpFbinZbITmqjucjKDAktXXK8tGyp2otsQTpnRP3pind1ZzcqwZL/+MRYDAx9yep4R/5/KxElPKmBviKX0KIi1xC7tpbGZy/+2XZDLCJK+WlZCJ1T04oheZmq9V5Y3/hTw8RoYMPyoAcgDQ3UJgn0T0W8exzmBM7FeU7mjPrgko6JrEpWFAaHn3cNS6vWPy4yptxWe4iKuTB8ZRxcV4w7oD+u45QXNxscq+KO4KpV3qkPa1OFi/NhJGP2FgFINmuKNcGEfHIf3oagX2QwN/gAixb+b+B2FdnnDAUdXbA1ehPnhvlm8V0RVsWYHIU+C3otYxITh2TorMVZs7AxuNWmvR5YNc9nK2k0l0Psv1kgOiuwM2KxHOTZLaunv5cJqsWMxyAo9lIEfgEn//JqZIjFAie2E+ltwCUwq8J46l79MT+oAlcjpUQ6MwZux1I4qqBXU5+tCH31oRqihQXdS586i1icOESVi7kM0Lyj7eocyaKB/Idid8SjSI/uD6JeLZG7O36aJIi4btLE9QkVPtfFdRsREUOXTypd6GaFoEWPZs2QZffqGRhBC3Fn43/Lq12aCTtbj1DaV3/k/3X/G9AacR5ciwBK22Wv9ogkVBdd1tFEUDy9xYHUAjbIGNWQVS23BZKTBq9uDZfHCA5Emq7LI6LEOh3/hZ6u2EMdpuqhJqr74gI6mzrei5VhFrnuZv8Rqx86YY/aV5cAEJjNb0vvih4RsyWDrGLRLK3rXI/oDEacfvfoBvsem1Bf4es5ARcalg768qwyN9KTWsJlPvk88RZF16umAXzaklJdqazO+bhZGcRx4pMx3ZVopNamzyDj8wCddjCjMYnJ3Phm7Y6+w7FsVtv48YVTEOIYzFBc2xrTY43K/Pj/bUbdC+d8klz4E2c7whNx6MKclE53y8Ps7Qppiumd8z3cM4kkGyadl0k9Hcts0bKezrgg/c4WviP+voHj2ULV8owMn4to/k9//Xfd13yVXKUTb6VW8oYJLuWNAm8XNm0//R7zhXMqwtlA8Mh/X7gO198zyEulxxuITDZ8glX3vvWnaNaRZV6Zi6wc9CxOewWFLIXIJPnHxA43X2+qRM79if2oVVc3t7Wxu9q6vb4sAd/mHgmyJaSK+/mSmRTYcm1p0h3s3ZYVYo2UaJuk037EJvXhykFuZ10aV9DhaIRX5hNc3eTA2Bu8yTImTqHqBH+rx6cC9fvwnYBld29YAOmxN0iVo5XcXFIq5mck7dEd20/1v++oQbE1BQ5vjMu4yPX/5+79UJF0pMgusOYKuho5OtWj4IGlML1nADUUdQm7gKAi0T8Q3JvuAD7isHZecP6dVltxY5fGDtaUsvNJLn+fk1tK6vvt3i7pQlSZcPnivHsYMBsP+nPSwqcl7Ad5OF/es4sZglKRyKQSnRBvwm+kUUXIc5C+pTHYO/9Ei0yVF1shZfkfsWwfc3lLduCwhQU/C7zckBoZVdlPr4c2JqQlV5m7KOmzT4WIOS3Wks02pQxynBrcVukcmnNyfeTZz3YBDwvgIsBPt/cMeRU5zKl0h6Ja8xC7l55B0gEcMw48BYJW2iHS0bJKszvJpT1MZSP5wiJmbYP9srplRcmL3LR9uty2hOMqzpSov0un5bzeNKhRygZ4B8XgdaZ1/86h2FqIT76zkI2Esmzc9A+/9nXL7zeJoQmqUvN8uYdBDXtjDTnMqqQjb2fCmQVRxp5hLM5cfrKoBj/yBCDLa6ugAp07z9OicbSyuX8h4r5C8bq+1zydqx6frJehTz71d3qfOVNYiqnLRleQsjH62rATDOIiRG6q7HjlbG0QTc0idqWkFy1mrLfxXF8A8msP7EdgkbGk9TGqsPTWAYFrm2llELwbf4KuCqnRndF823eQCWXaCCIfnU5AZxNQmXVfwRqMLNGXU7/hPAsHjygldcnEuJwOiLPkvQREZe9BysXIDPbIb/rvcv2XDEqUTGexWiHtAiCoTheoqwaWctgEnu6Vx2s4Y4ZzFuTCm8DYmZIvvSvx3+g2pVUhE+Wiks3WBmYX9TSxCWSoo8DBv5Xc1U5Cz8mFrjb1Ai5IEeT4CUrZOMafKmgXaQYuHdGju/thDXhVFlamYHBksjGVTT+xxLVVedCXCVmie+6ggprHThBezT09ynn0omA8HUFLxnh6Dul5HzvZEkCg8T2WMZqFxJ1QNpLLXd3kx7+0t86bNmeOV4OdiQrGS8cO5NXZvRs5nVqBJbwjRvpY86Ck/dE4n4nUYSuMQbFXP/fZQtAXsVTXGllLCnmmkz+iVps5Ka/y4ws7vCFG2iZqXRDZUik6VEj6K5UcWlUDYz/MTD52w7cvBw9LDkdUxsl9Q/R0jjyRWYLVa7Jq6XSkNexcMKKEiJ1qTBHaFEhFc3PMw0wVsUmv2iMnKCsygHBwa9u08ohawZzSUoP557Sl0f3dFhf/ngJrbYdSxXVSKGq9gDiUzcwPeg5zegJ1ROSUBNhes9Fc/9ctQutK68ahxlUnrOCcGnvQkpvMF1uTPrTNBWPixjSQPynz7oOayQHmj6d7nCsYuwE4bU0wOScQqNqX4VfaxSyW91+nEuYm4RB2IxYoHziMn43Zn46e4STds9XUD8xYeH1bEf3VU9d9OlZz6PHb3/+RGXyFv+ydozyV8LqYfA+co08yM3o1cQAG/TXqtu1AK/PvqWnrlZTfBWTP0BarggEFFxr/Mt8qOjuWR4lmQFdfxyJ7wEpJ9kIBRsVCkBhTmBG38ExtWj4ycCafxT0DgAYzf81VE/sPNtUs0cs0oxXo35wTcyXSZ8VRx3fWwSdcxcK1upPD5tczKSXKHWWIj4xHrLpb9YKnAuLMMbW2LLlmGJPAgMyvM0KzVykNFyzBhotH052EYDf8FzAK+mVu3O5//8rZiuZ02AQNvxZbUj3fMimG1vXruYKHrjYSro7O+e09do6CUx0MOSgJhgaJslCgF9sYjs2KA7XVDODne9fV36IrKFTiz7gM+JhFR2ei52H/HMiFnpgQfw5KkNEND3JRfOxw2bfIHKnPcts+npMIp68uBnt2H3NLMLhptWu1etDwS3RCdfsoDaleeuRxh8Mht//azCw07yZFn/KYLIw+yTDIzgJeXzk7/QOv3sJ0/Xt7m8rcKrx8tPQkUg0iRLjXtxhDdlb3rr+euOa8/O7P0xPSj7sMmPKo3PhxvxlbmxwnnhLiLvy7iLfkLPXM5flzBLUp0qtYcDs2JAxjkYKXwWk/263TI2rsEgAJgH9H4dnqyH2BvKdJE/s24r2r1o5tDMTwUoC3pEUamDiHAOmkauqTXwK/RLA0ZWLlytMKcGG9TGYe49o+c7EJc7Qz2jpoaYR5nITotHDJzxqVSmu0uhStmcnarqK/xC+21Gbmt3m4RUJAvVFMzuc/IEX3PsxSBis+vxeo/ZPW+NBy7pgnDdSYNnTDScplUpDDyHnWHLB0jMdndSdKw98tnOKrykDUaStFekjn0F958+mburOOSYzwwi0+WP844jDeZy0P7cm6icS4BI7FrT/EYl18uZoOXtllFBjc4gfhhqQHt+zebwV42imxV/OWfnxU8kTHuAlvld8jRfHij+R6MkcTpmaBEtbDBRaSVscE2gx01s5xtlNxEpzZ3ZsNI4nG8CBFGrz9oBG588OfB46BwEPRJo97Yh2fEteWB9qxgysAhD5KkRF83V82pyKzAp6aTooTqLsj/WZbjuKmw4xXmqD0g2nLSAiSx8lTlewFQ8QhC9AfpnwksNhXqq4M7MubY1Q6MWX1wdurgrBeBhI3r1FzQgFK2wY/jf7vfYwqVffpW4QOMrjRxBfTMEmomCjy0dZ6gK/Gf1B+w87biGFuE/4vTtrE/0naRiof1qxbbuuuiucvA6R4f8IUPNcBWzqS1HHimuC6YQHl6zoCyXuCSvsItstpI0P+RiQ6Kb2A/NqbYix8ouY8s6CHzR2A9lJ87dAqsH/AySFYRj80B9gOM4Ye7MlwFrPrNp7s4T06o7DqZPtl/gxdLj2IXbCuynk3tuQNrHFk5CVOVo7eqoDuFG16LOMolRrn8/HXzpjJT+ICr7ImGvkATj0HsID8w2WNzZhsmmcLBaaQlwhp052sLp8BMbVUnT+W5u7jTfURDB1DKDTKrxm1iV0Xz1VeDLaSRuFQ4z+JyOikWrru9DVRvHumcHT2r6az9SjysOQOh4y3RoXr3BIuhQpCbtZG2TKOqYFnpmUfwA6GzY8RczxiCbwf0boJMM3HUvTbb8mWAWYZg3z5FhfWmlpbWk2ET6+XfC7zPaG8mtysDSOGFyCgrnjj658BjfrK8pYWDw4OYbJ0SVzV/xM+eWnt8IiaCDjy5hMiMlFA02NhAKoPhVn7O5PIdRyTdnYzbzzFa3AszmExdSJuPMKAUXDcW7ZQvYiSPR0NOh5D8u6ofzz2sRTiGniQ07Dse6xXADgeGiSWQi3jz4qQKGHvlHOjbv6fKlCwBOoZaCXqgkkwm8QkmR2A8LmbtSNQtRoyaIjwCU74QTYKazn8FezRYLJoYQEUkEzZN1g4KEwmypQLX3uzYKD/pwoZM2dnt5ROKL7BW+9Z2Iy7qjLpNtQdTsn7/hBEQYooiKkb/MQtWqYb5vfgE7NF+zS5jK6u3zLNeojRKDBRzAqsZt4NQOlH9W7MaynL0s3rY2UWcEETUKPLfjfYLGBBCpx9p1Wsa2ADDtlSVmOyfSjMU6Go2lPZJuDPpkD7kKBuipa+4aBcbBnlgl4PIHu8iKLLYDOPWMvDRCYl+0ynaRQ4IT1c06/Vsw/zzVmFV7n3C13OyQggG4QLiYfZEp4fTmP7Ascgqje+UOki5dv+x4VHGIBPBDVcsLjaTGguxdKIUmhkiTx0Fqvurw0SqGab9UiFOQxVTLZSaa81cRlg4b3CKHaj4krzlzRkmhGlj/1Laulcnn/hNUMHFn1BGaUyFRd6ekhPC7Vl8h/gq/aLD1Kv0aFvTNqsztKi59Y2MS5fRi2jDv4JO2KQzghgZwjAm+HdMwXKg0PegdlFKJNum+MxPzhsB+x0DD6Pt6dXfJUkfVTWI6ynacpDYpcl1Vim6lk9nwQh7WXX3G45LYh8j5CM6rM4k6eeXxIR4+iCyyza0Y+IUe9C/gYfuIhfX1h2f8bS7LhLVpoz8ZNuCwWgZwSwNcnObQDID2XbJ7jjXtUs7Q0a3BqVyPxt73MvfWYoCyi6hMHnzwr7n7VMjR5mx+CySmC3NIw9ZIZvyMD+vCiMJbaBNbBTYi+jHeWiQeKXgUHp8BneXMnUJmIC1d/giSnZwBIITmjOPvpbY6xp7HpmmtSW+vsa0m8akj1ML+UqcWSzNOpAUMMAVn7DV/EoscPjaR1kfmCy5unTQPbgy+MWW0bGpAQ/7q5lm3+w2QIL9EmMa81q7hivCY7A3pAxIJ1uMjUvjkNe2TCIFCdtshslcjbgA0un5Y8iNabBH0tZeF3UGLKVGuTNt+N0oaQ10ApJt35YKm7rVFTCau6vRJptcT9wPiqqWojb3kSFz6L/gXycTOinl0CvRkf5BX7M8nZ7SOgQAiKx3GoshcXkaORKUyvI1kixE+dySxhEytaogFu1O63PH/Qmv+CF/aNVsa9aw0p8yXsAfFxxziU7WPviultpROawH1QPL5P+IEeDuhDxqLN0SJSxx9n/xkx"),b"journal/source/build_stay.py")
+if __name__=="__main__":
+    try:
+        sys.stdout.buffer.write(recover())
+    except InvalidTag:
+        sys.exit("Unable to unlock source.")

@@ -1,21 +1,52 @@
-const root=self.registration.scope,key='ph-trip-2027-v1';
-async function save(cache,res){
- if(res.ok&&!res.redirected&&res.headers.get('Content-Type')?.includes('text/html')&&(await res.clone().text()).includes('id="pick"')&&(await res.clone().text()).includes('id="desk"'))await cache.put(root,res.clone());
+'use strict';
+const root=self.registration.scope;
+const build='d461e565494d56698444',digest='f89fafa48fd219df202b2f7795f62d490b28f1f0e0da011f6f3e900565ec24d1';
+const cacheName='journal:'+new URL(root).pathname+build;
+const previous='ph-trip-2027-v1';
+async function valid(res){
+  if(!res||!res.ok||res.redirected||!res.headers.get('content-type')?.includes('text/html'))return false;
+  const body=await res.clone().arrayBuffer();
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',body));
+  return Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')===digest;
 }
-self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(key);
- await save(c,await fetch(root,{cache:'reload'}));
- if(!await c.match(root))throw Error('Trip page not ready');
- await self.skipWaiting()
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const page=await fetch(root+'?build='+build,{cache:'no-store',credentials:'omit',redirect:'error'});
+  if(!await valid(page))throw Error('Unexpected build');
+  const cache=await caches.open(cacheName);
+  await cache.put(root,page);
+  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url);u.search='';u.hash='';
- if(e.request.method!=='GET'||e.request.mode!=='navigate'||![root,root+'index.html'].includes(u.href))return;
- e.respondWith((async()=>{
- const c=await caches.open(key),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5500);
- try{const res=await fetch(e.request,{cache:'no-cache',signal:ctrl.signal});if(!res.ok)return await c.match(root)||res;
- await save(c,res).catch(()=>{});return res}
- catch{return await c.match(root)||Response.error()}finally{clearTimeout(timer)}
- })())
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  await caches.delete(previous);
+  await self.clients.claim();
+})()));
+self.addEventListener('message',event=>{
+  if(event.data!=='journal:offline'||!event.ports[0])return;
+  event.waitUntil((async()=>{
+    const cache=await caches.open(cacheName);
+    const saved=await cache.match(root);
+    event.ports[0].postMessage(await valid(saved)?build:null);
+  })());
+});
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET'||req.mode!=='navigate')return;
+  const url=new URL(req.url);url.search='';url.hash='';
+  if(url.href!==root&&url.href!==root+'index.html')return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(cacheName);
+    const stored=await cache.match(root);
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),3200);
+    try{
+      const fresh=await fetch(req,{signal:ctl.signal,cache:'no-cache'});
+      if(await valid(fresh)){
+        if(!stored)await cache.put(root,fresh.clone()).catch(()=>{});
+        return fresh;
+      }
+      if(fresh.ok&&!fresh.redirected&&fresh.headers.get('content-type')?.includes('text/html')
+        &&(await fresh.clone().text()).includes('name="locked-journal"'))return fresh;
+    }catch{}finally{clearTimeout(timer)}
+    if(await valid(stored))return stored;
+    return new Response('離線版未就緒，請連網再次開啟或使用備用 PDF。',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});
+  })());
 });

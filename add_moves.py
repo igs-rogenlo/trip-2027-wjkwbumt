@@ -1,96 +1,20 @@
-# 在每日卡片加入「今天的交通」：Google 地圖路線、Grab 叫車、Klook 接送機
-# 座標來源：OpenStreetMap Nominatim（2026/12/17 查詢）；Shas Resort 不在 OSM，取自 Booking 頁面地圖（12/18）
-import html, re, urllib.parse
-from urllib.parse import quote
-
-P = {  # 名稱: (緯度, 經度)
-    "Shas Resort": (9.5556345, 123.7845145),
-    "邦勞機場": (9.5776730, 123.7733382),
-    "Alona 海灘": (9.5484479, 123.7733915),
-    "Bohol South Beach Hotel": (9.5463119, 123.7558751),
-    "Makati Diamond Residences": (14.5538942, 121.0208837),
-    "Greenbelt": (14.5529988, 121.0214001),
-    "Legazpi Airbnb": (14.5527283, 121.0181891),  # Mosaic Tower，115 Trasierra St（OSM 12/21）
-    "NAIA 第 3 航廈": (14.5192261, 121.0137547),
-    "聖奧古斯丁教堂": (14.5889053, 120.9753570),
-    "聖地牙哥堡": (14.5944616, 120.9700900),
-    "Binondo 教堂": (14.6002054, 120.9746985),
-}
-GRAB_NAME = {"Shas Resort": "Shas Resort, 3 Tawala Rd, Panglao", "Alona 海灘": "Alona Beach, Panglao", "邦勞機場": "Bohol-Panglao International Airport",
-             "Bohol South Beach Hotel": "Bohol South Beach Hotel, Panglao", "Makati Diamond Residences": "Makati Diamond Residences, Legaspi St, Makati",
-             "NAIA 第 3 航廈": "NAIA Terminal 3", "Legazpi Airbnb": "Mosaic Tower, 115 Trasierra St, Legazpi Village, Makati", "聖奧古斯丁教堂": "San Agustin Church, Intramuros", "Binondo 教堂": "Binondo Church, Manila"}
-KLOOK = "https://www.klook.com/zh-TW/airport-transfers/service/tag-boholpanglao-international-airport/"
-
-def ll(n): return "%.7f,%.7f" % P[n]
-def gmap(a, b, mode): return f"https://www.google.com/maps/dir/?api=1&origin={ll(a)}&destination={ll(b)}&travelmode={mode}"
-def gmap_name(a, b, mode): return f"https://www.google.com/maps/dir/?api=1&origin={quote(a)}&destination={quote(b)}&travelmode={mode}"
-def grab(b):
-    lat, lng = P[b]
-    dp = f"grab://open?screenType=BOOKING&dropOffLatitude={lat:.7f}&dropOffLongitude={lng:.7f}&dropOffAddress={quote(GRAB_NAME[b])}"
-    return "https://grab.onelink.me/2695613898?af_dp=" + quote(dp, safe="") + "&af_web_dp=" + quote("https://www.grab.com/ph/transport/", safe="")
-
-def leg(title, note, links):
-    e = html.escape
-    a = "".join(f'<a class="btn sm{" primary" if i == 0 else ""}" href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(title)}：{e(t)}（另開新分頁）">{e(t)}</a>' for i, (t, u) in enumerate(links))
-    n = f'<span class="mv-note">{e(note)}</span>' if note else ""
-    a = f'<span class="mv-a">{a}</span>' if links else ""
-    return f'<li><span class="mv-t">{e(title)}</span>{n}{a}</li>'
-
-EVE = [  # 邦勞島每晚：飯店 ↔ Alona 海灘
-   leg("飯店 → Alona 海灘（晚餐）", "嘟嘟車約 5 分鐘，請櫃台叫，上車前先講好價（一台約 ₱100～200）；也可以叫 Grab，App 會先顯示價格", [("Grab 叫車", grab("Alona 海灘")), ("開車路線", gmap("Shas Resort", "Alona 海灘", "driving"))]),
-   leg("Alona 海灘 → 回飯店", "路邊攔嘟嘟車，先講好價再上車；攔不到再叫 Grab（晚上車少，可能要等）", [("Grab 叫車", grab("Shas Resort")), ("開車路線", gmap("Alona 海灘", "Shas Resort", "driving"))]),
-]
-
-DAYS = {
- "d0205": [
-   leg("邦勞機場 → Shas Resort", "開車約 4 公里、5 分鐘。嘟嘟車一台約 ₱150～300、Grab 約 ₱200～450；飯店有付費接機，也可先在 Klook 預約（一台車 NT$228 起）", [("開車路線", gmap("邦勞機場", "Shas Resort", "driving")), ("Grab 叫車", grab("Shas Resort")), ("Klook 接機", KLOOK)]),
-   *EVE,
-   leg("（國內線若是菲律賓航空）NAIA 第 3 → 第 2 航廈", "依機票上的航廈為準", [("開車路線", gmap_name("NAIA Terminal 3", "NAIA Terminal 2", "driving"))]),
- ],
- "d0206": [
-   leg("10:00 嘟嘟車到飯店接（包半天）", "前一天請櫃台叫，講好總價和停靠點（鐘乳石洞 → 道伊斯教堂 → 蜜蜂農場 → 回飯店），回飯店再付", []),
-   *EVE,
- ],
- "d0207": [
-   *EVE,
- ],
- "d0208": [
-   leg("飯店 → 邦勞機場（15:15 前到）", "開車約 4 公里、5 分鐘。退房後行李先問櫃台能不能寄放；可用飯店付費送機、Klook 或 Grab", [("開車路線", gmap("Shas Resort", "邦勞機場", "driving")), ("Grab 叫車", grab("邦勞機場")), ("Klook 送機", KLOOK)]),
-   leg("馬尼拉機場 → Airbnb（Mosaic Tower）", "開車約 8 公里，不塞車 15 分鐘，傍晚下班時間會更久。地址 115 Trasierra St；房號和門鎖密碼看房東的 Airbnb 訊息，15:00 後入住", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("NAIA 第 3 航廈", "Legazpi Airbnb", "driving"))]),
-   leg("住處 → Greenbelt（晚餐）", "走路約 550 公尺、7 分鐘", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
- ],
- "d0209": [
-   leg("住處 → Greenbelt（晚餐）", "白天由大雅台私人團接送（在大樓門口上車）", [("走路路線", gmap("Legazpi Airbnb", "Greenbelt", "walking"))]),
- ],
- "d0210": [
-   leg("住處 → 王城區（聖奧古斯丁教堂）", "中午 12 點退房，行李照房東約定寄放", [("Grab 叫車", grab("聖奧古斯丁教堂")), ("開車路線", gmap("Legazpi Airbnb", "聖奧古斯丁教堂", "driving"))]),
-   leg("聖奧古斯丁教堂 → 聖地牙哥堡", "王城區內走路", [("走路路線", gmap("聖奧古斯丁教堂", "聖地牙哥堡", "walking"))]),
-   leg("聖地牙哥堡 → 唐人街（Binondo 教堂）", "可走過 Jones Bridge，或叫 Grab", [("走路路線", gmap("聖地牙哥堡", "Binondo 教堂", "walking")), ("Grab 叫車", grab("Binondo 教堂"))]),
-   leg("唐人街 → 住處拿行李", "", [("Grab 叫車", grab("Legazpi Airbnb")), ("開車路線", gmap("Binondo 教堂", "Legazpi Airbnb", "driving"))]),
-   leg("住處 → NAIA 第 3 航廈（20:30 前到）", "傍晚很塞車，建議 19:00 前出發", [("Grab 叫車", grab("NAIA 第 3 航廈")), ("開車路線", gmap("Legazpi Airbnb", "NAIA 第 3 航廈", "driving"))]),
- ],
-}
-
-p = "index.html"; s = open(p, encoding="utf-8").read()
-s = re.sub(r'\n?<div class="moves">.*?</div><!--/moves-->', "", s, flags=re.S)  # 可重跑：先移除舊的
-s = re.sub(r'(?:\n  )+(?=</div>\n</article>)', "\n  ", s)  # 重跑會留下空白行，併成一行
-for day, legs in DAYS.items():
-    a = s.index(f'<article class="ticket" id="{day}"'); b = s.index("</article>", a)
-    end = s.rindex("</div>", a, b)  # .body 的結尾
-    block = '\n<div class="moves"><p class="lbl">今天的交通</p><ul class="mv">' + "".join(legs) + "</ul></div><!--/moves-->\n  "
-    s = s[:end] + block + s[end:]
-
-css = """.moves{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:6px}
-.mv{list-style:none;margin:4px 0 0;padding:0}
-.mv li{padding:8px 0;border-top:1px dotted var(--line)}
-.mv li:first-child{border-top:0}
-.mv-t{display:block;font-weight:700;font-size:15px}
-.mv-note{display:block;font-size:13px;color:var(--muted)}
-.mv-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.btn.sm{font-size:14px;padding:6px 12px}
-"""
-if ".moves{" not in s:
-    s = s.replace("details{background", css + "details{background", 1)
-s = s.replace("<p class=\"fnote\">為什麼不是最便宜的：", "<p class=\"fnote\">為什麼這兩間性價比最好：")
-open(p, "w", encoding="utf-8").write(s)
-print("交通按鈕已加入：", sum(len(v) for v in DAYS.values()), "段")
+# Original maintenance source, encrypted to keep itinerary details private.
+# Local recovery with Python 3 and cryptography installed:
+# python3 add_moves.py > private-copy.py
+# Keep the recovered source outside the published site.
+from base64 import b64decode as decode
+from getpass import getpass
+from hashlib import pbkdf2_hmac
+import re,sys,unicodedata
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.exceptions import InvalidTag
+def recover():
+    secret=unicodedata.normalize("NFKC",getpass("Journey password: "))
+    secret=re.sub(r"[-\s‐‑–—]","",secret).upper().encode()
+    key=pbkdf2_hmac("sha256",secret,decode("fGBy8QC8WR3GwoJ1HkiO5w=="),650000,32)
+    return AESGCM(key).decrypt(decode("kP2wXkjrxWaCqGzK"),decode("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"),b"journal/source/add_moves.py")
+if __name__=="__main__":
+    try:
+        sys.stdout.buffer.write(recover())
+    except InvalidTag:
+        sys.exit("Unable to unlock source.")
