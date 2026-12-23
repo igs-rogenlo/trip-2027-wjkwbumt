@@ -1,6 +1,6 @@
 'use strict';
 const root=self.registration.scope;
-const build='30af7451add43d1e2407',digest='64761574e9f1f2a3c5c54ccf04c4a382e908a9801781515e342d69096995d8dd';
+const build='7b786d6e18a8d3d6d94c',digest='7fff901fb4924e7e60d1314b14ce720b67e9598d2bd5a5a52fb49ae2fccfbf9e';
 const cacheName='journal:'+new URL(root).pathname+build;
 const previous='ph-trip-2027-v1';
 async function valid(res){
